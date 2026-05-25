@@ -26,8 +26,9 @@ import sys
 import time
 from pathlib import Path
 
+from lyx_focus import diagnose_atspi, is_lyx_application, probe_atspi, probe_focus, probe_xdotool
+
 QT_LYX_CLASS_RE = re.compile(r"^Qt\d{1,4}QWindowIcon$", re.IGNORECASE)
-LYX_APP_IDS = ("lyx", "org.lyx.lyx")
 DEFAULT_LOG = Path("/tmp/lyx-focus-watch.log")
 
 
@@ -51,11 +52,6 @@ def run(cmd: list[str], timeout: float = 2.0) -> tuple[int, str, str]:
         return 124, "", "timeout"
 
 
-def _lyx_in_text(*parts: str) -> bool:
-    blob = " ".join(p for p in parts if p).lower()
-    return any(token in blob for token in LYX_APP_IDS)
-
-
 def _parse_gnome_eval_response(out: str) -> tuple[bool, str]:
     """
     gdbus returns e.g. (true, '["LyX","LyX"]') or (false, '').
@@ -69,153 +65,8 @@ def _parse_gnome_eval_response(out: str) -> tuple[bool, str]:
     return accepted, payload
 
 
-def _atspi_find_focused_in_subtree(node, depth: int = 0, max_depth: int = 50):
-    """Return first accessible with STATE_FOCUSED in subtree (pyatspi walk)."""
-    import pyatspi  # type: ignore
-
-    if depth > max_depth:
-        return None
-    try:
-        if node.getState().contains(pyatspi.STATE_FOCUSED):
-            return node
-    except Exception:
-        pass
-    try:
-        child_count = node.childCount
-    except Exception:
-        return None
-    for i in range(child_count):
-        try:
-            child = node.getChildAtIndex(i)
-        except Exception:
-            continue
-        found = _atspi_find_focused_in_subtree(child, depth + 1, max_depth)
-        if found is not None:
-            return found
-    return None
-
-
-def _atspi_pick_focus_candidate(candidates: list[tuple]) -> tuple | None:
-    """
-    candidates: list of (is_active, is_shell, app, focused_node)
-    Prefer real apps over gnome-shell; then STATE_ACTIVE.
-    """
-    if not candidates:
-        return None
-
-    non_shell = [c for c in candidates if not c[1]]
-    pool = non_shell if non_shell else candidates
-
-    def rank(item):
-        is_active, is_shell, _app, _focused = item
-        return (is_active, not is_shell)
-
-    return max(pool, key=rank)
-
-
 def method_atspi() -> dict:
-    """Native Wayland + Flatpak LyX via accessibility tree walk (not getActiveDescendant)."""
-    try:
-        import pyatspi  # type: ignore
-    except ImportError:
-        return {
-            "ok": False,
-            "method": "atspi",
-            "detail": "install: sudo dnf install python3-pyatspi at-spi2-core",
-        }
-
-    try:
-        desktop = pyatspi.Registry.getDesktop(0)
-    except Exception as exc:  # noqa: BLE001
-        return {
-            "ok": False,
-            "method": "atspi",
-            "detail": f"cannot get desktop: {exc} (enable accessibility in GNOME?)",
-        }
-
-    candidates: list[tuple] = []
-    try:
-        app_count = desktop.childCount
-    except Exception as exc:  # noqa: BLE001
-        return {"ok": False, "method": "atspi", "detail": f"desktop childCount: {exc}"}
-
-    for i in range(app_count):
-        try:
-            app = desktop.getChildAtIndex(i)
-        except Exception:
-            continue
-        focused = _atspi_find_focused_in_subtree(app)
-        if focused is None:
-            continue
-        try:
-            is_active = app.getState().contains(pyatspi.STATE_ACTIVE)
-        except Exception:
-            is_active = False
-        app_name_lower = (app.name or "").lower()
-        is_shell = app_name_lower in ("gnome-shell", "mutter", "plasma")
-        candidates.append((is_active, is_shell, app, focused))
-
-    picked = _atspi_pick_focus_candidate(candidates)
-    if picked is None:
-        return {
-            "ok": False,
-            "method": "atspi",
-            "detail": (
-                "no STATE_FOCUSED node in accessibility tree. "
-                "Enable: gsettings set org.gnome.desktop.interface toolkit-accessibility true"
-            ),
-        }
-
-    _active, _shell, app, focused = picked
-    try:
-        app_name = app.name or ""
-        app_id = getattr(app, "app_id", None) or ""
-    except Exception:
-        app_name = ""
-        app_id = ""
-
-    role = focused.getRoleName() or ""
-    name = focused.name or ""
-    is_lyx = _lyx_in_text(app_name, app_id, name)
-
-    return {
-        "ok": True,
-        "method": "atspi",
-        "app_name": app_name,
-        "app_id": str(app_id),
-        "role": role,
-        "focused_name": name,
-        "app_active": _active,
-        "is_lyx": is_lyx,
-        "signature": f"{app_name}|{app_id}|{role}|{name}",
-    }
-
-
-def method_atspi_diagnose() -> str:
-    """List top-level AT-SPI applications (for --diagnose)."""
-    try:
-        import pyatspi  # type: ignore
-    except ImportError:
-        return "pyatspi not installed"
-
-    lines = ["AT-SPI applications on desktop:"]
-    desktop = pyatspi.Registry.getDesktop(0)
-    for i in range(desktop.childCount):
-        try:
-            app = desktop.getChildAtIndex(i)
-            name = app.name or "?"
-            try:
-                active = app.getState().contains(pyatspi.STATE_ACTIVE)
-            except Exception:
-                active = "?"
-            foc = _atspi_find_focused_in_subtree(app)
-            foc_desc = ""
-            if foc:
-                foc_desc = f" focused={foc.getRoleName()}/{foc.name!r}"
-            lines.append(f"  [{i}] {name!r} active={active}{foc_desc}")
-        except Exception as exc:  # noqa: BLE001
-            lines.append(f"  [{i}] <error: {exc}>")
-    return "\n".join(lines)
+    return probe_atspi()
 
 
 def method_gnome_shell_eval(js: str, label: str) -> dict:
@@ -249,7 +100,7 @@ def method_gnome_shell_eval(js: str, label: str) -> dict:
             "raw": out,
         }
 
-    is_lyx = _lyx_in_text(payload)
+    is_lyx = is_lyx_application(payload) or "lyx" in payload.lower()
     qt_match = bool(QT_LYX_CLASS_RE.search(payload))
 
     return {
@@ -293,7 +144,7 @@ def method_xdotool_safe() -> dict:
         elif line.startswith("WM_NAME"):
             wm_name = line
 
-    is_lyx = _lyx_in_text(wm_class, wm_name)
+    is_lyx = is_lyx_application(wm_class, wm_name) or "lyx" in (wm_class + wm_name).lower()
     return {
         "ok": True,
         "method": "xdotool+xprop",
@@ -321,7 +172,10 @@ GNOME_EVAL_SNIPPETS = [
 
 
 def collect_methods(use_xdotool: bool, use_gnome: bool) -> list[dict]:
-    methods: list[dict] = [method_atspi()]
+    methods: list[dict] = [probe_focus()]
+    if use_xdotool:
+        methods.append(probe_xdotool())  # raw X11 probe (compare with hybrid)
+    methods.append(probe_atspi())  # Wayland-native path (compare)
     if use_gnome:
         for label, js in GNOME_EVAL_SNIPPETS:
             methods.append(method_gnome_shell_eval(js, label))
@@ -380,6 +234,19 @@ def format_report(methods: list[dict], session: dict[str, str]) -> str:
                 parts.append(f"{key}={m[key]!r}")
         if "qt_class_match" in m:
             parts.append(f"qt_class_match={m['qt_class_match']}")
+        for key in (
+            "wm_class",
+            "wm_quality",
+            "window_id",
+            "lyx_live_focus",
+            "windowname",
+            "cmdline",
+            "atspi_reason",
+            "xdotool_wm_class",
+            "detail",
+        ):
+            if key in m and m[key]:
+                parts.append(f"{key}={m[key]!r}")
         parts.append(f"is_lyx={m.get('is_lyx', False)}")
         lines.append("  " + " ".join(parts))
 
@@ -450,7 +317,7 @@ Watch while using LyX:
     args = parser.parse_args()
 
     if args.diagnose:
-        print(method_atspi_diagnose())
+        print(diagnose_atspi())
         return 0
 
     log_path = args.log

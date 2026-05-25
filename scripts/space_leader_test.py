@@ -16,9 +16,16 @@ import argparse
 import subprocess
 import sys
 import time
+from pathlib import Path
+
+_SCRIPTS = Path(__file__).resolve().parent
+if str(_SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(_SCRIPTS))
+
+from evdev_util import pick_keyboard, print_device_list  # noqa: E402
 
 try:
-    from evdev import InputDevice, ecodes, list_devices
+    from evdev import InputDevice, ecodes
 except ImportError:
     print(
         "Missing Python package 'evdev'.\n"
@@ -34,34 +41,6 @@ def notify(title: str, body: str) -> None:
         ["notify-send", title, body],
         check=False,
     )
-
-
-def pick_keyboard() -> str:
-    devices = list_devices()
-    candidates: list[tuple[str, str]] = []
-    for path in devices:
-        dev = InputDevice(path)
-        name = dev.name or ""
-        dev.close()
-        if "keyboard" in name.lower() or "Keyboard" in name:
-            candidates.append((path, name))
-
-    if not candidates:
-        if not devices:
-            raise RuntimeError("No input devices found. Are you in the 'input' group?")
-        path = devices[0]
-        dev = InputDevice(path)
-        name = dev.name or path
-        dev.close()
-        return path
-
-    if len(candidates) == 1:
-        return candidates[0][0]
-
-    print("Multiple keyboards found; pick one with --device PATH\n")
-    for path, name in candidates:
-        print(f"  {path}\n    {name}")
-    return candidates[0][0]
 
 
 class SpaceLeader:
@@ -172,10 +151,8 @@ def run_listen(device_path: str, leader: SpaceLeader) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Test space-held hotstring (evdev)")
-    parser.add_argument(
-        "--device",
-        help="Path to keyboard evdev device (e.g. /dev/input/event3)",
-    )
+    parser.add_argument("--device", help="evdev path (e.g. /dev/input/event3)")
+    parser.add_argument("--list-devices", action="store_true")
     parser.add_argument(
         "--grab",
         action="store_true",
@@ -189,11 +166,15 @@ def main() -> int:
     parser.add_argument(
         "--inject",
         action="store_true",
-        help="After hotstring, type test text via ydotool (needs ydotoold)",
+        help="After hotstring, type test text via ydotool (needs ydotool.service)",
     )
     args = parser.parse_args()
 
-    device_path = args.device or pick_keyboard()
+    if args.list_devices:
+        print_device_list()
+        return 0
+
+    device_path = pick_keyboard(args.device)
     leader = SpaceLeader(
         hotstring_key=args.hotstring_key,
         grab=args.grab,
