@@ -1,0 +1,3817 @@
+# LyX hotstrings split mode (one regex per hotstring)
+# Auto-generated — run scripts/gen_espanso_lyx_hotstrings_split.py
+
+global_vars:
+  - name: lyx_stack_file
+    type: echo
+    params:
+      echo: "/tmp/espanso_lyx_action_stack.json"
+
+matches:
+  - trigger: "jjj"
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - schedule-pop
+            - "{{lyx_stack_file}}"
+
+  - regex: '([jf])(?P<hotstring>%a)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>%ab)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>%att)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>%au)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>%b)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>%c)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>%ct)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>%en)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>%exe)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>%it)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>%l)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>%le)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>%n)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>%not)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>%nt)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>%p)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>%pr)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>%pri)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>%proof)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>%q)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>%rc)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>%re)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>%rm)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>%S)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>%s)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>%So)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>%so)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>%Ss)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>%ss)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>%Sss)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>%sss)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>%st)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>%t)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>%ti)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>\&)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>\()([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>\+\-)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>\-\+)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>\.\|)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring><<)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring><>)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>>>)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>a)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>ab)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>ac)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>ag)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>an)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>ar)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>arg)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>as)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>at)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>av)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>b)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>bp)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>br)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>bsp)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>bt)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>c)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>c\.\.)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>ca)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>cb)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>cc)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>cdin)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>Ch)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>ch)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>ci)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>CL)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>Cl)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>cl)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>Cm)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>Cn)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>cn)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>cr)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>cs)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>csh)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>ct)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>cth)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>cu)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>d\.\.)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>dA)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>da)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>deg)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>dg)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>Dl)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>dl)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>dm)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>dt)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>e)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>eb)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>ee)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>el)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>eo)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>Ep)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>ep)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>eq)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>et)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>eu)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>ex)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>exp)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>F)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>f)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>fa)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>fc)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>fe)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>fr)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>fs)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>g)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>gc)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>Gm)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>gm)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>gv)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>ha)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>hb)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>hom)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>i)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>ib)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>iff)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>im)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>In)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>inf)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>it)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>jm)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>kp)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>kr)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>l)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>la)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>ld)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>lG)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>lg)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>lgn)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>li)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>lim)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>limi)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>lims)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>Lm)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>lm)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>ln)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>lo)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>lp)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>lra)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>lt)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>l\|)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>ma)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>mb)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>mc)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>Mg)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>mg)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>mn)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>mo)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>mP)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>mp)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>mra)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>ms)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>mu)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>mx)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>n=)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>nb)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>nd)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>ndd)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>ne)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>nf)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>nl)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>nm)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>nn)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>Nt)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>nt)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>nu)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>o)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>o\+)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>ob)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>oiin)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>oin)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>ol)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>op)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>os)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>ot)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>p)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>pa)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>Pd)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>pd)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>Ph)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>ph)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>Pi)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>pi)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>pm)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>pp)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>Pr)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>pr)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>Ps)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>ps)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>pt)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>ra)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>re)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>rh)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>ri)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>Rl)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>Rt)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>rt)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>r\|)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>s)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>sB)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>sb)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>sc)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>sf)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>Sg)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>sg)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>sl)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>sm)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>sn)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>snh)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>sp)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>sr)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>ssv)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>st)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>str)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>sum)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>ta)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>td)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>tf)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>tg)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>Th)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>th)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>tl)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>tm)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>tn)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>tnh)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>tx)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>u)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>ua)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>Uf)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>uf)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>ul)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>Un)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>un)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>uo)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>us)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>ut)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>v)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>v\.)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>v\.\.)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>vb)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>vc)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>vp)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>Wh)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>wr)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>Xi)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>xi)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>xo)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>xp)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>ze)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>zt)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>\|)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard
+
+  - regex: '([jf])(?P<hotstring>\|\.)([jf])'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{hotstring}}"
+            - "{{lyx_stack_file}}"
+    force_mode: clipboard

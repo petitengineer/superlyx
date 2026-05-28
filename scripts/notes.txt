@@ -1,8 +1,0 @@
-# Test if lyx detection works
-python3 scripts/check_lyx_focus.py --watch --log /tmp/lyx-focus.log &
-
-
-# list jobs
-jobs -l
-# Kill jobs
-kill %1 #Where number if job number from prior command.
