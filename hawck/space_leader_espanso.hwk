@@ -1,0 +1,90 @@
+-- Space-leader test: Hawck + espanso (LyX-oriented prototype).
+--
+-- Behaviour:
+--   Space DOWN  -> espanso ON, space suppressed (does not reach the app)
+--   While held  -> letters buffered and echoed into the app
+--   Space UP    -> espanso OFF; empty buffer -> insert one space;
+--                  match e/eq -> backspace buffer, run espanso match
+--
+-- Requires espanso matches :e and :eq (see espanso-lyx-test.yml).
+-- Install: bash scripts/hawck_space_leader_test.sh
+
+local state = {
+  buffer = "",
+  leader = false,
+}
+
+local function espanso_cmd(cmd)
+  local p = io.popen("espanso cmd " .. cmd .. " 2>/dev/null")
+  if p then
+    p:close()
+  end
+end
+
+local function espanso_exec(trigger)
+  -- Direct injection (fast); needs espanso running.
+  local p = io.popen("espanso match exec -t '" .. trigger .. "' 2>/dev/null")
+  if p then
+    p:close()
+  end
+end
+
+local function backspace_n(n)
+  for _ = 1, n do
+    press("BackSpace")()
+  end
+end
+
+local function append_letter(ch)
+  state.buffer = state.buffer .. ch
+  echo()
+end
+
+local function on_space_down()
+  state.leader = true
+  state.buffer = ""
+  espanso_cmd("enable")
+  say("Space leader ON (espanso enabled)")()
+end
+
+local function on_space_up()
+  if not state.leader then
+    return
+  end
+  state.leader = false
+  espanso_cmd("disable")
+
+  local buf = state.buffer
+  state.buffer = ""
+
+  if buf == "" then
+    insert("space")()
+    say("Space UP -> normal space")()
+    return
+  end
+
+  backspace_n(#buf)
+
+  if buf == "eq" then
+    espanso_exec(":eq")
+    say("hotstring eq -> \\equiv")()
+  elseif buf == "e" then
+    espanso_exec(":e")
+    say("hotstring e -> \\ensuremath{}")()
+  else
+    write(buf)()
+    say("Space UP -> kept " .. buf)()
+  end
+end
+
+-- Space down: start leader, swallow space (no echo).
+down + key "space" => on_space_down
+
+-- Space up: finish leader sequence.
+up + key "space" => on_space_up
+
+-- While space is held: buffer letters (longest match handled on release).
+held("space") + -up => {
+  key "e" => function() append_letter("e") end,
+  key "q" => function() append_letter("q") end,
+}

@@ -205,6 +205,27 @@ Typical log when firing `e` on Space release:
 - [ ] **Caps Lock** toggles equation / space-leader mode on/off (like `Remap.ahk`)
 - [ ] Evaluate alternatives to ydotool+evdev grab: e.g. **Kanata**, **keyd**, **cosmic-keyboard**, GNOME Shell extension, **AutoKey**, **espanso**
 
+## 5. Hawck + espanso (space leader prototype)
+
+Hawck handles **Space down/up** and toggles espanso; espanso does fast clipboard paste.
+
+**Install Hawck:**
+
+```bash
+bash scripts/hawck_install.sh
+# log out/in after hawck-user-setup
+```
+
+**Deploy test script:**
+
+```bash
+bash scripts/hawck_space_leader_test.sh --start
+```
+
+**Test in LyX:** Space tap → one space. Space + `e` + release → `\ensuremath{}`. Space + `eq` + release → `\equiv`.
+
+Stop: `bash scripts/hawck_space_leader_test.sh --stop`
+
 ## 4. Hotstring only while Space is held (no LyX check)
 
 **Listen-only** (keys still go to the focused app — safest first test):

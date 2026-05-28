@@ -1,0 +1,13 @@
+# App-specific Espanso config for Snap LyX (place in ~/.config/espanso/config/lyx.yml).
+# Filters belong here — NOT in match/*.yml (see espanso docs).
+#
+# Snap LyX process: comm _lyx, /proc/PID/exe -> /app/bin/_lyx
+# Verify: pgrep -a _lyx  &&  readlink -f /proc/$(pgrep -xo _lyx)/exe
+#
+# If #detect# in LyX shows empty exec/title/class, this filter may never match on
+# Wayland — use GLOBAL_TEST=1 deploy or lyx_focus gating in the Python handler.
+
+filter_exec: "_lyx|/app/bin/_lyx|snap/lyx"
+
+extra_includes:
+  - "../match/_lyx-test.yml"

@@ -18,10 +18,12 @@ UID_NUM="$(id -u)"
 GID_NUM="$(id -g)"
 
 stop_daemon() {
-  sudo systemctl stop ydotool 2>/dev/null || true
+  if systemctl is-active --quiet ydotool 2>/dev/null; then
+    sudo systemctl stop ydotool 2>/dev/null || true
+  fi
   pkill -x ydotoold 2>/dev/null || true
   sleep 0.2
-  rm -f "$SOCKET"
+  rm -f "$SOCKET" 2>/dev/null || sudo rm -f "$SOCKET" 2>/dev/null || true
 }
 
 start_as_user() {
