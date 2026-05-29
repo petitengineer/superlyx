@@ -6,6 +6,7 @@ Modes:
   keys <hotstring>
   pop <stack_file>
   schedule-pop <stack_file>
+  paste-text <text>   # debug: set clipboard + Ctrl+V (focus LyX first)
 """
 
 from __future__ import annotations
@@ -28,6 +29,10 @@ KEY_DELAY_MS = 3
 PASTE_DELAY_S = 0.25
 POP_DELAY_S = 0.2
 LYX_CMD_DELAY_S = 0.15
+CLIPBOARD_POLL_TIMEOUT_S = 0.35
+CLIPBOARD_POLL_INTERVAL_S = 0.02
+PASTE_AFTER_CLIPBOARD_S = 0.06
+CLIPBOARD_RESTORE_DELAY_S = 0.08
 DEBUG_LOG = Path("/tmp/espanso_lyx_debug.log")
 
 # linux/input-event-codes.h
@@ -157,11 +162,34 @@ def _run_named_keys(names: list[str]) -> None:
             _key_tap(code)
 
 
-def _wl_copy(text: str) -> bool:
+def _clipboard_read() -> str | None:
+    """Read the Wayland clipboard (wl-paste). Returns None on failure."""
+    if not shutil.which("wl-paste"):
+        return None
+    proc = subprocess.run(
+        ["wl-paste", "-n"],
+        env=session_env(),
+        capture_output=True,
+        text=True,
+    )
+    if proc.returncode != 0:
+        return None
+    return proc.stdout
+
+
+def _clipboard_write(text: str, *, paste_once: bool = False) -> bool:
+    """Write text to the Wayland clipboard (wl-copy).
+
+    With paste_once=True, wl-copy keeps ownership until the next app pastes once,
+    which avoids LyX reading an empty/stale selection if the daemon exits early.
+    """
     if not shutil.which("wl-copy"):
         return False
+    cmd = ["wl-copy"]
+    if paste_once:
+        cmd.append("--paste-once")
     proc = subprocess.run(
-        ["wl-copy"],
+        cmd,
         input=text,
         env=session_env(),
         capture_output=True,
@@ -170,13 +198,62 @@ def _wl_copy(text: str) -> bool:
     return proc.returncode == 0
 
 
-def _paste_text(text: str) -> None:
-    """Put text on the clipboard and paste it with Ctrl+V (LyX paste)."""
+def _clipboard_wait(text: str, timeout: float = CLIPBOARD_POLL_TIMEOUT_S) -> bool:
+    """Poll until wl-paste reports the expected text (or timeout)."""
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        current = _clipboard_read()
+        if current == text:
+            return True
+        time.sleep(CLIPBOARD_POLL_INTERVAL_S)
+    return False
+
+
+def _type_text(text: str) -> None:
+    """Type text via ydotool when clipboard paste is unavailable.
+
+    Slow for long strings (e.g. \\ensuremath{}). We feed stdin (`--file -`) so
+    ydotool does not treat a leading backslash as ESC.
+    """
     if not text:
         return
-    if _wl_copy(text):
-        time.sleep(0.05)
-        _key_combo("ctrl", KEY_V)
+    if not shutil.which("ydotool"):
+        return
+    subprocess.run(
+        ["ydotool", "type", "--key-delay", str(KEY_DELAY_MS), "--file", "-"],
+        input=text,
+        env=session_env(),
+        capture_output=True,
+        text=True,
+    )
+
+
+def _paste_text(text: str) -> bool:
+    """Paste into the focused window: save clipboard → wl-copy → Ctrl+V → restore.
+
+    Same idea as Remap.ahk's Clip(): set the selection, send Ctrl+V, put the user's
+    clipboard back. Uses --paste-once so the payload stays valid until LyX pastes.
+    """
+    if not text:
+        return False
+    if not shutil.which("wl-copy") or not shutil.which("wl-paste"):
+        _debug("paste: wl-clipboard tools missing")
+        return False
+
+    saved = _clipboard_read()
+    if not _clipboard_write(text, paste_once=True):
+        _debug("paste: wl-copy failed")
+        return False
+    if not _clipboard_wait(text):
+        _debug(f"paste: clipboard verify timeout for {text!r}")
+
+    time.sleep(PASTE_AFTER_CLIPBOARD_S)
+    _key_combo("ctrl", KEY_V)
+    time.sleep(CLIPBOARD_RESTORE_DELAY_S)
+
+    if saved is not None:
+        _clipboard_write(saved, paste_once=False)
+    return True
 
 
 def _lyx_command_sequence(cmd: str) -> None:
@@ -184,11 +261,11 @@ def _lyx_command_sequence(cmd: str) -> None:
     time.sleep(LYX_CMD_DELAY_S)
     _key_combo("alt", KEY_X)
     time.sleep(LYX_CMD_DELAY_S)
-    if _wl_copy(cmd):
+    if _paste_text(cmd):
         time.sleep(0.05)
         _key_tap(KEY_ENTER)
     else:
-        _debug("wl-copy missing; cannot send lyx_cmd")
+        _debug("paste failed; cannot send lyx_cmd")
 
 
 def _debug(msg: str) -> None:
@@ -280,7 +357,11 @@ def run_immediate_keys(hotstring: str) -> None:
     if spec.get("pre"):
         for pre in spec.get("pre") or []:
             _run_pre_action(pre)
-        _paste_text(spec.get("replace") or "")
+        time.sleep(LYX_CMD_DELAY_S)
+        replacement = spec.get("replace") or ""
+        if replacement and not _paste_text(replacement):
+            _debug(f"paste failed for {hotstring!r}; falling back to ydotool type")
+            _type_text(replacement)
     _run_named_keys(spec.get("immediate") or [])
 
 
@@ -337,6 +418,13 @@ def main() -> int:
         schedule_pop(Path(sys.argv[2]).expanduser())
         print("")
         return 0
+
+    if mode == "paste-text":
+        if len(sys.argv) < 3:
+            return 2
+        ok = _paste_text(sys.argv[2])
+        print("ok" if ok else "failed", flush=True)
+        return 0 if ok else 1
 
     return 2
 
