@@ -7,9 +7,14 @@
 #   bash scripts/keyd_ctl.sh status
 #   bash scripts/keyd_ctl.sh install
 #   bash scripts/keyd_ctl.sh reload
+#   bash scripts/keyd_ctl.sh app-test    # foreground keyd-application-mapper -v
+#   bash scripts/keyd_ctl.sh app-start   # background per-app mapper
+#   bash scripts/keyd_ctl.sh app-stop
 #
 # Notes:
 # - Installs repo config to /etc/keyd/default.conf (requires sudo).
+# - Per-app remaps (keyd/app.conf) install to ~/.config/keyd/app.conf and are
+#   handled by keyd-application-mapper (experimental; needs active-window info).
 # - Disable GNOME Tweaks Caps/Left Ctrl swap while keyd is active to avoid double remaps.
 
 set -euo pipefail
@@ -20,6 +25,8 @@ CONFIG_DST="/etc/keyd/default.conf"
 TOGGLE_SCRIPT_SRC="$ROOT/scripts/espanso_toggle_mode.sh"
 TOGGLE_SCRIPT_DST="/usr/local/bin/espanso-toggle-mode"
 KEYD_CMD_LOG="/tmp/espanso-keyd-cmd.log"
+APP_CONFIG_SRC="$ROOT/keyd/app.conf"
+APP_CONFIG_DST="${HOME}/.config/keyd/app.conf"
 
 install_toggle_wrapper() {
   sudo tee "$TOGGLE_SCRIPT_DST" >/dev/null <<EOF
@@ -36,6 +43,19 @@ EOF
   sudo chmod 666 "$KEYD_CMD_LOG" 2>/dev/null || true
 }
 
+install_app_config() {
+  [[ -f "$APP_CONFIG_SRC" ]] || return 0
+  local dir
+  dir="$(dirname "$APP_CONFIG_DST")"
+  mkdir -p "$dir"
+  install -m 644 "$APP_CONFIG_SRC" "$APP_CONFIG_DST"
+  # If this script was run under sudo, the files would be root-owned; hand them
+  # back to the session user so the mapper (run as you) can read app.conf.
+  if [[ -n "${SUDO_USER:-}" ]]; then
+    chown -R "${SUDO_USER}:${SUDO_USER}" "$dir" 2>/dev/null || true
+  fi
+}
+
 install_config() {
   if [[ ! -f "$CONFIG_SRC" ]]; then
     echo "Missing config: $CONFIG_SRC" >&2
@@ -44,9 +64,35 @@ install_config() {
   sudo install -d /etc/keyd
   sudo install -m 644 "$CONFIG_SRC" "$CONFIG_DST"
   install_toggle_wrapper
+  install_app_config
   echo "Installed:"
   echo "  $CONFIG_DST"
   echo "  $TOGGLE_SCRIPT_DST (wrapper -> $TOGGLE_SCRIPT_SRC)"
+  echo "  $APP_CONFIG_DST (per-app remaps)"
+}
+
+app_test() {
+  install_app_config
+  echo "Running keyd-application-mapper in the foreground (-v)."
+  echo "Focus LyX and watch for its window class/title; press ; and ' to test."
+  echo "If LyX is not detected here, per-app mapping won't work on this session."
+  echo "Ctrl+C to stop."
+  echo
+  exec keyd-application-mapper -v
+}
+
+app_start() {
+  install_app_config
+  # The mapper runs as `python3 /usr/bin/keyd-application-mapper`, so match the
+  # full command line (-f), not the exact process name (-x, which sees python3).
+  pkill -f keyd-application-mapper 2>/dev/null || true
+  keyd-application-mapper -d
+  echo "keyd-application-mapper started in the background."
+}
+
+app_stop() {
+  pkill -f keyd-application-mapper 2>/dev/null || true
+  echo "keyd-application-mapper stopped."
 }
 
 start_keyd() {
@@ -92,6 +138,23 @@ show_status() {
   echo "Ctrl+Super+E is bound in keyd ([control+meta] e = command(...))."
   echo "After pressing it, check whether keyd fired the wrapper:"
   echo "  tail -n 20 $KEYD_CMD_LOG"
+  echo
+  echo "=== per-app remap (keyd-application-mapper) ==="
+  if [[ -f "$APP_CONFIG_DST" ]]; then
+    ls -l "$APP_CONFIG_DST"
+  else
+    echo "Not installed: $APP_CONFIG_DST"
+  fi
+  if pgrep -f keyd-application-mapper >/dev/null 2>&1; then
+    echo "mapper: running"
+  else
+    echo "mapper: not running (start: bash scripts/keyd_ctl.sh app-start)"
+  fi
+  if id -nG 2>/dev/null | tr ' ' '\n' | grep -qx keyd; then
+    echo "keyd group: yes (socket access OK)"
+  else
+    echo "keyd group: NO -> sudo usermod -aG keyd \"\$USER\" then log out/in"
+  fi
 }
 
 case "${1:-}" in
@@ -110,8 +173,17 @@ case "${1:-}" in
   reload)
     reload_keyd
     ;;
+  app-test)
+    app_test
+    ;;
+  app-start)
+    app_start
+    ;;
+  app-stop)
+    app_stop
+    ;;
   --help|-h|"")
-    sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'
+    sed -n '2,18p' "$0" | sed 's/^# \{0,1\}//'
     ;;
   *)
     echo "Unknown option: $1 (try --help)" >&2

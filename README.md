@@ -161,6 +161,49 @@ bash scripts/espanso_toggle_mode.sh --status   # show active mode
 
 ---
 
+## Per-application remaps (experimental)
+
+keyd can apply extra remaps only when a specific app is focused, via
+`keyd-application-mapper` and `keyd/app.conf` (installed to
+`~/.config/keyd/app.conf`). The bundled example makes `;` → `^` and `'` → `_`
+while **LyX** is focused.
+
+This is **experimental** and has extra requirements on GNOME/Wayland:
+
+1. **GNOME extension** (the mapper needs it to read the active window). For
+   GNOME 45+ the UUID is `keyd@keyd.rvaiya.github.com`:
+
+   ```bash
+   rm -rf ~/.local/share/gnome-shell/extensions/keyd@keyd.rvaiya.github.com
+   mkdir -p ~/.local/share/gnome-shell/extensions
+   ln -s /usr/share/keyd/gnome-extension-45 \
+         ~/.local/share/gnome-shell/extensions/keyd@keyd.rvaiya.github.com
+   # log out / back in, then:
+   gnome-extensions enable keyd@keyd.rvaiya.github.com
+   ```
+
+   (On GNOME 42–44 use `/usr/share/keyd/gnome-extension` and UUID `keyd`.)
+
+2. **keyd socket access.** The mapper talks to keyd over `/var/run/keyd.socket`
+   (`root:keyd`), so your user must be in the `keyd` group:
+
+   ```bash
+   sudo usermod -aG keyd "$USER"   # then log out / back in
+   ```
+
+3. **Run the mapper** in your session:
+
+   ```bash
+   bash scripts/keyd_ctl.sh app-test    # foreground, -v: logs active window
+   bash scripts/keyd_ctl.sh app-start   # background
+   bash scripts/keyd_ctl.sh app-stop
+   ```
+
+   Use `app-test` and focus your target app to discover its window class. If the
+   logged class isn't `lyx`, edit the `[lyx]` section header in `keyd/app.conf`.
+
+---
+
 ## Regenerating the Lean Unicode symbols
 
 `lean-symbols/unicode-math-symbols.yml` is generated from the Lean 4 VS Code
@@ -190,6 +233,8 @@ Add your own symbols (that don't override Lean defaults) in
 | Loaded matches                              | `espanso match list`                                                 |
 | ydotool socket present / owned by you       | `ls -l /tmp/.ydotool_socket`                                         |
 | Reload keyd after editing `keyd/default.conf` | `bash scripts/keyd_ctl.sh reload`                                  |
+| Per-app mapper: window detected / socket    | `bash scripts/keyd_ctl.sh app-test`                                  |
+| Are you in the `keyd` group?                | `id \| grep keyd`                                                    |
 
 **Common pitfalls (and the fixes baked into these scripts):**
 
@@ -203,6 +248,14 @@ Add your own symbols (that don't override Lean defaults) in
 - **`ydotool: Permission denied` / socket owned by root.** Don't run `ydotoold`
   under sudo. `start_ydotoold.sh` creates a user-owned socket and you must be in
   the `input` group.
+- **LyX hotstrings stop doing key actions (e.g. `jej` no longer sends Ctrl+M)
+  after a logout.** `ydotoold` is a session process and dies on logout; restart
+  it with `bash scripts/start_espanso_lyx_test_session.sh`. The handler injects
+  all keys via ydotool, so nothing works while the daemon is down.
+- **Per-app remap: "Failed to connect to /var/run/keyd.socket".** Your user is
+  not in the `keyd` group; run `sudo usermod -aG keyd "$USER"` and log out/in.
+- **Per-app remap: "extension doesn't appear to be running".** Install + enable
+  the keyd GNOME extension (see the per-application section), then re-login.
 - **`Ctrl+Super+E` does nothing.** keyd runs `command()` as **root** with a
   minimal environment (no `HOME`, restricted `PATH`). The wrapper at
   `/usr/local/bin/espanso-toggle-mode` sets `PATH`/`LINUXSHORTCUTS_ROOT`, the
@@ -227,6 +280,7 @@ from `keyd/default.conf` and reload keyd so the two don't collide.
 ```
 espanso-lyx-test.yml              # LyX hotstring matches (generated)
 keyd/default.conf                 # keyd remap config (installed to /etc/keyd/)
+keyd/app.conf                     # per-app remaps (installed to ~/.config/keyd/)
 lean-symbols/
   generate_mapping.py             # builds the Unicode symbol YAML from Lean data
   custom_non_overriding_map.yml   # your extra symbols
