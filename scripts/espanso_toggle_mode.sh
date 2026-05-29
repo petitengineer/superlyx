@@ -16,6 +16,10 @@ set -euo pipefail
 # usual bin dirs (espanso, notify-send) are always on PATH.
 export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin${PATH:+:$PATH}"
 
+# keyd runs this as root with no HOME; set -u would abort before we can re-exec
+# as the target user. Provide a safe fallback (the re-exec sets the real HOME).
+: "${HOME:=/root}"
+
 LOG_FILE="/tmp/espanso-toggle-mode.log"
 log() {
   printf '%s [euid=%s] %s\n' "$(date '+%F %T')" "$(id -u)" "$*" >> "$LOG_FILE" 2>/dev/null || true

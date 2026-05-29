@@ -19,16 +19,21 @@ CONFIG_SRC="$ROOT/keyd/default.conf"
 CONFIG_DST="/etc/keyd/default.conf"
 TOGGLE_SCRIPT_SRC="$ROOT/scripts/espanso_toggle_mode.sh"
 TOGGLE_SCRIPT_DST="/usr/local/bin/espanso-toggle-mode"
+KEYD_CMD_LOG="/tmp/espanso-keyd-cmd.log"
 
 install_toggle_wrapper() {
   sudo tee "$TOGGLE_SCRIPT_DST" >/dev/null <<EOF
 #!/usr/bin/env bash
 # Wrapper invoked by keyd command() (runs as root with a minimal env).
+# First line logs unconditionally so we can confirm keyd actually fired it.
+echo "\$(date '+%F %T') keyd fired wrapper (euid=\$(id -u)) args: \$*" >> "$KEYD_CMD_LOG" 2>/dev/null || true
 export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 export LINUXSHORTCUTS_ROOT="$ROOT"
-exec /usr/bin/bash "$TOGGLE_SCRIPT_SRC" "\$@"
+exec /usr/bin/bash "$TOGGLE_SCRIPT_SRC" toggle >> "$KEYD_CMD_LOG" 2>&1
 EOF
   sudo chmod 755 "$TOGGLE_SCRIPT_DST"
+  sudo touch "$KEYD_CMD_LOG" 2>/dev/null || true
+  sudo chmod 666 "$KEYD_CMD_LOG" 2>/dev/null || true
 }
 
 install_config() {
@@ -77,13 +82,16 @@ show_status() {
     echo "Not installed: $CONFIG_DST"
   fi
   echo
-  echo "=== espanso mode toggle helper ==="
-  if [[ -x "$TOGGLE_SCRIPT_DST" ]]; then
+  echo "=== espanso toggle wrapper ==="
+  if [[ -f "$TOGGLE_SCRIPT_DST" ]]; then
     ls -l "$TOGGLE_SCRIPT_DST"
-    runuser -u "${SUDO_USER:-$USER}" -- "$TOGGLE_SCRIPT_DST" --status 2>/dev/null || true
   else
-    echo "Not installed: $TOGGLE_SCRIPT_DST"
+    echo "Not installed: $TOGGLE_SCRIPT_DST (run: bash scripts/keyd_ctl.sh install)"
   fi
+  echo
+  echo "Ctrl+Super+E is bound in keyd ([control+meta] e = command(...))."
+  echo "After pressing it, check whether keyd fired the wrapper:"
+  echo "  tail -n 20 $KEYD_CMD_LOG"
 }
 
 case "${1:-}" in
