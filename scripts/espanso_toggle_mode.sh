@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Toggle espanso match mode: LyX hotstrings <-> Lean unicode symbols.
 #
-# Uses a single symlink (~/.config/espanso/match/active.yml) that points at
-# the repo source file for the selected mode.
+# Writes the selected mode's matches into a single active file
+# (~/.config/espanso/match/active.yml). It is a real file copy, not a symlink:
+# espanso reloads on a content change but not on a symlink retarget.
 #
 # Bound from keyd: Ctrl+Super+E
 # Can also run manually:
@@ -45,7 +46,7 @@ TARGET_USER="${ESPANSO_TOGGLE_USER:-Jonny}"
 STATE_FILE="${XDG_CACHE_HOME:-$HOME/.cache}/espanso/active_match_mode"
 MATCH_DIR="${HOME}/.config/espanso/match"
 SCRIPT_DIR="${MATCH_DIR}/scripts"
-ACTIVE_LINK="${MATCH_DIR}/active.yml"
+ACTIVE_FILE="${MATCH_DIR}/active.yml"
 LYX_SRC="${ROOT}/espanso-lyx-test.yml"
 UNICODE_SRC="${ROOT}/lean-symbols/unicode-math-symbols.yml"
 
@@ -98,7 +99,12 @@ set_active_mode() {
   mkdir -p "$MATCH_DIR"
   deploy_handler_scripts
   remove_legacy_match_files
-  ln -sf "$target" "$ACTIVE_LINK"
+  # Write active.yml as a real file (not a symlink). Overwriting its contents
+  # reliably triggers espanso's file watcher to reload; retargeting a symlink
+  # does NOT, so the mode never actually changed. rm first so we never write
+  # through a stale symlink into the repo source file.
+  rm -f "$ACTIVE_FILE"
+  cp "$target" "$ACTIVE_FILE"
 }
 
 enable_lyx() {
@@ -112,15 +118,9 @@ enable_unicode() {
 }
 
 current_mode() {
-  if [[ -L "$ACTIVE_LINK" ]]; then
-    local target
-    target="$(readlink -f "$ACTIVE_LINK")"
-    case "$target" in
-      "$LYX_SRC") echo "lyx" ;;
-      "$UNICODE_SRC") echo "unicode" ;;
-      *) echo "unknown" ;;
-    esac
-    return
+  if [[ -f "$ACTIVE_FILE" ]]; then
+    if cmp -s "$ACTIVE_FILE" "$LYX_SRC"; then echo "lyx"; return; fi
+    if cmp -s "$ACTIVE_FILE" "$UNICODE_SRC"; then echo "unicode"; return; fi
   fi
   if [[ -f "$STATE_FILE" ]]; then
     cat "$STATE_FILE"
@@ -129,26 +129,36 @@ current_mode() {
   echo "unknown"
 }
 
-reload_espanso() {
+ensure_espanso_loaded() {
   if ! command -v espanso >/dev/null 2>&1; then
     echo "espanso not found in PATH" >&2
     return 1
   fi
   espanso_session_env
-  espanso service stop 2>/dev/null || true
-  espanso service start --unmanaged 2>/dev/null || espanso-wayland start --unmanaged &
-  sleep 1
-  espanso cmd enable 2>/dev/null || true
+  # Do NOT restart a running espanso. It watches ~/.config/espanso and
+  # auto-reloads when active.yml's contents change (auto_restart defaults to on).
+  # Restarting from keyd's short-lived (root -> runuser) process is exactly
+  # what was killing the worker.
+  if espanso status 2>/dev/null | grep -qi "is running"; then
+    espanso cmd enable 2>/dev/null || true
+    return 0
+  fi
+  # Only when espanso is actually down: start it fully detached (setsid) so it
+  # survives this process and is reparented to init. No prior instance means no
+  # lock race.
+  setsid bash -c \
+    'espanso service start --unmanaged >/dev/null 2>&1 || espanso-wayland start --unmanaged >/dev/null 2>&1' \
+    </dev/null >/dev/null 2>&1 &
+  disown 2>/dev/null || true
 }
 
 show_status() {
   echo "Active espanso match mode: $(current_mode)"
   echo "State file: $STATE_FILE"
-  if [[ -L "$ACTIVE_LINK" ]]; then
-    ls -l "$ACTIVE_LINK"
-    echo "Target: $(readlink -f "$ACTIVE_LINK")"
+  if [[ -f "$ACTIVE_FILE" ]]; then
+    ls -l "$ACTIVE_FILE"
   else
-    echo "Symlink not set: $ACTIVE_LINK"
+    echo "Active match file not set: $ACTIVE_FILE"
   fi
 }
 
@@ -157,13 +167,13 @@ switch_to() {
   case "$mode" in
     lyx)
       enable_lyx
-      reload_espanso
+      ensure_espanso_loaded
       title="Espanso: LyX hotstrings"
       body="Math/LyX mode active (e.g. jej, fsmf)."
       ;;
     unicode)
       enable_unicode
-      reload_espanso
+      ensure_espanso_loaded
       title="Espanso: Unicode symbols"
       body="Lean unicode mode active (e.g. \\\\alpha then Tab)."
       ;;

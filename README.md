@@ -11,8 +11,10 @@ AutoHotkey LyX setup (`Remap.ahk`). It combines three layers:
   toggles Caps Lock, and `Ctrl+Super+E` toggles espanso between the two match
   modes (LyX hotstrings ⇄ Lean Unicode).
 
-Two espanso "modes" are swapped by repointing a single symlink
-(`~/.config/espanso/match/active.yml`):
+Two espanso "modes" are swapped by overwriting a single active match file
+(`~/.config/espanso/match/active.yml`). It's a real file copy rather than a
+symlink, because espanso's watcher reloads on a content change but not on a
+symlink retarget:
 
 | Mode      | Source file                              | Example                       |
 | --------- | ---------------------------------------- | ----------------------------- |

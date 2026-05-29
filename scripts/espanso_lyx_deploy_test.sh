@@ -16,7 +16,11 @@ echo "=== Deploying Espanso LyX config ==="
 python3 "${ROOT}/scripts/gen_espanso_lyx_hotstrings.py"
 mkdir -p "${CONFIG_DIR}/config" "${SCRIPT_DIR}"
 
-ln -sf "${ROOT}/espanso-lyx-test.yml" "${MATCH_DIR}/active.yml"
+# active.yml is a real file (not a symlink): espanso's watcher reloads on a
+# content change but not on a symlink retarget. rm first to drop any stale
+# symlink so we don't write through it into the repo source.
+rm -f "${MATCH_DIR}/active.yml"
+cp "${ROOT}/espanso-lyx-test.yml" "${MATCH_DIR}/active.yml"
 rm -f "${MATCH_DIR}/lyx-test.yml" "${MATCH_DIR}/unicode-math-symbols.yml"
 cp "${ROOT}/scripts/espanso_lyx_hotstring_handler.py" "${SCRIPT_DIR}/espanso_lyx_hotstring_handler.py"
 cp "${ROOT}/scripts/espanso_lyx_hotstrings_data.py" "${SCRIPT_DIR}/espanso_lyx_hotstrings_data.py"
@@ -24,7 +28,7 @@ chmod +x "${SCRIPT_DIR}/espanso_lyx_hotstring_handler.py"
 rm -f "${MATCH_DIR}/_lyx-test.yml" "${SCRIPT_DIR}/lyx_focus.py" "${CONFIG_DIR}/config/lyx.yml"
 
 echo "Deployed:"
-echo "  ${MATCH_DIR}/active.yml -> ${ROOT}/espanso-lyx-test.yml"
+echo "  ${MATCH_DIR}/active.yml (copy of ${ROOT}/espanso-lyx-test.yml)"
 echo "  ${SCRIPT_DIR}/espanso_lyx_hotstring_handler.py"
 echo "  ${SCRIPT_DIR}/espanso_lyx_hotstrings_data.py"
 echo
