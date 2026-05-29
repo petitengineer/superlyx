@@ -40,6 +40,15 @@ show_status() {
 }
 
 start_session() {
+  echo "=== keyd ordering check ==="
+  if systemctl is-active --quiet keyd 2>/dev/null; then
+    echo "keyd is active. espanso will be (re)started after it so it reads the"
+    echo "'keyd virtual keyboard' device (keyd grabs the physical keyboard)."
+  else
+    echo "keyd is not active (espanso will read the physical keyboard directly)."
+  fi
+  echo
+
   echo "=== Starting ydotoold ==="
   bash "$ROOT/scripts/start_ydotoold.sh"
   export YDOTOOL_SOCKET="$SOCKET"

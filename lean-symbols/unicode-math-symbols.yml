@@ -1,0 +1,5569 @@
+matches:
+- triggers:
+  - "\\!\t"
+  replace: ¬
+- triggers:
+  - "\\!!\t"
+  replace: ‼
+- triggers:
+  - "\\!?\t"
+  replace: ⁉
+- triggers:
+  - "\\\"A\t"
+  replace: Ä
+- triggers:
+  - "\\\"a\t"
+  replace: ä
+- triggers:
+  - "\\\"E\t"
+  replace: Ë
+- triggers:
+  - "\\\"e\t"
+  replace: ë
+- triggers:
+  - "\\\"I\t"
+  replace: Ï
+- triggers:
+  - "\\\"i\t"
+  replace: ï
+- triggers:
+  - "\\\"O\t"
+  replace: Ö
+- triggers:
+  - "\\\"o\t"
+  replace: ö
+- triggers:
+  - "\\\"U\t"
+  replace: Ü
+- triggers:
+  - "\\\"u\t"
+  replace: ü
+- triggers:
+  - "\\\"y\t"
+  replace: ÿ
+- triggers:
+  - "\\#\t"
+  replace: ♯
+- triggers:
+  - "\\&\t"
+  replace: ⅋
+- triggers:
+  - "\\'A\t"
+  replace: Á
+- triggers:
+  - "\\'a\t"
+  replace: á
+- triggers:
+  - "\\'E\t"
+  replace: É
+- triggers:
+  - "\\'e\t"
+  replace: é
+- triggers:
+  - "\\'I\t"
+  replace: Í
+- triggers:
+  - "\\'i\t"
+  replace: í
+- triggers:
+  - "\\'O\t"
+  replace: Ó
+- triggers:
+  - "\\'o\t"
+  replace: ó
+- triggers:
+  - "\\'U\t"
+  replace: Ú
+- triggers:
+  - "\\'u\t"
+  replace: ú
+- triggers:
+  - "\\'Y\t"
+  replace: Ý
+- triggers:
+  - "\\'y\t"
+  replace: ý
+- triggers:
+  - "\\((\t"
+  replace: ⸨
+- triggers:
+  - "\\(())\t"
+  replace: ⸨$CURSOR⸩
+- triggers:
+  - "\\()\t"
+  replace: ($CURSOR)
+- triggers:
+  - "\\()_\t"
+  replace: ($CURSOR)_
+- triggers:
+  - "\\(=\t"
+  replace: ≘
+- triggers:
+  - "\\([\t"
+  replace: ⟮
+- triggers:
+  - "\\([])'\t"
+  replace: ⟮$CURSOR⟯
+- triggers:
+  - "\\(b\t"
+  replace: ⟅
+- triggers:
+  - "\\))\t"
+  replace: ⸩
+- triggers:
+  - "\\)b\t"
+  replace: ⟆
+- triggers:
+  - "\\*\t"
+  replace: ⋆
+- triggers:
+  - "\\*=\t"
+  replace: ≛
+- triggers:
+  - "\\+ \t"
+  replace: ⊹
+- triggers:
+  - "\\-\t"
+  replace: ⁻¹
+- triggers:
+  - "\\---\t"
+  replace: ─
+- triggers:
+  - "\\--.\t"
+  replace: ╌
+- triggers:
+  - "\\--=\t"
+  replace: ═
+- triggers:
+  - "\\-->\t"
+  replace: ⟶
+- triggers:
+  - "\\--_\t"
+  replace: ━
+- triggers:
+  - "\\-1\t"
+  replace: ⁻¹
+- triggers:
+  - "\\-2\t"
+  replace: ⁻²
+- triggers:
+  - "\\-3\t"
+  replace: ⁻³
+- triggers:
+  - "\\-:\t"
+  replace: ∹
+- triggers:
+  - "\\->\t"
+  replace: →
+- triggers:
+  - "\\->n\t"
+  replace: ↛
+- triggers:
+  - "\\-]\t"
+  replace: ⁆
+- triggers:
+  - "\\-int\t"
+  replace: ⨍
+- triggers:
+  - "\\-o\t"
+  replace: ⊸
+- triggers:
+  - "\\-{A}\t"
+  replace: Ā
+- triggers:
+  - "\\-{a}\t"
+  replace: ā
+- triggers:
+  - "\\-{E}\t"
+  replace: Ē
+- triggers:
+  - "\\-{e}\t"
+  replace: ē
+- triggers:
+  - "\\-{I}\t"
+  replace: Ī
+- triggers:
+  - "\\-{i}\t"
+  replace: ī
+- triggers:
+  - "\\-{O}\t"
+  replace: Ō
+- triggers:
+  - "\\-{o}\t"
+  replace: ō
+- triggers:
+  - "\\-{U}\t"
+  replace: Ū
+- triggers:
+  - "\\-{u}\t"
+  replace: ū
+- triggers:
+  - "\\-|\t"
+  replace: ⊣
+- triggers:
+  - "\\-~\t"
+  replace: ≂
+- triggers:
+  - "\\.\t"
+  replace: ·
+- triggers:
+  - "\\.+\t"
+  replace: ∔
+- triggers:
+  - "\\.-\t"
+  replace: ∸
+- triggers:
+  - "\\...\t"
+  replace: ⋯
+- triggers:
+  - "\\.=\t"
+  replace: ≐
+- triggers:
+  - "\\.=.\t"
+  replace: ≑
+- triggers:
+  - "\\/\t"
+  replace: ⧸
+- triggers:
+  - "\\/L\t"
+  replace: Ł
+- triggers:
+  - "\\/O\t"
+  replace: Ø
+- triggers:
+  - "\\/o\t"
+  replace: ø
+- triggers:
+  - "\\0\t"
+  replace: ₀
+- triggers:
+  - "\\1\t"
+  replace: ₁
+- triggers:
+  - "\\2\t"
+  replace: ₂
+- triggers:
+  - "\\3\t"
+  replace: ₃
+- triggers:
+  - "\\4\t"
+  replace: ₄
+- triggers:
+  - "\\5\t"
+  replace: ₅
+- triggers:
+  - "\\6\t"
+  replace: ₆
+- triggers:
+  - "\\7\t"
+  replace: ₇
+- triggers:
+  - "\\8\t"
+  replace: ₈
+- triggers:
+  - "\\9\t"
+  replace: ₉
+- triggers:
+  - "\\:\t"
+  replace: ∶
+- triggers:
+  - "\\::\t"
+  replace: ∷
+- triggers:
+  - "\\::-\t"
+  replace: ∺
+- triggers:
+  - "\\:=\t"
+  replace: ≔
+- triggers:
+  - "\\:>\t"
+  replace: ⋗
+- triggers:
+  - "\\:~\t"
+  replace: ∻
+- triggers:
+  - "\\<\t"
+  replace: ⟨
+- triggers:
+  - "\\<-\t"
+  replace: ←
+- triggers:
+  - "\\<--\t"
+  replace: ⟵
+- triggers:
+  - "\\<-->\t"
+  replace: ⟷
+- triggers:
+  - "\\<->\t"
+  replace: ↔
+- triggers:
+  - "\\<->n\t"
+  replace: ↮
+- triggers:
+  - "\\<-n\t"
+  replace: ↚
+- triggers:
+  - "\\<:\t"
+  replace: ⋖
+- triggers:
+  - "\\<<\t"
+  replace: ⟪
+- triggers:
+  - "\\<=\t"
+  replace: ≤
+- triggers:
+  - "\\<=>\t"
+  replace: ⇔
+- triggers:
+  - "\\<=>n\t"
+  replace: ⇎
+- triggers:
+  - "\\<=n\t"
+  replace: ≰
+- triggers:
+  - "\\<>\t"
+  replace: ⟨$CURSOR⟩
+- triggers:
+  - "\\<|\t"
+  replace: ⧏
+- triggers:
+  - "\\<~\t"
+  replace: ≲
+- triggers:
+  - "\\<~n\t"
+  replace: ⋦
+- triggers:
+  - "\\<~nn\t"
+  replace: ≴
+- triggers:
+  - "\\=:\t"
+  replace: ≕
+- triggers:
+  - "\\==\t"
+  replace: ≡
+- triggers:
+  - "\\===\t"
+  replace: ≣
+- triggers:
+  - "\\==>\t"
+  replace: ⟹
+- triggers:
+  - "\\==n\t"
+  replace: ≢
+- triggers:
+  - "\\=>\t"
+  replace: ⇒
+- triggers:
+  - "\\=>n\t"
+  replace: ⇏
+- triggers:
+  - "\\=n\t"
+  replace: ≠
+- triggers:
+  - "\\=o\t"
+  replace: ≗
+- triggers:
+  - "\\>\t"
+  replace: ⟩
+- triggers:
+  - "\\>=\t"
+  replace: ≥
+- triggers:
+  - "\\>=n\t"
+  replace: ≱
+- triggers:
+  - "\\>>\t"
+  replace: ⟫
+- triggers:
+  - "\\>n\t"
+  replace: ≯
+- triggers:
+  - "\\>~\t"
+  replace: ≳
+- triggers:
+  - "\\>~n\t"
+  replace: ⋧
+- triggers:
+  - "\\>~nn\t"
+  replace: ≵
+- triggers:
+  - "\\?\t"
+  replace: ¿
+- triggers:
+  - "\\?!\t"
+  replace: ‽
+- triggers:
+  - "\\?=\t"
+  replace: ≟
+- triggers:
+  - "\\??\t"
+  replace: ⁇
+- triggers:
+  - "\\[-\t"
+  replace: ⁅
+- triggers:
+  - "\\[--]\t"
+  replace: ⁅$CURSOR⁆
+- triggers:
+  - "\\[[\t"
+  replace: ⟦
+- triggers:
+  - "\\[[]]\t"
+  replace: ⟦$CURSOR⟧
+- triggers:
+  - "\\[]\t"
+  replace: '[$CURSOR]'
+- triggers:
+  - "\\[]_\t"
+  replace: '[$CURSOR]_'
+- triggers:
+  - "\\\\\t"
+  replace: \
+- triggers:
+  - "\\])\t"
+  replace: ⟯
+- triggers:
+  - "\\]]\t"
+  replace: ⟧
+- triggers:
+  - "\\^(\t"
+  replace: ⁽
+- triggers:
+  - "\\^()\t"
+  replace: ⁽$CURSOR⁾
+- triggers:
+  - "\\^)\t"
+  replace: ⁾
+- triggers:
+  - "\\^+\t"
+  replace: ⁺
+- triggers:
+  - "\\^-\t"
+  replace: ⁻
+- triggers:
+  - "\\^-1\t"
+  replace: ⁻¹
+- triggers:
+  - "\\^0\t"
+  replace: ⁰
+- triggers:
+  - "\\^1\t"
+  replace: ¹
+- triggers:
+  - "\\^2\t"
+  replace: ²
+- triggers:
+  - "\\^3\t"
+  replace: ³
+- triggers:
+  - "\\^4\t"
+  replace: ⁴
+- triggers:
+  - "\\^5\t"
+  replace: ⁵
+- triggers:
+  - "\\^6\t"
+  replace: ⁶
+- triggers:
+  - "\\^7\t"
+  replace: ⁷
+- triggers:
+  - "\\^8\t"
+  replace: ⁸
+- triggers:
+  - "\\^9\t"
+  replace: ⁹
+- triggers:
+  - "\\^=\t"
+  replace: ⁼
+- triggers:
+  - "\\^A\t"
+  replace: ᴬ
+- triggers:
+  - "\\^a\t"
+  replace: ᵃ
+- triggers:
+  - "\\^a_\t"
+  replace: ª
+- triggers:
+  - "\\^Ae\t"
+  replace: ᴭ
+- triggers:
+  - "\\^ain\t"
+  replace: ᵜ
+- triggers:
+  - "\\^alpha\t"
+  replace: ᵅ
+- triggers:
+  - "\\^B\t"
+  replace: ᴮ
+- triggers:
+  - "\\^b\t"
+  replace: ᵇ
+- triggers:
+  - "\\^Bbarred\t"
+  replace: ᴯ
+- triggers:
+  - "\\^beta\t"
+  replace: ᵝ
+- triggers:
+  - "\\^bot\t"
+  replace: ᗮ
+- triggers:
+  - "\\^c\t"
+  replace: ᶜ
+- triggers:
+  - "\\^ccurl\t"
+  replace: ᶝ
+- triggers:
+  - "\\^chi\t"
+  replace: ᵡ
+- triggers:
+  - "\\^D\t"
+  replace: ᴰ
+- triggers:
+  - "\\^d\t"
+  replace: ᵈ
+- triggers:
+  - "\\^E\t"
+  replace: ᴱ
+- triggers:
+  - "\\^e\t"
+  replace: ᵉ
+- triggers:
+  - "\\^eng\t"
+  replace: ᵑ
+- triggers:
+  - "\\^eopen\t"
+  replace: ᵋ
+- triggers:
+  - "\\^Ereversed\t"
+  replace: ᴲ
+- triggers:
+  - "\\^ereversedopen\t"
+  replace: ᶟ
+- triggers:
+  - "\\^esh\t"
+  replace: ᶴ
+- triggers:
+  - "\\^eth\t"
+  replace: ᶞ
+- triggers:
+  - "\\^ezh\t"
+  replace: ᶾ
+- triggers:
+  - "\\^f\t"
+  replace: ᶠ
+- triggers:
+  - "\\^G\t"
+  replace: ᴳ
+- triggers:
+  - "\\^g\t"
+  replace: ᵍ
+- triggers:
+  - "\\^gamma\t"
+  replace: ˠ
+- triggers:
+  - "\\^gscript\t"
+  replace: ᶢ
+- triggers:
+  - "\\^H\t"
+  replace: ᴴ
+- triggers:
+  - "\\^h\t"
+  replace: ʰ
+- triggers:
+  - "\\^heng\t"
+  replace: ꭜ
+- triggers:
+  - "\\^hhook\t"
+  replace: ʱ
+- triggers:
+  - "\\^Hstroke\t"
+  replace: ꟸ
+- triggers:
+  - "\\^hwithhook\t"
+  replace: ʱ
+- triggers:
+  - "\\^I\t"
+  replace: ᴵ
+- triggers:
+  - "\\^i\t"
+  replace: ⁱ
+- triggers:
+  - "\\^iota\t"
+  replace: ᶥ
+- triggers:
+  - "\\^Ismall\t"
+  replace: ᶦ
+- triggers:
+  - "\\^Istroke\t"
+  replace: ᶧ
+- triggers:
+  - "\\^istroke\t"
+  replace: ᶤ
+- triggers:
+  - "\\^J\t"
+  replace: ᴶ
+- triggers:
+  - "\\^j\t"
+  replace: ʲ
+- triggers:
+  - "\\^jtail\t"
+  replace: ᶨ
+- triggers:
+  - "\\^K\t"
+  replace: ᴷ
+- triggers:
+  - "\\^k\t"
+  replace: ᵏ
+- triggers:
+  - "\\^L\t"
+  replace: ᴸ
+- triggers:
+  - "\\^l\t"
+  replace: ˡ
+- triggers:
+  - "\\^lhook\t"
+  replace: ᶪ
+- triggers:
+  - "\\^lretroflexhook\t"
+  replace: ᶩ
+- triggers:
+  - "\\^ls\t"
+  replace: ꭝ
+- triggers:
+  - "\\^Lsmall\t"
+  replace: ᶫ
+- triggers:
+  - "\\^ltilde\t"
+  replace: ꭞ
+- triggers:
+  - "\\^M\t"
+  replace: ᴹ
+- triggers:
+  - "\\^m\t"
+  replace: ᵐ
+- triggers:
+  - "\\^mhook\t"
+  replace: ᶬ
+- triggers:
+  - "\\^N\t"
+  replace: ᴺ
+- triggers:
+  - "\\^n\t"
+  replace: ⁿ
+- triggers:
+  - "\\^nlefthook\t"
+  replace: ᶮ
+- triggers:
+  - "\\^nretroflexhook\t"
+  replace: ᶯ
+- triggers:
+  - "\\^Nreversed\t"
+  replace: ᴻ
+- triggers:
+  - "\\^Nsmall\t"
+  replace: ᶰ
+- triggers:
+  - "\\^O\t"
+  replace: ᴼ
+- triggers:
+  - "\\^o\t"
+  replace: ᵒ
+- triggers:
+  - "\\^o_\t"
+  replace: º
+- triggers:
+  - "\\^obarred\t"
+  replace: ᶱ
+- triggers:
+  - "\\^obottom\t"
+  replace: ᵕ
+- triggers:
+  - "\\^oe\t"
+  replace: ꟹ
+- triggers:
+  - "\\^oopen\t"
+  replace: ᵓ
+- triggers:
+  - "\\^otop\t"
+  replace: ᵔ
+- triggers:
+  - "\\^Ou\t"
+  replace: ᴽ
+- triggers:
+  - "\\^P\t"
+  replace: ᴾ
+- triggers:
+  - "\\^p\t"
+  replace: ᵖ
+- triggers:
+  - "\\^perp\t"
+  replace: ᗮ
+- triggers:
+  - "\\^phi\t"
+  replace: ᶲ
+- triggers:
+  - "\\^R\t"
+  replace: ᴿ
+- triggers:
+  - "\\^r\t"
+  replace: ʳ
+- triggers:
+  - "\\^Rinverted\t"
+  replace: ʶ
+- triggers:
+  - "\\^s\t"
+  replace: ˢ
+- triggers:
+  - "\\^schwa\t"
+  replace: ᵊ
+- triggers:
+  - "\\^shook\t"
+  replace: ᶳ
+- triggers:
+  - "\\^SM\t"
+  replace: ℠
+- triggers:
+  - "\\^stop\t"
+  replace: ˤ
+- triggers:
+  - "\\^T\t"
+  replace: ᵀ
+- triggers:
+  - "\\^t\t"
+  replace: ᵗ
+- triggers:
+  - "\\^TEL\t"
+  replace: ℡
+- triggers:
+  - "\\^theta\t"
+  replace: ᶿ
+- triggers:
+  - "\\^TM\t"
+  replace: ™
+- triggers:
+  - "\\^turneda\t"
+  replace: ᵄ
+- triggers:
+  - "\\^turnedae\t"
+  replace: ᵆ
+- triggers:
+  - "\\^turnedalpha\t"
+  replace: ᶛ
+- triggers:
+  - "\\^turnede\t"
+  replace: ᵌ
+- triggers:
+  - "\\^turnedh\t"
+  replace: ᶣ
+- triggers:
+  - "\\^turnedi\t"
+  replace: ᵎ
+- triggers:
+  - "\\^turnedm\t"
+  replace: ᵚ
+- triggers:
+  - "\\^turnedmleg\t"
+  replace: ᶭ
+- triggers:
+  - "\\^turnedr\t"
+  replace: ʴ
+- triggers:
+  - "\\^turnedrhook\t"
+  replace: ʵ
+- triggers:
+  - "\\^turnedrwithhook\t"
+  replace: ʵ
+- triggers:
+  - "\\^turnedv\t"
+  replace: ᶺ
+- triggers:
+  - "\\^twithpalatalhook\t"
+  replace: ᶵ
+- triggers:
+  - "\\^U\t"
+  replace: ᵁ
+- triggers:
+  - "\\^u\t"
+  replace: ᵘ
+- triggers:
+  - "\\^ubar\t"
+  replace: ᶶ
+- triggers:
+  - "\\^uhook\t"
+  replace: ꭟ
+- triggers:
+  - "\\^upsilon\t"
+  replace: ᶷ
+- triggers:
+  - "\\^usideways\t"
+  replace: ᵙ
+- triggers:
+  - "\\^Usmall\t"
+  replace: ᶸ
+- triggers:
+  - "\\^V\t"
+  replace: ⱽ
+- triggers:
+  - "\\^v\t"
+  replace: ᵛ
+- triggers:
+  - "\\^vargamma\t"
+  replace: ᵞ
+- triggers:
+  - "\\^varphi\t"
+  replace: ᵠ
+- triggers:
+  - "\\^vhook\t"
+  replace: ᶹ
+- triggers:
+  - "\\^W\t"
+  replace: ᵂ
+- triggers:
+  - "\\^w\t"
+  replace: ʷ
+- triggers:
+  - "\\^x\t"
+  replace: ˣ
+- triggers:
+  - "\\^y\t"
+  replace: ʸ
+- triggers:
+  - "\\^z\t"
+  replace: ᶻ
+- triggers:
+  - "\\^zcurl\t"
+  replace: ᶽ
+- triggers:
+  - "\\^zretroflexhook\t"
+  replace: ᶼ
+- triggers:
+  - "\\^{A}\t"
+  replace: Â
+- triggers:
+  - "\\^{a}\t"
+  replace: â
+- triggers:
+  - "\\^{E}\t"
+  replace: Ê
+- triggers:
+  - "\\^{e}\t"
+  replace: ê
+- triggers:
+  - "\\^{I}\t"
+  replace: Î
+- triggers:
+  - "\\^{i}\t"
+  replace: î
+- triggers:
+  - "\\^{O}\t"
+  replace: Ô
+- triggers:
+  - "\\^{o}\t"
+  replace: ô
+- triggers:
+  - "\\^{U}\t"
+  replace: Û
+- triggers:
+  - "\\^{u}\t"
+  replace: û
+- triggers:
+  - "\\_(\t"
+  replace: ₍
+- triggers:
+  - "\\_()\t"
+  replace: ₍$CURSOR₎
+- triggers:
+  - "\\_)\t"
+  replace: ₎
+- triggers:
+  - "\\_+\t"
+  replace: ₊
+- triggers:
+  - "\\_-\t"
+  replace: ₋
+- triggers:
+  - "\\_0\t"
+  replace: ₀
+- triggers:
+  - "\\_1\t"
+  replace: ₁
+- triggers:
+  - "\\_2\t"
+  replace: ₂
+- triggers:
+  - "\\_3\t"
+  replace: ₃
+- triggers:
+  - "\\_4\t"
+  replace: ₄
+- triggers:
+  - "\\_5\t"
+  replace: ₅
+- triggers:
+  - "\\_6\t"
+  replace: ₆
+- triggers:
+  - "\\_7\t"
+  replace: ₇
+- triggers:
+  - "\\_8\t"
+  replace: ₈
+- triggers:
+  - "\\_9\t"
+  replace: ₉
+- triggers:
+  - "\\_=\t"
+  replace: ₌
+- triggers:
+  - "\\_a\t"
+  replace: ₐ
+- triggers:
+  - "\\_e\t"
+  replace: ₑ
+- triggers:
+  - "\\_h\t"
+  replace: ₕ
+- triggers:
+  - "\\_i\t"
+  replace: ᵢ
+- triggers:
+  - "\\_j\t"
+  replace: ⱼ
+- triggers:
+  - "\\_k\t"
+  replace: ₖ
+- triggers:
+  - "\\_l\t"
+  replace: ₗ
+- triggers:
+  - "\\_m\t"
+  replace: ₘ
+- triggers:
+  - "\\_n\t"
+  replace: ₙ
+- triggers:
+  - "\\_o\t"
+  replace: ₒ
+- triggers:
+  - "\\_p\t"
+  replace: ₚ
+- triggers:
+  - "\\_r\t"
+  replace: ᵣ
+- triggers:
+  - "\\_s\t"
+  replace: ₛ
+- triggers:
+  - "\\_t\t"
+  replace: ₜ
+- triggers:
+  - "\\_u\t"
+  replace: ᵤ
+- triggers:
+  - "\\_v\t"
+  replace: ᵥ
+- triggers:
+  - "\\_x\t"
+  replace: ₓ
+- triggers:
+  - "\\`A\t"
+  replace: À
+- triggers:
+  - "\\`a\t"
+  replace: à
+- triggers:
+  - "\\`E\t"
+  replace: È
+- triggers:
+  - "\\`e\t"
+  replace: è
+- triggers:
+  - "\\`I\t"
+  replace: Ì
+- triggers:
+  - "\\`i\t"
+  replace: ì
+- triggers:
+  - "\\`O\t"
+  replace: Ò
+- triggers:
+  - "\\`o\t"
+  replace: ò
+- triggers:
+  - "\\`U\t"
+  replace: Ù
+- triggers:
+  - "\\`u\t"
+  replace: ù
+- triggers:
+  - "\\A\t"
+  replace: 𝔸
+- triggers:
+  - "\\a\t"
+  replace: α
+- triggers:
+  - "\\AA\t"
+  replace: Å
+- triggers:
+  - "\\aa\t"
+  replace: å
+- triggers:
+  - "\\addopposite\t"
+  replace: ᵃᵒᵖ
+- triggers:
+  - "\\AE\t"
+  replace: Æ
+- triggers:
+  - "\\ae\t"
+  replace: æ
+- triggers:
+  - "\\aeeqfun\t"
+  replace: →ₘ
+- triggers:
+  - "\\aleph\t"
+  replace: ℵ
+- triggers:
+  - "\\aleph0\t"
+  replace: ℵ₀
+- triggers:
+  - "\\alghom\t"
+  replace: →ₐ
+- triggers:
+  - "\\all\t"
+  replace: ∀
+- triggers:
+  - "\\all^f\t"
+  replace: ∀ᶠ
+- triggers:
+  - "\\all^m\t"
+  replace: ∀ᵐ
+- triggers:
+  - "\\allf\t"
+  replace: ∀ᶠ
+- triggers:
+  - "\\allm\t"
+  replace: ∀ᵐ
+- triggers:
+  - "\\Alpha\t"
+  replace: Α
+- triggers:
+  - "\\alpha\t"
+  replace: α
+- triggers:
+  - "\\amalg\t"
+  replace: ∐
+- triggers:
+  - "\\an\t"
+  replace: ∧
+- triggers:
+  - "\\And\t"
+  replace: ⋀
+- triggers:
+  - "\\and\t"
+  replace: ∧
+- triggers:
+  - "\\and=\t"
+  replace: ≙
+- triggers:
+  - "\\angle\t"
+  replace: ∠
+- triggers:
+  - "\\angstrom\t"
+  replace: Å
+- triggers:
+  - "\\aop\t"
+  replace: ᵃᵒᵖ
+- triggers:
+  - "\\apl\t"
+  replace: ⌶
+- triggers:
+  - "\\approx\t"
+  replace: ≈
+- triggers:
+  - "\\approxeq\t"
+  replace: ≊
+- triggers:
+  - "\\ast\t"
+  replace: ∗
+- triggers:
+  - "\\asterisk\t"
+  replace: ⁎
+- triggers:
+  - "\\asymp\t"
+  replace: ≍
+- triggers:
+  - "\\austral\t"
+  replace: ₳
+- triggers:
+  - "\\average\t"
+  replace: ⨍
+- triggers:
+  - "\\b\t"
+  replace: β
+- triggers:
+  - "\\b+\t"
+  replace: ⊞
+- triggers:
+  - "\\b-\t"
+  replace: ⊟
+- triggers:
+  - "\\b.\t"
+  replace: ⊡
+- triggers:
+  - "\\b0\t"
+  replace: 𝟘
+- triggers:
+  - "\\b1\t"
+  replace: 𝟙
+- triggers:
+  - "\\b2\t"
+  replace: 𝟚
+- triggers:
+  - "\\b3\t"
+  replace: 𝟛
+- triggers:
+  - "\\b4\t"
+  replace: 𝟜
+- triggers:
+  - "\\b5\t"
+  replace: 𝟝
+- triggers:
+  - "\\b6\t"
+  replace: 𝟞
+- triggers:
+  - "\\b7\t"
+  replace: 𝟟
+- triggers:
+  - "\\b8\t"
+  replace: 𝟠
+- triggers:
+  - "\\b9\t"
+  replace: 𝟡
+- triggers:
+  - "\\backcong\t"
+  replace: ≌
+- triggers:
+  - "\\backepsilon\t"
+  replace: ∍
+- triggers:
+  - "\\backprime\t"
+  replace: ‵
+- triggers:
+  - "\\backsim\t"
+  replace: ∽
+- triggers:
+  - "\\backsimeq\t"
+  replace: ⋍
+- triggers:
+  - "\\barwedge\t"
+  replace: ⊼
+- triggers:
+  - "\\bb\t"
+  replace: 𝔹
+- triggers:
+  - "\\bbA\t"
+  replace: 𝔸
+- triggers:
+  - "\\bba\t"
+  replace: 𝕒
+- triggers:
+  - "\\bbB\t"
+  replace: 𝔹
+- triggers:
+  - "\\bbb\t"
+  replace: 𝕓
+- triggers:
+  - "\\bbC\t"
+  replace: ℂ
+- triggers:
+  - "\\bbc\t"
+  replace: 𝕔
+- triggers:
+  - "\\bbD\t"
+  replace: 𝔻
+- triggers:
+  - "\\bbd\t"
+  replace: 𝕕
+- triggers:
+  - "\\bbE\t"
+  replace: 𝔼
+- triggers:
+  - "\\bbe\t"
+  replace: 𝕖
+- triggers:
+  - "\\bbF\t"
+  replace: 𝔽
+- triggers:
+  - "\\bbf\t"
+  replace: 𝕗
+- triggers:
+  - "\\bbG\t"
+  replace: 𝔾
+- triggers:
+  - "\\bbg\t"
+  replace: 𝕘
+- triggers:
+  - "\\bbH\t"
+  replace: ℍ
+- triggers:
+  - "\\bbh\t"
+  replace: 𝕙
+- triggers:
+  - "\\bbI\t"
+  replace: 𝕀
+- triggers:
+  - "\\bbi\t"
+  replace: 𝕚
+- triggers:
+  - "\\bbJ\t"
+  replace: 𝕁
+- triggers:
+  - "\\bbj\t"
+  replace: 𝕛
+- triggers:
+  - "\\bbK\t"
+  replace: 𝕂
+- triggers:
+  - "\\bbk\t"
+  replace: 𝕜
+- triggers:
+  - "\\bbL\t"
+  replace: 𝕃
+- triggers:
+  - "\\bbl\t"
+  replace: 𝕝
+- triggers:
+  - "\\bbM\t"
+  replace: 𝕄
+- triggers:
+  - "\\bbm\t"
+  replace: 𝕞
+- triggers:
+  - "\\bbN\t"
+  replace: ℕ
+- triggers:
+  - "\\bbn\t"
+  replace: 𝕟
+- triggers:
+  - "\\bbO\t"
+  replace: 𝕆
+- triggers:
+  - "\\bbo\t"
+  replace: 𝕠
+- triggers:
+  - "\\bbP\t"
+  replace: ℙ
+- triggers:
+  - "\\bbp\t"
+  replace: 𝕡
+- triggers:
+  - "\\bbQ\t"
+  replace: ℚ
+- triggers:
+  - "\\bbq\t"
+  replace: 𝕢
+- triggers:
+  - "\\bbR\t"
+  replace: ℝ
+- triggers:
+  - "\\bbr\t"
+  replace: 𝕣
+- triggers:
+  - "\\bbS\t"
+  replace: 𝕊
+- triggers:
+  - "\\bbs\t"
+  replace: 𝕤
+- triggers:
+  - "\\bbT\t"
+  replace: 𝕋
+- triggers:
+  - "\\bbt\t"
+  replace: 𝕥
+- triggers:
+  - "\\bbU\t"
+  replace: 𝕌
+- triggers:
+  - "\\bbu\t"
+  replace: 𝕦
+- triggers:
+  - "\\bbV\t"
+  replace: 𝕍
+- triggers:
+  - "\\bbv\t"
+  replace: 𝕧
+- triggers:
+  - "\\bbW\t"
+  replace: 𝕎
+- triggers:
+  - "\\bbw\t"
+  replace: 𝕨
+- triggers:
+  - "\\bbX\t"
+  replace: 𝕏
+- triggers:
+  - "\\bbx\t"
+  replace: 𝕩
+- triggers:
+  - "\\bbY\t"
+  replace: 𝕐
+- triggers:
+  - "\\bby\t"
+  replace: 𝕪
+- triggers:
+  - "\\bbZ\t"
+  replace: ℤ
+- triggers:
+  - "\\bbz\t"
+  replace: 𝕫
+- triggers:
+  - "\\bc\t"
+  replace: ℂ
+- triggers:
+  - "\\be\t"
+  replace: β
+- triggers:
+  - "\\because\t"
+  replace: ∵
+- triggers:
+  - "\\Beta\t"
+  replace: Β
+- triggers:
+  - "\\beta\t"
+  replace: β
+- triggers:
+  - "\\beth\t"
+  replace: ℶ
+- triggers:
+  - "\\between\t"
+  replace: ≬
+- triggers:
+  - "\\bfA\t"
+  replace: 𝐀
+- triggers:
+  - "\\bfa\t"
+  replace: 𝐚
+- triggers:
+  - "\\bfB\t"
+  replace: 𝐁
+- triggers:
+  - "\\bfb\t"
+  replace: 𝐛
+- triggers:
+  - "\\bfC\t"
+  replace: 𝐂
+- triggers:
+  - "\\bfc\t"
+  replace: 𝐜
+- triggers:
+  - "\\bfD\t"
+  replace: 𝐃
+- triggers:
+  - "\\bfd\t"
+  replace: 𝐝
+- triggers:
+  - "\\bfE\t"
+  replace: 𝐄
+- triggers:
+  - "\\bfe\t"
+  replace: 𝐞
+- triggers:
+  - "\\bfF\t"
+  replace: 𝐅
+- triggers:
+  - "\\bff\t"
+  replace: 𝐟
+- triggers:
+  - "\\bfG\t"
+  replace: 𝐆
+- triggers:
+  - "\\bfg\t"
+  replace: 𝐠
+- triggers:
+  - "\\bfH\t"
+  replace: 𝐇
+- triggers:
+  - "\\bfh\t"
+  replace: 𝐡
+- triggers:
+  - "\\bfI\t"
+  replace: 𝐈
+- triggers:
+  - "\\bfi\t"
+  replace: 𝐢
+- triggers:
+  - "\\bfJ\t"
+  replace: 𝐉
+- triggers:
+  - "\\bfj\t"
+  replace: 𝐣
+- triggers:
+  - "\\bfK\t"
+  replace: 𝐊
+- triggers:
+  - "\\bfk\t"
+  replace: 𝐤
+- triggers:
+  - "\\bfL\t"
+  replace: 𝐋
+- triggers:
+  - "\\bfl\t"
+  replace: 𝐥
+- triggers:
+  - "\\bfM\t"
+  replace: 𝐌
+- triggers:
+  - "\\bfm\t"
+  replace: 𝐦
+- triggers:
+  - "\\bfN\t"
+  replace: 𝐍
+- triggers:
+  - "\\bfn\t"
+  replace: 𝐧
+- triggers:
+  - "\\bfO\t"
+  replace: 𝐎
+- triggers:
+  - "\\bfo\t"
+  replace: 𝐨
+- triggers:
+  - "\\bfP\t"
+  replace: 𝐏
+- triggers:
+  - "\\bfp\t"
+  replace: 𝐩
+- triggers:
+  - "\\bfQ\t"
+  replace: 𝐐
+- triggers:
+  - "\\bfq\t"
+  replace: 𝐪
+- triggers:
+  - "\\bfR\t"
+  replace: 𝐑
+- triggers:
+  - "\\bfr\t"
+  replace: 𝐫
+- triggers:
+  - "\\bfS\t"
+  replace: 𝐒
+- triggers:
+  - "\\bfs\t"
+  replace: 𝐬
+- triggers:
+  - "\\bfT\t"
+  replace: 𝐓
+- triggers:
+  - "\\bft\t"
+  replace: 𝐭
+- triggers:
+  - "\\bfU\t"
+  replace: 𝐔
+- triggers:
+  - "\\bfu\t"
+  replace: 𝐮
+- triggers:
+  - "\\bfV\t"
+  replace: 𝐕
+- triggers:
+  - "\\bfv\t"
+  replace: 𝐯
+- triggers:
+  - "\\bfW\t"
+  replace: 𝐖
+- triggers:
+  - "\\bfw\t"
+  replace: 𝐰
+- triggers:
+  - "\\bfX\t"
+  replace: 𝐗
+- triggers:
+  - "\\bfx\t"
+  replace: 𝐱
+- triggers:
+  - "\\bfY\t"
+  replace: 𝐘
+- triggers:
+  - "\\bfy\t"
+  replace: 𝐲
+- triggers:
+  - "\\bfZ\t"
+  replace: 𝐙
+- triggers:
+  - "\\bfz\t"
+  replace: 𝐳
+- triggers:
+  - "\\bigcap\t"
+  replace: ⋂
+- triggers:
+  - "\\bigcirc\t"
+  replace: ◯
+- triggers:
+  - "\\bigcoprod\t"
+  replace: ∐
+- triggers:
+  - "\\bigcup\t"
+  replace: ⋃
+- triggers:
+  - "\\bigglb\t"
+  replace: ⨅
+- triggers:
+  - "\\biginf\t"
+  replace: ⨅
+- triggers:
+  - "\\bigjoin\t"
+  replace: ⨆
+- triggers:
+  - "\\biglub\t"
+  replace: ⨆
+- triggers:
+  - "\\bigmeet\t"
+  replace: ⨅
+- triggers:
+  - "\\bigsolidus\t"
+  replace: ⧸
+- triggers:
+  - "\\bigsqcap\t"
+  replace: ⨅
+- triggers:
+  - "\\bigsqcup\t"
+  replace: ⨆
+- triggers:
+  - "\\bigstar\t"
+  replace: ★
+- triggers:
+  - "\\bigsup\t"
+  replace: ⨆
+- triggers:
+  - "\\bigtriangledown\t"
+  replace: ▽
+- triggers:
+  - "\\bigtriangleup\t"
+  replace: △
+- triggers:
+  - "\\bigvee\t"
+  replace: ⋁
+- triggers:
+  - "\\bigwedge\t"
+  replace: ⋀
+- triggers:
+  - "\\bihimp\t"
+  replace: ⇔
+- triggers:
+  - "\\bInter\t"
+  replace: ⋂
+- triggers:
+  - "\\biohazard\t"
+  replace: ☣
+- triggers:
+  - "\\blacklozenge\t"
+  replace: ✦
+- triggers:
+  - "\\blacksmiley\t"
+  replace: ☻
+- triggers:
+  - "\\blacksquare\t"
+  replace: ▪
+- triggers:
+  - "\\blacktriangle\t"
+  replace: ▴
+- triggers:
+  - "\\blacktriangledown\t"
+  replace: ▾
+- triggers:
+  - "\\blacktriangleleft\t"
+  replace: ◂
+- triggers:
+  - "\\blacktriangleright\t"
+  replace: ▸
+- triggers:
+  - "\\bn\t"
+  replace: ℕ
+- triggers:
+  - "\\bot\t"
+  replace: ⊥
+- triggers:
+  - "\\boundedcontinuousfunction\t"
+  replace: →ᵇ
+- triggers:
+  - "\\bowtie\t"
+  replace: ⋈
+- triggers:
+  - "\\Box\t"
+  replace: □
+- triggers:
+  - "\\boxmid\t"
+  replace: ◫
+- triggers:
+  - "\\boxminus\t"
+  replace: ⊟
+- triggers:
+  - "\\boxplus\t"
+  replace: ⊞
+- triggers:
+  - "\\boxtimes\t"
+  replace: ⊠
+- triggers:
+  - "\\bp\t"
+  replace: ℙ
+- triggers:
+  - "\\bq\t"
+  replace: ℚ
+- triggers:
+  - "\\br\t"
+  replace: ℝ
+- triggers:
+  - "\\bracketl\t"
+  replace: ⁅
+- triggers:
+  - "\\bracketr\t"
+  replace: ⁆
+- triggers:
+  - "\\brokenbar\t"
+  replace: ¦
+- triggers:
+  - "\\bsum\t"
+  replace: ⅀
+- triggers:
+  - "\\bu\t"
+  replace: •
+- triggers:
+  - "\\bub\t"
+  replace: •
+- triggers:
+  - "\\Bumpeq\t"
+  replace: ≎
+- triggers:
+  - "\\bumpeq\t"
+  replace: ≏
+- triggers:
+  - "\\bUnion\t"
+  replace: ⋃
+- triggers:
+  - "\\but\t"
+  replace: ‣
+- triggers:
+  - "\\buw\t"
+  replace: ◦
+- triggers:
+  - "\\bx\t"
+  replace: ⊠
+- triggers:
+  - "\\bz\t"
+  replace: ℤ
+- triggers:
+  - "\\C\t"
+  replace: ℂ
+- triggers:
+  - "\\c\t"
+  replace: χ
+- triggers:
+  - "\\Cap\t"
+  replace: ⋒
+- triggers:
+  - "\\cap\t"
+  replace: ∩
+- triggers:
+  - "\\caution\t"
+  replace: ☡
+- triggers:
+  - "\\cC\t"
+  replace: Ç
+- triggers:
+  - "\\cc\t"
+  replace: ç
+- triggers:
+  - "\\cdot\t"
+  replace: ·
+- triggers:
+  - "\\cdots\t"
+  replace: ⋯
+- triggers:
+  - "\\ce\t"
+  replace: ȩ
+- triggers:
+  - "\\cedi\t"
+  replace: ₵
+- triggers:
+  - "\\ceil\t"
+  replace: ⌈$CURSOR⌉
+- triggers:
+  - "\\celsius\t"
+  replace: ℃
+- triggers:
+  - "\\cent\t"
+  replace: ¢
+- triggers:
+  - "\\centerdot\t"
+  replace: ·
+- triggers:
+  - "\\ch\t"
+  replace: χ
+- triggers:
+  - "\\checkmark\t"
+  replace: ✓
+- triggers:
+  - "\\Chi\t"
+  replace: Χ
+- triggers:
+  - "\\chi\t"
+  replace: χ
+- triggers:
+  - "\\ci\t"
+  replace: ●
+- triggers:
+  - "\\ci.\t"
+  replace: ◎
+- triggers:
+  - "\\ci..\t"
+  replace: ◌
+- triggers:
+  - "\\cib\t"
+  replace: ●
+- triggers:
+  - "\\ciO\t"
+  replace: ◯
+- triggers:
+  - "\\circ\t"
+  replace: ∘
+- triggers:
+  - "\\circeq\t"
+  replace: ≗
+- triggers:
+  - "\\circlearrowleft\t"
+  replace: ↺
+- triggers:
+  - "\\circlearrowright\t"
+  replace: ↻
+- triggers:
+  - "\\circledast\t"
+  replace: ⊛
+- triggers:
+  - "\\circledcirc\t"
+  replace: ⊚
+- triggers:
+  - "\\circleddash\t"
+  replace: ⊝
+- triggers:
+  - "\\circledR\t"
+  replace: ®
+- triggers:
+  - "\\circledS\t"
+  replace: Ⓢ
+- triggers:
+  - "\\ciw\t"
+  replace: ○
+- triggers:
+  - "\\cl\t"
+  replace: ⌞
+- triggers:
+  - "\\clL\t"
+  replace: ⌊
+- triggers:
+  - "\\cll\t"
+  replace: ⌞
+- triggers:
+  - "\\clR\t"
+  replace: ⌋
+- triggers:
+  - "\\clr\t"
+  replace: ⌟
+- triggers:
+  - "\\clubsuit\t"
+  replace: ♣
+- triggers:
+  - "\\coe\t"
+  replace: ↑
+- triggers:
+  - "\\colon\t"
+  replace: ₡
+- triggers:
+  - "\\coloneq\t"
+  replace: ≔
+- triggers:
+  - "\\Com\t"
+  replace: ℂ
+- triggers:
+  - "\\com\t"
+  replace: ℂ
+- triggers:
+  - "\\comp\t"
+  replace: ∘
+- triggers:
+  - "\\compl\t"
+  replace: ᶜ
+- triggers:
+  - "\\Complement\t"
+  replace: ∁
+- triggers:
+  - "\\complement\t"
+  replace: ᶜ
+- triggers:
+  - "\\complementprefix\t"
+  replace: ∁
+- triggers:
+  - "\\con\t"
+  replace: ⬝
+- triggers:
+  - "\\cong\t"
+  replace: ≅
+- triggers:
+  - "\\construction\t"
+  replace: 🚧
+- triggers:
+  - "\\coprod\t"
+  replace: ⨿
+- triggers:
+  - "\\copyright\t"
+  replace: ©
+- triggers:
+  - "\\covby\t"
+  replace: ⋖
+- triggers:
+  - "\\covers\t"
+  replace: ⋖
+- triggers:
+  - "\\crossproduct\t"
+  replace: ⨯
+- triggers:
+  - "\\cruzeiro\t"
+  replace: ₢
+- triggers:
+  - "\\cu\t"
+  replace: ⌜
+- triggers:
+  - "\\cuL\t"
+  replace: ⌈
+- triggers:
+  - "\\cul\t"
+  replace: ⌜
+- triggers:
+  - "\\Cup\t"
+  replace: ⋓
+- triggers:
+  - "\\cup\t"
+  replace: ∪
+- triggers:
+  - "\\cuR\t"
+  replace: ⌉
+- triggers:
+  - "\\cur\t"
+  replace: ⌝
+- triggers:
+  - "\\curlyeqprec\t"
+  replace: ⋞
+- triggers:
+  - "\\curlyeqsucc\t"
+  replace: ⋟
+- triggers:
+  - "\\curlypreceq\t"
+  replace: ≼
+- triggers:
+  - "\\curlyvee\t"
+  replace: ⋎
+- triggers:
+  - "\\curlywedge\t"
+  replace: ⋏
+- triggers:
+  - "\\currency\t"
+  replace: ¤
+- triggers:
+  - "\\curvearrowleft\t"
+  replace: ↶
+- triggers:
+  - "\\curvearrowright\t"
+  replace: ↷
+- triggers:
+  - "\\D\t"
+  replace: Δ
+- triggers:
+  - "\\d\t"
+  replace: ↓
+- triggers:
+  - "\\d-\t"
+  replace: ↓
+- triggers:
+  - "\\d-2\t"
+  replace: ⇊
+- triggers:
+  - "\\d-u-\t"
+  replace: ⇵
+- triggers:
+  - "\\d-|\t"
+  replace: ↧
+- triggers:
+  - "\\d=\t"
+  replace: ⇓
+- triggers:
+  - "\\d==\t"
+  replace: ⟱
+- triggers:
+  - "\\dag\t"
+  replace: †
+- triggers:
+  - "\\dagger\t"
+  replace: †
+- triggers:
+  - "\\daleth\t"
+  replace: ℸ
+- triggers:
+  - "\\dashv\t"
+  replace: ⊣
+- triggers:
+  - "\\dd-\t"
+  replace: ↡
+- triggers:
+  - "\\ddag\t"
+  replace: ‡
+- triggers:
+  - "\\ddagger\t"
+  replace: ‡
+- triggers:
+  - "\\ddots\t"
+  replace: ⋱
+- triggers:
+  - "\\de\t"
+  replace: δ
+- triggers:
+  - "\\def=\t"
+  replace: ≝
+- triggers:
+  - "\\defs\t"
+  replace: ≙
+- triggers:
+  - "\\degree\t"
+  replace: °
+- triggers:
+  - "\\Dei\t"
+  replace: Ϯ
+- triggers:
+  - "\\dei\t"
+  replace: ϯ
+- triggers:
+  - "\\Delta\t"
+  replace: Δ
+- triggers:
+  - "\\delta\t"
+  replace: δ
+- triggers:
+  - "\\dfinsupp\t"
+  replace: →ₚ
+- triggers:
+  - "\\DH\t"
+  replace: Ð
+- triggers:
+  - "\\dh\t"
+  replace: ð
+- triggers:
+  - "\\di\t"
+  replace: ◆
+- triggers:
+  - "\\di.\t"
+  replace: ◈
+- triggers:
+  - "\\diameter\t"
+  replace: ⌀
+- triggers:
+  - "\\Diamond\t"
+  replace: ◇
+- triggers:
+  - "\\diamond\t"
+  replace: ⋄
+- triggers:
+  - "\\diamondsuit\t"
+  replace: ♢
+- triggers:
+  - "\\dib\t"
+  replace: ◆
+- triggers:
+  - "\\die\t"
+  replace: ⚀
+- triggers:
+  - "\\Digamma\t"
+  replace: Ϝ
+- triggers:
+  - "\\digamma\t"
+  replace: ϝ
+- triggers:
+  - "\\directsum\t"
+  replace: ⨁
+- triggers:
+  - "\\div\t"
+  replace: ÷
+- triggers:
+  - "\\divideontimes\t"
+  replace: ⋇
+- triggers:
+  - "\\division\t"
+  replace: ÷
+- triggers:
+  - "\\diw\t"
+  replace: ◇
+- triggers:
+  - "\\dl\t"
+  replace: ↙
+- triggers:
+  - "\\dl-\t"
+  replace: ↙
+- triggers:
+  - "\\dl=\t"
+  replace: ⇙
+- triggers:
+  - "\\dong\t"
+  replace: ₫
+- triggers:
+  - "\\dot\t"
+  replace: ·
+- triggers:
+  - "\\doteq\t"
+  replace: ≐
+- triggers:
+  - "\\doteqdot\t"
+  replace: ≑
+- triggers:
+  - "\\dotplus\t"
+  replace: ∔
+- triggers:
+  - "\\dotsquare\t"
+  replace: ⊡
+- triggers:
+  - "\\Downarrow\t"
+  replace: ⇓
+- triggers:
+  - "\\downarrow\t"
+  replace: ↓
+- triggers:
+  - "\\downdownarrows\t"
+  replace: ⇊
+- triggers:
+  - "\\downleftharpoon\t"
+  replace: ⇃
+- triggers:
+  - "\\downrightharpoon\t"
+  replace: ⇂
+- triggers:
+  - "\\dr\t"
+  replace: ↘
+- triggers:
+  - "\\dr-\t"
+  replace: ↘
+- triggers:
+  - "\\dr=\t"
+  replace: ⇘
+- triggers:
+  - "\\drachma\t"
+  replace: ₯
+- triggers:
+  - "\\dvd\t"
+  replace: ∣
+- triggers:
+  - "\\dz\t"
+  replace: ↯
+- triggers:
+  - "\\e\t"
+  replace: ε
+- triggers:
+  - "\\ell\t"
+  replace: ℓ
+- triggers:
+  - "\\em\t"
+  replace: —
+- triggers:
+  - "\\empty\t"
+  replace: ∅
+- triggers:
+  - "\\emptyset\t"
+  replace: ∅
+- triggers:
+  - "\\en\t"
+  replace: –
+- triggers:
+  - "\\enat\t"
+  replace: ℕ∞
+- triggers:
+  - "\\ennreal\t"
+  replace: ℝ≥0∞
+- triggers:
+  - "\\entails\t"
+  replace: ⊢
+- triggers:
+  - "\\ep\t"
+  replace: ε
+- triggers:
+  - "\\eps\t"
+  replace: ε
+- triggers:
+  - "\\Epsilon\t"
+  replace: Ε
+- triggers:
+  - "\\epsilon\t"
+  replace: ε
+- triggers:
+  - "\\eqcirc\t"
+  replace: ≖
+- triggers:
+  - "\\eqcolon\t"
+  replace: ≕
+- triggers:
+  - "\\eqn\t"
+  replace: ≠
+- triggers:
+  - "\\eqslantgtr\t"
+  replace: ⋝
+- triggers:
+  - "\\eqslantless\t"
+  replace: ⋜
+- triggers:
+  - "\\equiv\t"
+  replace: ≃
+- triggers:
+  - "\\et\t"
+  replace: η
+- triggers:
+  - "\\Eta\t"
+  replace: Η
+- triggers:
+  - "\\eta\t"
+  replace: η
+- triggers:
+  - "\\euro\t"
+  replace: €
+- triggers:
+  - "\\ex\t"
+  replace: ∃
+- triggers:
+  - "\\exf\t"
+  replace: ∃ᶠ
+- triggers:
+  - "\\exists\t"
+  replace: ∃
+- triggers:
+  - "\\exn\t"
+  replace: ∄
+- triggers:
+  - "\\F\t"
+  replace: 𝔽
+- triggers:
+  - "\\f<\t"
+  replace: ‹
+- triggers:
+  - "\\f<<\t"
+  replace: «
+- triggers:
+  - "\\f<<>>\t"
+  replace: «$CURSOR»
+- triggers:
+  - "\\f<>\t"
+  replace: ‹$CURSOR›
+- triggers:
+  - "\\f>\t"
+  replace: ›
+- triggers:
+  - "\\f>>\t"
+  replace: »
+- triggers:
+  - "\\facsimile\t"
+  replace: ℻
+- triggers:
+  - "\\fallingdotseq\t"
+  replace: ≒
+- triggers:
+  - "\\Fei\t"
+  replace: Ϥ
+- triggers:
+  - "\\fei\t"
+  replace: ϥ
+- triggers:
+  - "\\female\t"
+  replace: ♀
+- triggers:
+  - "\\finprod\t"
+  replace: ∏ᶠ
+- triggers:
+  - "\\finsum\t"
+  replace: ∑ᶠ
+- triggers:
+  - "\\finsupp\t"
+  replace: →₀
+- triggers:
+  - "\\flat\t"
+  replace: ♭
+- triggers:
+  - "\\floor\t"
+  replace: ⌊$CURSOR⌋
+- triggers:
+  - "\\flq\t"
+  replace: ‹
+- triggers:
+  - "\\flqq\t"
+  replace: «
+- triggers:
+  - "\\forall\t"
+  replace: ∀
+- triggers:
+  - "\\frac\t"
+  replace: ¼
+- triggers:
+  - "\\frac1\t"
+  replace: ⅟
+- triggers:
+  - "\\frac12\t"
+  replace: ½
+- triggers:
+  - "\\frac13\t"
+  replace: ⅓
+- triggers:
+  - "\\frac14\t"
+  replace: ¼
+- triggers:
+  - "\\frac15\t"
+  replace: ⅕
+- triggers:
+  - "\\frac16\t"
+  replace: ⅙
+- triggers:
+  - "\\frac18\t"
+  replace: ⅛
+- triggers:
+  - "\\frac23\t"
+  replace: ⅔
+- triggers:
+  - "\\frac25\t"
+  replace: ⅖
+- triggers:
+  - "\\frac34\t"
+  replace: ¾
+- triggers:
+  - "\\frac35\t"
+  replace: ⅗
+- triggers:
+  - "\\frac38\t"
+  replace: ⅜
+- triggers:
+  - "\\frac45\t"
+  replace: ⅘
+- triggers:
+  - "\\frac56\t"
+  replace: ⅚
+- triggers:
+  - "\\frac58\t"
+  replace: ⅝
+- triggers:
+  - "\\frac78\t"
+  replace: ⅞
+- triggers:
+  - "\\frown\t"
+  replace: ⌢
+- triggers:
+  - "\\Frowny\t"
+  replace: ☹
+- triggers:
+  - "\\frq\t"
+  replace: ›
+- triggers:
+  - "\\frqq\t"
+  replace: »
+- triggers:
+  - "\\fun\t"
+  replace: λ
+- triggers:
+  - "\\functor\t"
+  replace: ⥤
+- triggers:
+  - "\\fuzzy\t"
+  replace: ‖
+- triggers:
+  - "\\G\t"
+  replace: Γ
+- triggers:
+  - "\\g\t"
+  replace: γ
+- triggers:
+  - "\\GA\t"
+  replace: Α
+- triggers:
+  - "\\Ga\t"
+  replace: α
+- triggers:
+  - "\\ga\t"
+  replace: γ
+- triggers:
+  - "\\Gamma\t"
+  replace: Γ
+- triggers:
+  - "\\gamma\t"
+  replace: γ
+- triggers:
+  - "\\Gangia\t"
+  replace: Ϫ
+- triggers:
+  - "\\gangia\t"
+  replace: ϫ
+- triggers:
+  - "\\GB\t"
+  replace: Β
+- triggers:
+  - "\\Gb\t"
+  replace: β
+- triggers:
+  - "\\GC\t"
+  replace: Χ
+- triggers:
+  - "\\Gc\t"
+  replace: χ
+- triggers:
+  - "\\GD\t"
+  replace: Δ
+- triggers:
+  - "\\Gd\t"
+  replace: δ
+- triggers:
+  - "\\GE\t"
+  replace: Ε
+- triggers:
+  - "\\Ge\t"
+  replace: ε
+- triggers:
+  - "\\ge\t"
+  replace: ≥
+- triggers:
+  - "\\gen\t"
+  replace: ≱
+- triggers:
+  - "\\geq\t"
+  replace: ≥
+- triggers:
+  - "\\geqn\t"
+  replace: ≱
+- triggers:
+  - "\\geqq\t"
+  replace: ≧
+- triggers:
+  - "\\geqslant\t"
+  replace: ≥
+- triggers:
+  - "\\gets\t"
+  replace: ←
+- triggers:
+  - "\\GF\t"
+  replace: Φ
+- triggers:
+  - "\\Gf\t"
+  replace: φ
+- triggers:
+  - "\\GG\t"
+  replace: Γ
+- triggers:
+  - "\\Gg\t"
+  replace: γ
+- triggers:
+  - "\\gg\t"
+  replace: ≫
+- triggers:
+  - "\\ggg\t"
+  replace: ⋙
+- triggers:
+  - "\\GI\t"
+  replace: Ι
+- triggers:
+  - "\\Gi\t"
+  replace: ι
+- triggers:
+  - "\\gimel\t"
+  replace: ℷ
+- triggers:
+  - "\\GK\t"
+  replace: Κ
+- triggers:
+  - "\\Gk\t"
+  replace: κ
+- triggers:
+  - "\\GL\t"
+  replace: Λ
+- triggers:
+  - "\\Gl\t"
+  replace: λ
+- triggers:
+  - "\\Gl-\t"
+  replace: ƛ
+- triggers:
+  - "\\Glb\t"
+  replace: ⨅
+- triggers:
+  - "\\glb\t"
+  replace: ⊓
+- triggers:
+  - "\\glq\t"
+  replace: ‚
+- triggers:
+  - "\\glqq\t"
+  replace: „
+- triggers:
+  - "\\GM\t"
+  replace: Μ
+- triggers:
+  - "\\Gm\t"
+  replace: μ
+- triggers:
+  - "\\GN\t"
+  replace: Ν
+- triggers:
+  - "\\Gn\t"
+  replace: ν
+- triggers:
+  - "\\gnapprox\t"
+  replace: ⋧
+- triggers:
+  - "\\gneq\t"
+  replace: ≩
+- triggers:
+  - "\\gneqq\t"
+  replace: ≩
+- triggers:
+  - "\\gnsim\t"
+  replace: ⋧
+- triggers:
+  - "\\GO\t"
+  replace: Ω
+- triggers:
+  - "\\Go\t"
+  replace: ω
+- triggers:
+  - "\\goal\t"
+  replace: ⊢
+- triggers:
+  - "\\GP\t"
+  replace: Ψ
+- triggers:
+  - "\\Gp\t"
+  replace: ψ
+- triggers:
+  - "\\GR\t"
+  replace: Ρ
+- triggers:
+  - "\\Gr\t"
+  replace: ρ
+- triggers:
+  - "\\grq\t"
+  replace: ‘
+- triggers:
+  - "\\grqq\t"
+  replace: “
+- triggers:
+  - "\\GS\t"
+  replace: Σ
+- triggers:
+  - "\\Gs\t"
+  replace: σ
+- triggers:
+  - "\\GT\t"
+  replace: Τ
+- triggers:
+  - "\\Gt\t"
+  replace: τ
+- triggers:
+  - "\\GTH\t"
+  replace: Θ
+- triggers:
+  - "\\Gth\t"
+  replace: θ
+- triggers:
+  - "\\gtrapprox\t"
+  replace: ≳
+- triggers:
+  - "\\gtrdot\t"
+  replace: ⋗
+- triggers:
+  - "\\gtreqless\t"
+  replace: ⋛
+- triggers:
+  - "\\gtreqqless\t"
+  replace: ⋛
+- triggers:
+  - "\\gtrless\t"
+  replace: ≷
+- triggers:
+  - "\\gtrsim\t"
+  replace: ≳
+- triggers:
+  - "\\GU\t"
+  replace: Υ
+- triggers:
+  - "\\Gu\t"
+  replace: υ
+- triggers:
+  - "\\guarani\t"
+  replace: ₲
+- triggers:
+  - "\\gvertneqq\t"
+  replace: ≩
+- triggers:
+  - "\\GX\t"
+  replace: Ξ
+- triggers:
+  - "\\Gx\t"
+  replace: ξ
+- triggers:
+  - "\\GZ\t"
+  replace: Ζ
+- triggers:
+  - "\\Gz\t"
+  replace: ζ
+- triggers:
+  - "\\H\t"
+  replace: ℍ
+- triggers:
+  - "\\h<\t"
+  replace: ❰
+- triggers:
+  - "\\h<>\t"
+  replace: ❰$CURSOR❱
+- triggers:
+  - "\\h>\t"
+  replace: ❱
+- triggers:
+  - "\\hbar\t"
+  replace: ℏ
+- triggers:
+  - "\\hcomp\t"
+  replace: ◫
+- triggers:
+  - "\\heartsuit\t"
+  replace: ♥
+- triggers:
+  - "\\heq\t"
+  replace: ≍
+- triggers:
+  - "\\Heta\t"
+  replace: Ͱ
+- triggers:
+  - "\\heta\t"
+  replace: ͱ
+- triggers:
+  - "\\heyting\t"
+  replace: ⇨
+- triggers:
+  - "\\himp\t"
+  replace: ⇨
+- triggers:
+  - "\\hnot\t"
+  replace: ￢
+- triggers:
+  - "\\hom\t"
+  replace: ⟶
+- triggers:
+  - "\\homotopy\t"
+  replace: ∼
+- triggers:
+  - "\\hookleftarrow\t"
+  replace: ↩
+- triggers:
+  - "\\hookrightarrow\t"
+  replace: ↪
+- triggers:
+  - "\\Hori\t"
+  replace: Ϩ
+- triggers:
+  - "\\hori\t"
+  replace: ϩ
+- triggers:
+  - "\\hryvnia\t"
+  replace: ₴
+- triggers:
+  - "\\I\t"
+  replace: ⋂
+- triggers:
+  - "\\i\t"
+  replace: ∩
+- triggers:
+  - "\\I0\t"
+  replace: ⋂₀
+- triggers:
+  - "\\iff\t"
+  replace: ↔
+- triggers:
+  - "\\Im\t"
+  replace: ℑ
+- triggers:
+  - "\\imath\t"
+  replace: ı
+- triggers:
+  - "\\imp\t"
+  replace: →
+- triggers:
+  - "\\in\t"
+  replace: ∈
+- triggers:
+  - "\\increment\t"
+  replace: ∆
+- triggers:
+  - "\\Inf\t"
+  replace: ⨅
+- triggers:
+  - "\\inf\t"
+  replace: ⊓
+- triggers:
+  - "\\infi\t"
+  replace: ⨅
+- triggers:
+  - "\\infty\t"
+  replace: ∞
+- triggers:
+  - "\\inn\t"
+  replace: ∉
+- triggers:
+  - "\\Int\t"
+  replace: ℤ
+- triggers:
+  - "\\int\t"
+  replace: ℤ
+- triggers:
+  - "\\integral\t"
+  replace: ∫
+- triggers:
+  - "\\integral-\t"
+  replace: ⨍
+- triggers:
+  - "\\Inter\t"
+  replace: ⋂
+- triggers:
+  - "\\inter\t"
+  replace: ∩
+- triggers:
+  - "\\intercal\t"
+  replace: ⊺
+- triggers:
+  - "\\intersection\t"
+  replace: ∩
+- triggers:
+  - "\\inv\t"
+  replace: ⁻¹
+- triggers:
+  - "\\io\t"
+  replace: ι
+- triggers:
+  - "\\Iota\t"
+  replace: Ι
+- triggers:
+  - "\\iota\t"
+  replace: ι
+- triggers:
+  - "\\iso\t"
+  replace: ≅
+- triggers:
+  - "\\Join\t"
+  replace: ⨆
+- triggers:
+  - "\\join\t"
+  replace: ⊔
+- triggers:
+  - "\\K\t"
+  replace: 𝕂
+- triggers:
+  - "\\ka\t"
+  replace: κ
+- triggers:
+  - "\\Kappa\t"
+  replace: Κ
+- triggers:
+  - "\\kappa\t"
+  replace: κ
+- triggers:
+  - "\\kelvin\t"
+  replace: K
+- triggers:
+  - "\\Khei\t"
+  replace: Ϧ
+- triggers:
+  - "\\khei\t"
+  replace: ϧ
+- triggers:
+  - "\\kI\t"
+  replace: Į
+- triggers:
+  - "\\ki\t"
+  replace: į
+- triggers:
+  - "\\kip\t"
+  replace: ₭
+- triggers:
+  - "\\Koppa\t"
+  replace: Ϟ
+- triggers:
+  - "\\koppa\t"
+  replace: ϟ
+- triggers:
+  - "\\L\t"
+  replace: Λ
+- triggers:
+  - "\\l\t"
+  replace: ←
+- triggers:
+  - "\\l-\t"
+  replace: ←
+- triggers:
+  - "\\l--\t"
+  replace: ⟵
+- triggers:
+  - "\\l-2\t"
+  replace: ⇇
+- triggers:
+  - "\\l->\t"
+  replace: ↢
+- triggers:
+  - "\\l-n\t"
+  replace: ↚
+- triggers:
+  - "\\l-r-\t"
+  replace: ⇆
+- triggers:
+  - "\\l-|\t"
+  replace: ↤
+- triggers:
+  - "\\l1\t"
+  replace: →₁
+- triggers:
+  - "\\l1simplefunc\t"
+  replace: →₁ₛ
+- triggers:
+  - "\\l=\t"
+  replace: ⇐
+- triggers:
+  - "\\l==\t"
+  replace: ⇚
+- triggers:
+  - "\\l=n\t"
+  replace: ⇍
+- triggers:
+  - "\\la\t"
+  replace: λ
+- triggers:
+  - "\\lam\t"
+  replace: λ
+- triggers:
+  - "\\Lambda\t"
+  replace: Λ
+- triggers:
+  - "\\lambda\t"
+  replace: λ
+- triggers:
+  - "\\Lamda\t"
+  replace: Λ
+- triggers:
+  - "\\lamda\t"
+  replace: λ
+- triggers:
+  - "\\langle\t"
+  replace: ⟨
+- triggers:
+  - "\\lari\t"
+  replace: ₾
+- triggers:
+  - "\\lbag\t"
+  replace: ⟅
+- triggers:
+  - "\\lceil\t"
+  replace: ⌈
+- triggers:
+  - "\\ldata\t"
+  replace: 《
+- triggers:
+  - "\\ldots\t"
+  replace: …
+- triggers:
+  - "\\ldq\t"
+  replace: “
+- triggers:
+  - "\\le\t"
+  replace: ≤
+- triggers:
+  - "\\leadsto\t"
+  replace: ↝
+- triggers:
+  - "\\Leftarrow\t"
+  replace: ⇐
+- triggers:
+  - "\\leftarrow\t"
+  replace: ←
+- triggers:
+  - "\\leftarrowtail\t"
+  replace: ↢
+- triggers:
+  - "\\leftharpoondown\t"
+  replace: ↽
+- triggers:
+  - "\\leftharpoonup\t"
+  replace: ↼
+- triggers:
+  - "\\leftleftarrows\t"
+  replace: ⇇
+- triggers:
+  - "\\Leftrightarrow\t"
+  replace: ⇔
+- triggers:
+  - "\\leftrightarrow\t"
+  replace: ↔
+- triggers:
+  - "\\leftrightarrows\t"
+  replace: ⇆
+- triggers:
+  - "\\leftrightharpoons\t"
+  replace: ⇋
+- triggers:
+  - "\\leftrightsquigarrow\t"
+  replace: ↭
+- triggers:
+  - "\\leftthreetimes\t"
+  replace: ⋋
+- triggers:
+  - "\\len\t"
+  replace: ≰
+- triggers:
+  - "\\leq\t"
+  replace: ≤
+- triggers:
+  - "\\leqn\t"
+  replace: ≰
+- triggers:
+  - "\\leqq\t"
+  replace: ≦
+- triggers:
+  - "\\leqslant\t"
+  replace: ≤
+- triggers:
+  - "\\lessapprox\t"
+  replace: ≲
+- triggers:
+  - "\\lessdot\t"
+  replace: ⋖
+- triggers:
+  - "\\lesseqgtr\t"
+  replace: ⋚
+- triggers:
+  - "\\lesseqqgtr\t"
+  replace: ⋚
+- triggers:
+  - "\\lessgtr\t"
+  replace: ≶
+- triggers:
+  - "\\lesssim\t"
+  replace: ≲
+- triggers:
+  - "\\Letter\t"
+  replace: ✉
+- triggers:
+  - "\\lf\t"
+  replace: ⧏
+- triggers:
+  - "\\lfloor\t"
+  replace: ⌊
+- triggers:
+  - "\\lhd\t"
+  replace: ◁
+- triggers:
+  - "\\liel\t"
+  replace: ⁅
+- triggers:
+  - "\\lier\t"
+  replace: ⁆
+- triggers:
+  - "\\linearmap\t"
+  replace: →ₗ
+- triggers:
+  - "\\lira\t"
+  replace: ₤
+- triggers:
+  - "\\Ll\t"
+  replace: ⋘
+- triggers:
+  - "\\ll\t"
+  replace: ≪
+- triggers:
+  - "\\ll-\t"
+  replace: ↞
+- triggers:
+  - "\\llbracket\t"
+  replace: 〚
+- triggers:
+  - "\\llcorner\t"
+  replace: ⌞
+- triggers:
+  - "\\Lleftarrow\t"
+  replace: ⇚
+- triggers:
+  - "\\lnapprox\t"
+  replace: ⋦
+- triggers:
+  - "\\lneq\t"
+  replace: ≨
+- triggers:
+  - "\\lneqq\t"
+  replace: ≨
+- triggers:
+  - "\\lnot\t"
+  replace: ¬
+- triggers:
+  - "\\lnsim\t"
+  replace: ⋦
+- triggers:
+  - "\\Longleftarrow\t"
+  replace: ⇐
+- triggers:
+  - "\\longleftarrow\t"
+  replace: ⟵
+- triggers:
+  - "\\Longleftrightarrow\t"
+  replace: ⇔
+- triggers:
+  - "\\longleftrightarrow\t"
+  replace: ⟷
+- triggers:
+  - "\\Longrightarrow\t"
+  replace: ⇒
+- triggers:
+  - "\\longrightarrow\t"
+  replace: ⟶
+- triggers:
+  - "\\looparrowleft\t"
+  replace: ↫
+- triggers:
+  - "\\looparrowright\t"
+  replace: ↬
+- triggers:
+  - "\\lozenge\t"
+  replace: ✧
+- triggers:
+  - "\\lq\t"
+  replace: ‘
+- triggers:
+  - "\\lr\t"
+  replace: ↔
+- triggers:
+  - "\\lr-\t"
+  replace: ↔
+- triggers:
+  - "\\lr--\t"
+  replace: ⟷
+- triggers:
+  - "\\lr-n\t"
+  replace: ↮
+- triggers:
+  - "\\lr=\t"
+  replace: ⇔
+- triggers:
+  - "\\lr=n\t"
+  replace: ⇎
+- triggers:
+  - "\\lrcorner\t"
+  replace: ⌟
+- triggers:
+  - "\\lr~\t"
+  replace: ↭
+- triggers:
+  - "\\Lsh\t"
+  replace: ↰
+- triggers:
+  - "\\lsimplex\t"
+  replace: ⦋
+- triggers:
+  - "\\ltimes\t"
+  replace: ⋉
+- triggers:
+  - "\\Lub\t"
+  replace: ⨆
+- triggers:
+  - "\\lub\t"
+  replace: ⊔
+- triggers:
+  - "\\lvertneqq\t"
+  replace: ≨
+- triggers:
+  - "\\l~\t"
+  replace: ↜
+- triggers:
+  - "\\m\t"
+  replace: μ
+- triggers:
+  - "\\m=\t"
+  replace: ≞
+- triggers:
+  - "\\ma\t"
+  replace: ↦
+- triggers:
+  - "\\male\t"
+  replace: ♂
+- triggers:
+  - "\\maltese\t"
+  replace: ✠
+- triggers:
+  - "\\manat\t"
+  replace: ₼
+- triggers:
+  - "\\map\t"
+  replace: ↦
+- triggers:
+  - "\\mapsto\t"
+  replace: ↦
+- triggers:
+  - "\\mathscr{I}\t"
+  replace: ℐ
+- triggers:
+  - "\\MCA\t"
+  replace: 𝓐
+- triggers:
+  - "\\MCa\t"
+  replace: 𝓪
+- triggers:
+  - "\\McA\t"
+  replace: 𝒜
+- triggers:
+  - "\\Mca\t"
+  replace: 𝒶
+- triggers:
+  - "\\MCB\t"
+  replace: 𝓑
+- triggers:
+  - "\\MCb\t"
+  replace: 𝓫
+- triggers:
+  - "\\McB\t"
+  replace: ℬ
+- triggers:
+  - "\\Mcb\t"
+  replace: 𝒷
+- triggers:
+  - "\\MCC\t"
+  replace: 𝓒
+- triggers:
+  - "\\MCc\t"
+  replace: 𝓬
+- triggers:
+  - "\\McC\t"
+  replace: 𝒞
+- triggers:
+  - "\\Mcc\t"
+  replace: 𝒸
+- triggers:
+  - "\\MCD\t"
+  replace: 𝓓
+- triggers:
+  - "\\MCd\t"
+  replace: 𝓭
+- triggers:
+  - "\\McD\t"
+  replace: 𝒟
+- triggers:
+  - "\\Mcd\t"
+  replace: 𝒹
+- triggers:
+  - "\\MCE\t"
+  replace: 𝓔
+- triggers:
+  - "\\MCe\t"
+  replace: 𝓮
+- triggers:
+  - "\\McE\t"
+  replace: ℰ
+- triggers:
+  - "\\Mce\t"
+  replace: ℯ
+- triggers:
+  - "\\MCF\t"
+  replace: 𝓕
+- triggers:
+  - "\\MCf\t"
+  replace: 𝓯
+- triggers:
+  - "\\McF\t"
+  replace: ℱ
+- triggers:
+  - "\\Mcf\t"
+  replace: 𝒻
+- triggers:
+  - "\\MCG\t"
+  replace: 𝓖
+- triggers:
+  - "\\MCg\t"
+  replace: 𝓰
+- triggers:
+  - "\\McG\t"
+  replace: 𝒢
+- triggers:
+  - "\\Mcg\t"
+  replace: ℊ
+- triggers:
+  - "\\MCH\t"
+  replace: 𝓗
+- triggers:
+  - "\\MCh\t"
+  replace: 𝓱
+- triggers:
+  - "\\McH\t"
+  replace: ℋ
+- triggers:
+  - "\\Mch\t"
+  replace: 𝒽
+- triggers:
+  - "\\MCI\t"
+  replace: 𝓘
+- triggers:
+  - "\\MCi\t"
+  replace: 𝓲
+- triggers:
+  - "\\McI\t"
+  replace: ℐ
+- triggers:
+  - "\\Mci\t"
+  replace: 𝒾
+- triggers:
+  - "\\MCJ\t"
+  replace: 𝓙
+- triggers:
+  - "\\MCj\t"
+  replace: 𝓳
+- triggers:
+  - "\\McJ\t"
+  replace: 𝒥
+- triggers:
+  - "\\Mcj\t"
+  replace: 𝒿
+- triggers:
+  - "\\MCK\t"
+  replace: 𝓚
+- triggers:
+  - "\\MCk\t"
+  replace: 𝓴
+- triggers:
+  - "\\McK\t"
+  replace: 𝒦
+- triggers:
+  - "\\Mck\t"
+  replace: 𝓀
+- triggers:
+  - "\\MCL\t"
+  replace: 𝓛
+- triggers:
+  - "\\MCl\t"
+  replace: 𝓵
+- triggers:
+  - "\\McL\t"
+  replace: ℒ
+- triggers:
+  - "\\Mcl\t"
+  replace: 𝓁
+- triggers:
+  - "\\MCM\t"
+  replace: 𝓜
+- triggers:
+  - "\\MCm\t"
+  replace: 𝓶
+- triggers:
+  - "\\McM\t"
+  replace: ℳ
+- triggers:
+  - "\\Mcm\t"
+  replace: 𝓂
+- triggers:
+  - "\\MCN\t"
+  replace: 𝓝
+- triggers:
+  - "\\MCn\t"
+  replace: 𝓷
+- triggers:
+  - "\\McN\t"
+  replace: 𝒩
+- triggers:
+  - "\\Mcn\t"
+  replace: 𝓃
+- triggers:
+  - "\\MCO\t"
+  replace: 𝓞
+- triggers:
+  - "\\MCo\t"
+  replace: 𝓸
+- triggers:
+  - "\\McO\t"
+  replace: 𝒪
+- triggers:
+  - "\\Mco\t"
+  replace: ℴ
+- triggers:
+  - "\\MCP\t"
+  replace: 𝓟
+- triggers:
+  - "\\MCp\t"
+  replace: 𝓹
+- triggers:
+  - "\\McP\t"
+  replace: 𝒫
+- triggers:
+  - "\\Mcp\t"
+  replace: 𝓅
+- triggers:
+  - "\\MCQ\t"
+  replace: 𝓠
+- triggers:
+  - "\\MCq\t"
+  replace: 𝓺
+- triggers:
+  - "\\McQ\t"
+  replace: 𝒬
+- triggers:
+  - "\\Mcq\t"
+  replace: 𝓆
+- triggers:
+  - "\\MCR\t"
+  replace: 𝓡
+- triggers:
+  - "\\MCr\t"
+  replace: 𝓻
+- triggers:
+  - "\\McR\t"
+  replace: ℛ
+- triggers:
+  - "\\Mcr\t"
+  replace: 𝓇
+- triggers:
+  - "\\MCS\t"
+  replace: 𝓢
+- triggers:
+  - "\\MCs\t"
+  replace: 𝓼
+- triggers:
+  - "\\McS\t"
+  replace: 𝒮
+- triggers:
+  - "\\Mcs\t"
+  replace: 𝓈
+- triggers:
+  - "\\MCT\t"
+  replace: 𝓣
+- triggers:
+  - "\\MCt\t"
+  replace: 𝓽
+- triggers:
+  - "\\McT\t"
+  replace: 𝒯
+- triggers:
+  - "\\Mct\t"
+  replace: 𝓉
+- triggers:
+  - "\\MCU\t"
+  replace: 𝓤
+- triggers:
+  - "\\MCu\t"
+  replace: 𝓾
+- triggers:
+  - "\\McU\t"
+  replace: 𝒰
+- triggers:
+  - "\\Mcu\t"
+  replace: 𝓊
+- triggers:
+  - "\\MCV\t"
+  replace: 𝓥
+- triggers:
+  - "\\MCv\t"
+  replace: 𝓿
+- triggers:
+  - "\\McV\t"
+  replace: 𝒱
+- triggers:
+  - "\\Mcv\t"
+  replace: 𝓋
+- triggers:
+  - "\\MCW\t"
+  replace: 𝓦
+- triggers:
+  - "\\MCw\t"
+  replace: 𝔀
+- triggers:
+  - "\\McW\t"
+  replace: 𝒲
+- triggers:
+  - "\\Mcw\t"
+  replace: 𝓌
+- triggers:
+  - "\\MCX\t"
+  replace: 𝓧
+- triggers:
+  - "\\MCx\t"
+  replace: 𝔁
+- triggers:
+  - "\\McX\t"
+  replace: 𝒳
+- triggers:
+  - "\\Mcx\t"
+  replace: 𝓍
+- triggers:
+  - "\\MCY\t"
+  replace: 𝓨
+- triggers:
+  - "\\MCy\t"
+  replace: 𝔂
+- triggers:
+  - "\\McY\t"
+  replace: 𝒴
+- triggers:
+  - "\\Mcy\t"
+  replace: 𝓎
+- triggers:
+  - "\\MCZ\t"
+  replace: 𝓩
+- triggers:
+  - "\\MCz\t"
+  replace: 𝔃
+- triggers:
+  - "\\McZ\t"
+  replace: 𝒵
+- triggers:
+  - "\\Mcz\t"
+  replace: 𝓏
+- triggers:
+  - "\\measuredangle\t"
+  replace: ∡
+- triggers:
+  - "\\Meet\t"
+  replace: ⨅
+- triggers:
+  - "\\meet\t"
+  replace: ⊓
+- triggers:
+  - "\\mem\t"
+  replace: ∈
+- triggers:
+  - "\\member\t"
+  replace: ∈
+- triggers:
+  - "\\MfA\t"
+  replace: 𝔄
+- triggers:
+  - "\\Mfa\t"
+  replace: 𝔞
+- triggers:
+  - "\\MfB\t"
+  replace: 𝔅
+- triggers:
+  - "\\Mfb\t"
+  replace: 𝔟
+- triggers:
+  - "\\MfC\t"
+  replace: ℭ
+- triggers:
+  - "\\Mfc\t"
+  replace: 𝔠
+- triggers:
+  - "\\MfD\t"
+  replace: 𝔇
+- triggers:
+  - "\\Mfd\t"
+  replace: 𝔡
+- triggers:
+  - "\\MfE\t"
+  replace: 𝔈
+- triggers:
+  - "\\Mfe\t"
+  replace: 𝔢
+- triggers:
+  - "\\MfF\t"
+  replace: 𝔉
+- triggers:
+  - "\\Mff\t"
+  replace: 𝔣
+- triggers:
+  - "\\MfG\t"
+  replace: 𝔊
+- triggers:
+  - "\\Mfg\t"
+  replace: 𝔤
+- triggers:
+  - "\\MfH\t"
+  replace: ℌ
+- triggers:
+  - "\\Mfh\t"
+  replace: 𝔥
+- triggers:
+  - "\\MfI\t"
+  replace: ℑ
+- triggers:
+  - "\\Mfi\t"
+  replace: 𝔦
+- triggers:
+  - "\\MfJ\t"
+  replace: 𝔍
+- triggers:
+  - "\\Mfj\t"
+  replace: 𝔧
+- triggers:
+  - "\\MfK\t"
+  replace: 𝔎
+- triggers:
+  - "\\Mfk\t"
+  replace: 𝔨
+- triggers:
+  - "\\MfL\t"
+  replace: 𝔏
+- triggers:
+  - "\\Mfl\t"
+  replace: 𝔩
+- triggers:
+  - "\\MfM\t"
+  replace: 𝔐
+- triggers:
+  - "\\Mfm\t"
+  replace: 𝔪
+- triggers:
+  - "\\MfN\t"
+  replace: 𝔑
+- triggers:
+  - "\\Mfn\t"
+  replace: 𝔫
+- triggers:
+  - "\\MfO\t"
+  replace: 𝔒
+- triggers:
+  - "\\Mfo\t"
+  replace: 𝔬
+- triggers:
+  - "\\MfP\t"
+  replace: 𝔓
+- triggers:
+  - "\\Mfp\t"
+  replace: 𝔭
+- triggers:
+  - "\\MfQ\t"
+  replace: 𝔔
+- triggers:
+  - "\\Mfq\t"
+  replace: 𝔮
+- triggers:
+  - "\\MfR\t"
+  replace: ℜ
+- triggers:
+  - "\\Mfr\t"
+  replace: 𝔯
+- triggers:
+  - "\\MfS\t"
+  replace: 𝔖
+- triggers:
+  - "\\Mfs\t"
+  replace: 𝔰
+- triggers:
+  - "\\MfT\t"
+  replace: 𝔗
+- triggers:
+  - "\\Mft\t"
+  replace: 𝔱
+- triggers:
+  - "\\MfU\t"
+  replace: 𝔘
+- triggers:
+  - "\\Mfu\t"
+  replace: 𝔲
+- triggers:
+  - "\\MfV\t"
+  replace: 𝔙
+- triggers:
+  - "\\Mfv\t"
+  replace: 𝔳
+- triggers:
+  - "\\MfW\t"
+  replace: 𝔚
+- triggers:
+  - "\\Mfw\t"
+  replace: 𝔴
+- triggers:
+  - "\\MfX\t"
+  replace: 𝔛
+- triggers:
+  - "\\Mfx\t"
+  replace: 𝔵
+- triggers:
+  - "\\MfY\t"
+  replace: 𝔜
+- triggers:
+  - "\\Mfy\t"
+  replace: 𝔶
+- triggers:
+  - "\\MfZ\t"
+  replace: ℨ
+- triggers:
+  - "\\Mfz\t"
+  replace: 𝔷
+- triggers:
+  - "\\mho\t"
+  replace: ℧
+- triggers:
+  - "\\MIA\t"
+  replace: 𝑨
+- triggers:
+  - "\\MIa\t"
+  replace: 𝒂
+- triggers:
+  - "\\MiA\t"
+  replace: 𝐴
+- triggers:
+  - "\\Mia\t"
+  replace: 𝑎
+- triggers:
+  - "\\MIB\t"
+  replace: 𝑩
+- triggers:
+  - "\\MIb\t"
+  replace: 𝒃
+- triggers:
+  - "\\MiB\t"
+  replace: 𝐵
+- triggers:
+  - "\\Mib\t"
+  replace: 𝑏
+- triggers:
+  - "\\MIC\t"
+  replace: 𝑪
+- triggers:
+  - "\\MIc\t"
+  replace: 𝒄
+- triggers:
+  - "\\MiC\t"
+  replace: 𝐶
+- triggers:
+  - "\\Mic\t"
+  replace: 𝑐
+- triggers:
+  - "\\micro\t"
+  replace: µ
+- triggers:
+  - "\\MID\t"
+  replace: 𝑫
+- triggers:
+  - "\\MId\t"
+  replace: 𝒅
+- triggers:
+  - "\\MiD\t"
+  replace: 𝐷
+- triggers:
+  - "\\Mid\t"
+  replace: 𝑑
+- triggers:
+  - "\\mid\t"
+  replace: ∣
+- triggers:
+  - "\\MIE\t"
+  replace: 𝑬
+- triggers:
+  - "\\MIe\t"
+  replace: 𝒆
+- triggers:
+  - "\\MiE\t"
+  replace: 𝐸
+- triggers:
+  - "\\Mie\t"
+  replace: 𝑒
+- triggers:
+  - "\\MIF\t"
+  replace: 𝑭
+- triggers:
+  - "\\MIf\t"
+  replace: 𝒇
+- triggers:
+  - "\\MiF\t"
+  replace: 𝐹
+- triggers:
+  - "\\Mif\t"
+  replace: 𝑓
+- triggers:
+  - "\\MIG\t"
+  replace: 𝑮
+- triggers:
+  - "\\MIg\t"
+  replace: 𝒈
+- triggers:
+  - "\\MiG\t"
+  replace: 𝐺
+- triggers:
+  - "\\Mig\t"
+  replace: 𝑔
+- triggers:
+  - "\\MIH\t"
+  replace: 𝑯
+- triggers:
+  - "\\MIh\t"
+  replace: 𝒉
+- triggers:
+  - "\\MiH\t"
+  replace: 𝐻
+- triggers:
+  - "\\MII\t"
+  replace: 𝑰
+- triggers:
+  - "\\MIi\t"
+  replace: 𝒊
+- triggers:
+  - "\\MiI\t"
+  replace: 𝐼
+- triggers:
+  - "\\Mii\t"
+  replace: 𝑖
+- triggers:
+  - "\\MIJ\t"
+  replace: 𝑱
+- triggers:
+  - "\\MIj\t"
+  replace: 𝒋
+- triggers:
+  - "\\MiJ\t"
+  replace: 𝐽
+- triggers:
+  - "\\Mij\t"
+  replace: 𝑗
+- triggers:
+  - "\\MIK\t"
+  replace: 𝑲
+- triggers:
+  - "\\MIk\t"
+  replace: 𝒌
+- triggers:
+  - "\\MiK\t"
+  replace: 𝐾
+- triggers:
+  - "\\Mik\t"
+  replace: 𝑘
+- triggers:
+  - "\\MIL\t"
+  replace: 𝑳
+- triggers:
+  - "\\MIl\t"
+  replace: 𝒍
+- triggers:
+  - "\\MiL\t"
+  replace: 𝐿
+- triggers:
+  - "\\Mil\t"
+  replace: 𝑙
+- triggers:
+  - "\\mill\t"
+  replace: ₥
+- triggers:
+  - "\\MIM\t"
+  replace: 𝑴
+- triggers:
+  - "\\MIm\t"
+  replace: 𝒎
+- triggers:
+  - "\\MiM\t"
+  replace: 𝑀
+- triggers:
+  - "\\Mim\t"
+  replace: 𝑚
+- triggers:
+  - "\\MIN\t"
+  replace: 𝑵
+- triggers:
+  - "\\MIn\t"
+  replace: 𝒏
+- triggers:
+  - "\\MiN\t"
+  replace: 𝑁
+- triggers:
+  - "\\Min\t"
+  replace: 𝑛
+- triggers:
+  - "\\minus\t"
+  replace: −
+- triggers:
+  - "\\miny\t"
+  replace: ⧿
+- triggers:
+  - "\\MIO\t"
+  replace: 𝑶
+- triggers:
+  - "\\MIo\t"
+  replace: 𝒐
+- triggers:
+  - "\\MiO\t"
+  replace: 𝑂
+- triggers:
+  - "\\Mio\t"
+  replace: 𝑜
+- triggers:
+  - "\\MIP\t"
+  replace: 𝑷
+- triggers:
+  - "\\MIp\t"
+  replace: 𝒑
+- triggers:
+  - "\\MiP\t"
+  replace: 𝑃
+- triggers:
+  - "\\Mip\t"
+  replace: 𝑝
+- triggers:
+  - "\\MIQ\t"
+  replace: 𝑸
+- triggers:
+  - "\\MIq\t"
+  replace: 𝒒
+- triggers:
+  - "\\MiQ\t"
+  replace: 𝑄
+- triggers:
+  - "\\Miq\t"
+  replace: 𝑞
+- triggers:
+  - "\\MIR\t"
+  replace: 𝑹
+- triggers:
+  - "\\MIr\t"
+  replace: 𝒓
+- triggers:
+  - "\\MiR\t"
+  replace: 𝑅
+- triggers:
+  - "\\Mir\t"
+  replace: 𝑟
+- triggers:
+  - "\\MIS\t"
+  replace: 𝑺
+- triggers:
+  - "\\MIs\t"
+  replace: 𝒔
+- triggers:
+  - "\\MiS\t"
+  replace: 𝑆
+- triggers:
+  - "\\Mis\t"
+  replace: 𝑠
+- triggers:
+  - "\\MIT\t"
+  replace: 𝑻
+- triggers:
+  - "\\MIt\t"
+  replace: 𝒕
+- triggers:
+  - "\\MiT\t"
+  replace: 𝑇
+- triggers:
+  - "\\Mit\t"
+  replace: 𝑡
+- triggers:
+  - "\\MIU\t"
+  replace: 𝑼
+- triggers:
+  - "\\MIu\t"
+  replace: 𝒖
+- triggers:
+  - "\\MiU\t"
+  replace: 𝑈
+- triggers:
+  - "\\Miu\t"
+  replace: 𝑢
+- triggers:
+  - "\\MIV\t"
+  replace: 𝑽
+- triggers:
+  - "\\MIv\t"
+  replace: 𝒗
+- triggers:
+  - "\\MiV\t"
+  replace: 𝑉
+- triggers:
+  - "\\Miv\t"
+  replace: 𝑣
+- triggers:
+  - "\\MIW\t"
+  replace: 𝑾
+- triggers:
+  - "\\MIw\t"
+  replace: 𝒘
+- triggers:
+  - "\\MiW\t"
+  replace: 𝑊
+- triggers:
+  - "\\Miw\t"
+  replace: 𝑤
+- triggers:
+  - "\\MIX\t"
+  replace: 𝑿
+- triggers:
+  - "\\MIx\t"
+  replace: 𝒙
+- triggers:
+  - "\\MiX\t"
+  replace: 𝑋
+- triggers:
+  - "\\Mix\t"
+  replace: 𝑥
+- triggers:
+  - "\\MIY\t"
+  replace: 𝒀
+- triggers:
+  - "\\MIy\t"
+  replace: 𝒚
+- triggers:
+  - "\\MiY\t"
+  replace: 𝑌
+- triggers:
+  - "\\Miy\t"
+  replace: 𝑦
+- triggers:
+  - "\\MIZ\t"
+  replace: 𝒁
+- triggers:
+  - "\\MIz\t"
+  replace: 𝒛
+- triggers:
+  - "\\MiZ\t"
+  replace: 𝑍
+- triggers:
+  - "\\Miz\t"
+  replace: 𝑧
+- triggers:
+  - "\\models\t"
+  replace: ⊧
+- triggers:
+  - "\\mop\t"
+  replace: ᵐᵒᵖ
+- triggers:
+  - "\\mp\t"
+  replace: ∓
+- triggers:
+  - "\\mu\t"
+  replace: μ
+- triggers:
+  - "\\mulopposite\t"
+  replace: ᵐᵒᵖ
+- triggers:
+  - "\\multimap\t"
+  replace: ⊸
+- triggers:
+  - "\\multiplication\t"
+  replace: ×
+- triggers:
+  - "\\N\t"
+  replace: ℕ
+- triggers:
+  - "\\n\t"
+  replace: \n
+- triggers:
+  - "\\nabla\t"
+  replace: ∇
+- triggers:
+  - "\\naira\t"
+  replace: ₦
+- triggers:
+  - "\\napprox\t"
+  replace: ≉
+- triggers:
+  - "\\Nat\t"
+  replace: ℕ
+- triggers:
+  - "\\nat\t"
+  replace: ℕ
+- triggers:
+  - "\\nat_trans\t"
+  replace: ⟹
+- triggers:
+  - "\\nattrans\t"
+  replace: ⟹
+- triggers:
+  - "\\natural\t"
+  replace: ♮
+- triggers:
+  - "\\nbhds\t"
+  replace: 𝓝
+- triggers:
+  - "\\nceil\t"
+  replace: ⌈$CURSOR⌉₊
+- triggers:
+  - "\\ncong\t"
+  replace: ≇
+- triggers:
+  - "\\ne\t"
+  replace: ≠
+- triggers:
+  - "\\nearrow\t"
+  replace: ↗
+- triggers:
+  - "\\neg\t"
+  replace: ¬
+- triggers:
+  - "\\neq\t"
+  replace: ≠
+- triggers:
+  - "\\nequiv\t"
+  replace: ≢
+- triggers:
+  - "\\nexists\t"
+  replace: ∄
+- triggers:
+  - "\\nfloor\t"
+  replace: ⌊$CURSOR⌋₊
+- triggers:
+  - "\\ngeq\t"
+  replace: ≱
+- triggers:
+  - "\\ngeqq\t"
+  replace: ≱
+- triggers:
+  - "\\ngeqslant\t"
+  replace: ≱
+- triggers:
+  - "\\ngtr\t"
+  replace: ≯
+- triggers:
+  - "\\nhds\t"
+  replace: 𝓝
+- triggers:
+  - "\\ni\t"
+  replace: ∋
+- triggers:
+  - "\\nin\t"
+  replace: ∉
+- triggers:
+  - "\\nLeftarrow\t"
+  replace: ⇍
+- triggers:
+  - "\\nleftarrow\t"
+  replace: ↚
+- triggers:
+  - "\\nLeftrightarrow\t"
+  replace: ⇎
+- triggers:
+  - "\\nleftrightarrow\t"
+  replace: ↮
+- triggers:
+  - "\\nleq\t"
+  replace: ≰
+- triggers:
+  - "\\nleqq\t"
+  replace: ≰
+- triggers:
+  - "\\nleqslant\t"
+  replace: ≰
+- triggers:
+  - "\\nless\t"
+  replace: ≮
+- triggers:
+  - "\\nmid\t"
+  replace: ∤
+- triggers:
+  - "\\nni\t"
+  replace: ∌
+- triggers:
+  - "\\nnnorm\t"
+  replace: ‖$CURSOR‖₊
+- triggers:
+  - "\\nnreal\t"
+  replace: ℝ≥0
+- triggers:
+  - "\\nomisma\t"
+  replace: 𐆎
+- triggers:
+  - "\\norm\t"
+  replace: ‖$CURSOR‖
+- triggers:
+  - "\\not\t"
+  replace: ¬
+- triggers:
+  - "\\note\t"
+  replace: ♩
+- triggers:
+  - "\\notin\t"
+  replace: ∉
+- triggers:
+  - "\\notlt\t"
+  replace: ≮
+- triggers:
+  - "\\nparallel\t"
+  replace: ∦
+- triggers:
+  - "\\nprec\t"
+  replace: ⊀
+- triggers:
+  - "\\npreceq\t"
+  replace: ⋠
+- triggers:
+  - "\\nRightarrow\t"
+  replace: ⇏
+- triggers:
+  - "\\nrightarrow\t"
+  replace: ↛
+- triggers:
+  - "\\nshortmid\t"
+  replace: ∤
+- triggers:
+  - "\\nsim\t"
+  replace: ≁
+- triggers:
+  - "\\nsimeq\t"
+  replace: ≄
+- triggers:
+  - "\\nsubset\t"
+  replace: ⊄
+- triggers:
+  - "\\nsubseteq\t"
+  replace: ⊈
+- triggers:
+  - "\\nsubseteqq\t"
+  replace: ⊈
+- triggers:
+  - "\\nsucc\t"
+  replace: ⊁
+- triggers:
+  - "\\nsucceq\t"
+  replace: ⋡
+- triggers:
+  - "\\nsupset\t"
+  replace: ⊅
+- triggers:
+  - "\\nsupseteq\t"
+  replace: ⊉
+- triggers:
+  - "\\nsupseteqq\t"
+  replace: ⊉
+- triggers:
+  - "\\ntriangleleft\t"
+  replace: ⋪
+- triggers:
+  - "\\ntrianglelefteq\t"
+  replace: ⋬
+- triggers:
+  - "\\ntriangleright\t"
+  replace: ⋫
+- triggers:
+  - "\\ntrianglerighteq\t"
+  replace: ⋭
+- triggers:
+  - "\\Nu\t"
+  replace: Ν
+- triggers:
+  - "\\nu\t"
+  replace: ν
+- triggers:
+  - "\\numero\t"
+  replace: №
+- triggers:
+  - "\\nVDash\t"
+  replace: ⊯
+- triggers:
+  - "\\nVdash\t"
+  replace: ⊮
+- triggers:
+  - "\\nvDash\t"
+  replace: ⊭
+- triggers:
+  - "\\nvdash\t"
+  replace: ⊬
+- triggers:
+  - "\\nwarrow\t"
+  replace: ↖
+- triggers:
+  - "\\O\t"
+  replace: Ø
+- triggers:
+  - "\\o\t"
+  replace: ∘
+- triggers:
+  - "\\O*\t"
+  replace: ⍟
+- triggers:
+  - "\\o*\t"
+  replace: ∘*
+- triggers:
+  - "\\O+\t"
+  replace: ⨁
+- triggers:
+  - "\\o+\t"
+  replace: ⊕
+- triggers:
+  - "\\o-\t"
+  replace: ⊝
+- triggers:
+  - "\\o--\t"
+  replace: ⊖
+- triggers:
+  - "\\O.\t"
+  replace: ⨀
+- triggers:
+  - "\\o.\t"
+  replace: ⊙
+- triggers:
+  - "\\o/\t"
+  replace: ⊘
+- triggers:
+  - "\\o=\t"
+  replace: ⊜
+- triggers:
+  - "\\octagonal\t"
+  replace: 🛑
+- triggers:
+  - "\\od\t"
+  replace: ᵒᵈ
+- triggers:
+  - "\\odot\t"
+  replace: ⊙
+- triggers:
+  - "\\OE\t"
+  replace: Œ
+- triggers:
+  - "\\oe\t"
+  replace: œ
+- triggers:
+  - "\\ohm\t"
+  replace: Ω
+- triggers:
+  - "\\oiint\t"
+  replace: ∯
+- triggers:
+  - "\\oint\t"
+  replace: ∮
+- triggers:
+  - "\\om\t"
+  replace: ω
+- triggers:
+  - "\\Omega\t"
+  replace: Ω
+- triggers:
+  - "\\omega\t"
+  replace: ω
+- triggers:
+  - "\\Omicron\t"
+  replace: Ο
+- triggers:
+  - "\\omicron\t"
+  replace: ο
+- triggers:
+  - "\\ominus\t"
+  replace: ⊖
+- triggers:
+  - "\\oo\t"
+  replace: ⊚
+- triggers:
+  - "\\op\t"
+  replace: ᵒᵖ
+- triggers:
+  - "\\oplus\t"
+  replace: ⊕
+- triggers:
+  - "\\opposite\t"
+  replace: ᵒᵖ
+- triggers:
+  - "\\Or\t"
+  replace: ⋁
+- triggers:
+  - "\\or\t"
+  replace: ∨
+- triggers:
+  - "\\or=\t"
+  replace: ≚
+- triggers:
+  - "\\orderdual\t"
+  replace: ᵒᵈ
+- triggers:
+  - "\\ordfeminine\t"
+  replace: ª
+- triggers:
+  - "\\ordmasculine\t"
+  replace: º
+- triggers:
+  - "\\oslash\t"
+  replace: ⊘
+- triggers:
+  - "\\otimes\t"
+  replace: ⊗
+- triggers:
+  - "\\ounce\t"
+  replace: ℥
+- triggers:
+  - "\\Ox\t"
+  replace: ⨂
+- triggers:
+  - "\\ox\t"
+  replace: ⊗
+- triggers:
+  - "\\P\t"
+  replace: Π
+- triggers:
+  - "\\p\t"
+  replace: Π
+- triggers:
+  - "\\P0\t"
+  replace: Π₀
+- triggers:
+  - "\\P_0\t"
+  replace: Π₀
+- triggers:
+  - "\\pa\t"
+  replace: ▰
+- triggers:
+  - "\\pab\t"
+  replace: ▰
+- triggers:
+  - "\\paragraph\t"
+  replace: ¶
+- triggers:
+  - "\\parallel\t"
+  replace: ∥
+- triggers:
+  - "\\partial\t"
+  replace: ∂
+- triggers:
+  - "\\partnership\t"
+  replace: ㉐
+- triggers:
+  - "\\paw\t"
+  replace: ▱
+- triggers:
+  - "\\pd\t"
+  replace: ∂
+- triggers:
+  - "\\per\t"
+  replace: ⅌
+- triggers:
+  - "\\permil\t"
+  replace: ‰
+- triggers:
+  - "\\perp\t"
+  replace: ⟂
+- triggers:
+  - "\\peseta\t"
+  replace: ₧
+- triggers:
+  - "\\peso\t"
+  replace: ₱
+- triggers:
+  - "\\ph\t"
+  replace: φ
+- triggers:
+  - "\\Phi\t"
+  replace: Φ
+- triggers:
+  - "\\phi\t"
+  replace: φ
+- triggers:
+  - "\\Pi\t"
+  replace: Π
+- triggers:
+  - "\\pi\t"
+  replace: π
+- triggers:
+  - "\\Pi0\t"
+  replace: Π₀
+- triggers:
+  - "\\Pi_0\t"
+  replace: Π₀
+- triggers:
+  - "\\pilcrow\t"
+  replace: ¶
+- triggers:
+  - "\\pitchfork\t"
+  replace: ⋔
+- triggers:
+  - "\\pitensorproduct\t"
+  replace: ⨂
+- triggers:
+  - "\\pm\t"
+  replace: ±
+- triggers:
+  - "\\pound\t"
+  replace: £
+- triggers:
+  - "\\pounds\t"
+  replace: £
+- triggers:
+  - "\\powerset\t"
+  replace: 𝒫
+- triggers:
+  - "\\pr\t"
+  replace: ↣
+- triggers:
+  - "\\prec\t"
+  replace: ≺
+- triggers:
+  - "\\precapprox\t"
+  replace: ≾
+- triggers:
+  - "\\preceq\t"
+  replace: ≼
+- triggers:
+  - "\\precnapprox\t"
+  replace: ⋨
+- triggers:
+  - "\\precnsim\t"
+  replace: ⋨
+- triggers:
+  - "\\precsim\t"
+  replace: ≾
+- triggers:
+  - "\\preim\t"
+  replace: ⁻¹'
+- triggers:
+  - "\\preimage\t"
+  replace: ⁻¹'
+- triggers:
+  - "\\prime\t"
+  replace: ′
+- triggers:
+  - "\\prod\t"
+  replace: ∏
+- triggers:
+  - "\\prohibited\t"
+  replace: 🛇
+- triggers:
+  - "\\propto\t"
+  replace: ∝
+- triggers:
+  - "\\ps\t"
+  replace: ψ
+- triggers:
+  - "\\Psi\t"
+  replace: Ψ
+- triggers:
+  - "\\psi\t"
+  replace: ψ
+- triggers:
+  - "\\Q\t"
+  replace: ℚ
+- triggers:
+  - "\\qed\t"
+  replace: ∎
+- triggers:
+  - "\\quot\t"
+  replace: ⧸
+- triggers:
+  - "\\R\t"
+  replace: ℝ
+- triggers:
+  - "\\r\t"
+  replace: →
+- triggers:
+  - "\\r!\t"
+  replace: ¡
+- triggers:
+  - "\\r-\t"
+  replace: →
+- triggers:
+  - "\\r--\t"
+  replace: ⟶
+- triggers:
+  - "\\r-2\t"
+  replace: ⇉
+- triggers:
+  - "\\r-3\t"
+  replace: ⇶
+- triggers:
+  - "\\r->\t"
+  replace: ↣
+- triggers:
+  - "\\r-l-\t"
+  replace: ⇄
+- triggers:
+  - "\\r-n\t"
+  replace: ↛
+- triggers:
+  - "\\r-o\t"
+  replace: ⊸
+- triggers:
+  - "\\r-|\t"
+  replace: ↦
+- triggers:
+  - "\\r0\t"
+  replace: →₀
+- triggers:
+  - "\\r1\t"
+  replace: →₁
+- triggers:
+  - "\\r1s\t"
+  replace: →₁ₛ
+- triggers:
+  - "\\r=\t"
+  replace: ⇒
+- triggers:
+  - "\\r==\t"
+  replace: ⇛
+- triggers:
+  - "\\r=n\t"
+  replace: ⇏
+- triggers:
+  - "\\R>=0\t"
+  replace: ℝ≥0
+- triggers:
+  - "\\r^b\t"
+  replace: →ᵇ
+- triggers:
+  - "\\r_0\t"
+  replace: →₀
+- triggers:
+  - "\\r_1\t"
+  replace: →₁
+- triggers:
+  - "\\r_1s\t"
+  replace: →₁ₛ
+- triggers:
+  - "\\r_a\t"
+  replace: →ₐ
+- triggers:
+  - "\\r_l\t"
+  replace: →ₗ
+- triggers:
+  - "\\r_m\t"
+  replace: →ₘ
+- triggers:
+  - "\\r_p\t"
+  replace: →ₚ
+- triggers:
+  - "\\r_s\t"
+  replace: →ₛ
+- triggers:
+  - "\\r_sl\t"
+  replace: →ₛₗ
+- triggers:
+  - "\\ra\t"
+  replace: →ₐ
+- triggers:
+  - "\\radioactive\t"
+  replace: ☢
+- triggers:
+  - "\\rangle\t"
+  replace: ⟩
+- triggers:
+  - "\\Rat\t"
+  replace: ℚ
+- triggers:
+  - "\\rat\t"
+  replace: ℚ
+- triggers:
+  - "\\rb\t"
+  replace: →ᵇ
+- triggers:
+  - "\\rbag\t"
+  replace: ⟆
+- triggers:
+  - "\\rceil\t"
+  replace: ⌉
+- triggers:
+  - "\\rdata\t"
+  replace: 》
+- triggers:
+  - "\\rdq\t"
+  replace: ”
+- triggers:
+  - "\\Re\t"
+  replace: ℜ
+- triggers:
+  - "\\re\t"
+  replace: ▬
+- triggers:
+  - "\\Real\t"
+  replace: ℝ
+- triggers:
+  - "\\real\t"
+  replace: ℝ
+- triggers:
+  - "\\reb\t"
+  replace: ▬
+- triggers:
+  - "\\registered\t"
+  replace: ®
+- triggers:
+  - "\\rew\t"
+  replace: ▭
+- triggers:
+  - "\\rfloor\t"
+  replace: ⌋
+- triggers:
+  - "\\Rge0\t"
+  replace: ℝ≥0
+- triggers:
+  - "\\rh\t"
+  replace: ρ
+- triggers:
+  - "\\rhd\t"
+  replace: ▷
+- triggers:
+  - "\\Rho\t"
+  replace: Ρ
+- triggers:
+  - "\\rho\t"
+  replace: ρ
+- triggers:
+  - "\\rightangle\t"
+  replace: ∟
+- triggers:
+  - "\\Rightarrow\t"
+  replace: ⇒
+- triggers:
+  - "\\rightarrow\t"
+  replace: →
+- triggers:
+  - "\\rightarrowtail\t"
+  replace: ↣
+- triggers:
+  - "\\rightharpoondown\t"
+  replace: ⇁
+- triggers:
+  - "\\rightharpoonup\t"
+  replace: ⇀
+- triggers:
+  - "\\rightleftarrows\t"
+  replace: ⇄
+- triggers:
+  - "\\rightleftharpoons\t"
+  replace: ⇌
+- triggers:
+  - "\\rightrightarrows\t"
+  replace: ⇉
+- triggers:
+  - "\\rightthreetimes\t"
+  replace: ⋌
+- triggers:
+  - "\\risingdotseq\t"
+  replace: ≓
+- triggers:
+  - "\\rl\t"
+  replace: →ₗ
+- triggers:
+  - "\\rm\t"
+  replace: →ₘ
+- triggers:
+  - "\\root\t"
+  replace: √
+- triggers:
+  - "\\rp\t"
+  replace: →ₚ
+- triggers:
+  - "\\rq\t"
+  replace: ’
+- triggers:
+  - "\\rr-\t"
+  replace: ↠
+- triggers:
+  - "\\rrbracket\t"
+  replace: 〛
+- triggers:
+  - "\\Rrightarrow\t"
+  replace: ⇛
+- triggers:
+  - "\\rs\t"
+  replace: →ₛ
+- triggers:
+  - "\\Rsh\t"
+  replace: ↱
+- triggers:
+  - "\\rsimplex\t"
+  replace: ⦌
+- triggers:
+  - "\\rsl\t"
+  replace: →ₛₗ
+- triggers:
+  - "\\rtimes\t"
+  replace: ⋊
+- triggers:
+  - "\\ruble\t"
+  replace: ₽
+- triggers:
+  - "\\rupee\t"
+  replace: ₨
+- triggers:
+  - "\\rw\t"
+  replace: ▸
+- triggers:
+  - "\\r~\t"
+  replace: ↝
+- triggers:
+  - "\\S\t"
+  replace: Σ
+- triggers:
+  - "\\s[]\t"
+  replace: ⦋$CURSOR⦌
+- triggers:
+  - "\\Sampi\t"
+  replace: Ϡ
+- triggers:
+  - "\\sampi\t"
+  replace: ϡ
+- triggers:
+  - "\\San\t"
+  replace: Ϻ
+- triggers:
+  - "\\san\t"
+  replace: ϻ
+- triggers:
+  - "\\sb0\t"
+  replace: 𝟬
+- triggers:
+  - "\\sb1\t"
+  replace: 𝟭
+- triggers:
+  - "\\sb2\t"
+  replace: 𝟮
+- triggers:
+  - "\\sb3\t"
+  replace: 𝟯
+- triggers:
+  - "\\sb4\t"
+  replace: 𝟰
+- triggers:
+  - "\\sb5\t"
+  replace: 𝟱
+- triggers:
+  - "\\sb6\t"
+  replace: 𝟲
+- triggers:
+  - "\\sb7\t"
+  replace: 𝟳
+- triggers:
+  - "\\sb8\t"
+  replace: 𝟴
+- triggers:
+  - "\\sb9\t"
+  replace: 𝟵
+- triggers:
+  - "\\sbs\t"
+  replace: ﹨
+- triggers:
+  - "\\scissor\t"
+  replace: ✂
+- triggers:
+  - "\\searrow\t"
+  replace: ↘
+- triggers:
+  - "\\section\t"
+  replace: §
+- triggers:
+  - "\\semilinearmap\t"
+  replace: →ₛₗ
+- triggers:
+  - "\\setminus\t"
+  replace: \
+- triggers:
+  - "\\sharp\t"
+  replace: ♯
+- triggers:
+  - "\\Shei\t"
+  replace: Ϣ
+- triggers:
+  - "\\shei\t"
+  replace: ϣ
+- triggers:
+  - "\\Shima\t"
+  replace: Ϭ
+- triggers:
+  - "\\shima\t"
+  replace: ϭ
+- triggers:
+  - "\\Sho\t"
+  replace: Ϸ
+- triggers:
+  - "\\sho\t"
+  replace: ϸ
+- triggers:
+  - "\\shortmid\t"
+  replace: ∣
+- triggers:
+  - "\\si\t"
+  replace: σ
+- triggers:
+  - "\\Sigma\t"
+  replace: Σ
+- triggers:
+  - "\\sigma\t"
+  replace: σ
+- triggers:
+  - "\\sigmaobj\t"
+  replace: ∐
+- triggers:
+  - "\\sim\t"
+  replace: ∼
+- triggers:
+  - "\\simeq\t"
+  replace: ≃
+- triggers:
+  - "\\simplefunc\t"
+  replace: →ₛ
+- triggers:
+  - "\\simplex\t"
+  replace: ⦋$CURSOR⦌
+- triggers:
+  - "\\sInter\t"
+  replace: ⋂₀
+- triggers:
+  - "\\smallamalg\t"
+  replace: ∐
+- triggers:
+  - "\\smallsetminus\t"
+  replace: ∖
+- triggers:
+  - "\\smallsmile\t"
+  replace: ⌣
+- triggers:
+  - "\\smile\t"
+  replace: ⌣
+- triggers:
+  - "\\Smiley\t"
+  replace: ☺
+- triggers:
+  - "\\smul\t"
+  replace: •
+- triggers:
+  - "\\spadesuit\t"
+  replace: ♠
+- triggers:
+  - "\\span\t"
+  replace: ∙
+- triggers:
+  - "\\specializes\t"
+  replace: ⤳
+- triggers:
+  - "\\spesmilo\t"
+  replace: ₷
+- triggers:
+  - "\\sphericalangle\t"
+  replace: ∢
+- triggers:
+  - "\\sq\t"
+  replace: ◾
+- triggers:
+  - "\\sq.\t"
+  replace: ▣
+- triggers:
+  - "\\sqb\t"
+  replace: ■
+- triggers:
+  - "\\Sqcap\t"
+  replace: ⨅
+- triggers:
+  - "\\sqcap\t"
+  replace: ⊓
+- triggers:
+  - "\\Sqcup\t"
+  replace: ⨆
+- triggers:
+  - "\\sqcup\t"
+  replace: ⊔
+- triggers:
+  - "\\sqo\t"
+  replace: ▢
+- triggers:
+  - "\\sqrt\t"
+  replace: √
+- triggers:
+  - "\\sqsubset\t"
+  replace: ⊏
+- triggers:
+  - "\\sqsubseteq\t"
+  replace: ⊑
+- triggers:
+  - "\\sqsupset\t"
+  replace: ⊐
+- triggers:
+  - "\\sqsupseteq\t"
+  replace: ⊒
+- triggers:
+  - "\\square\t"
+  replace: □
+- triggers:
+  - "\\squb\t"
+  replace: ⊑
+- triggers:
+  - "\\squbn\t"
+  replace: ⋢
+- triggers:
+  - "\\squigarrowright\t"
+  replace: ⇝
+- triggers:
+  - "\\squp\t"
+  replace: ⊒
+- triggers:
+  - "\\squpn\t"
+  replace: ⋣
+- triggers:
+  - "\\sqw\t"
+  replace: □
+- triggers:
+  - "\\ss\t"
+  replace: ⊆
+- triggers:
+  - "\\ssqub\t"
+  replace: ⊏
+- triggers:
+  - "\\ssqup\t"
+  replace: ⊐
+- triggers:
+  - "\\ssub\t"
+  replace: ⊂
+- triggers:
+  - "\\ssubn\t"
+  replace: ⊄
+- triggers:
+  - "\\ssubset\t"
+  replace: ⊂
+- triggers:
+  - "\\ssup\t"
+  replace: ⊃
+- triggers:
+  - "\\ssupn\t"
+  replace: ⊅
+- triggers:
+  - "\\ssupset\t"
+  replace: ⊃
+- triggers:
+  - "\\st\t"
+  replace: ⋆
+- triggers:
+  - "\\st12\t"
+  replace: ✹
+- triggers:
+  - "\\st4\t"
+  replace: ✦
+- triggers:
+  - "\\st6\t"
+  replace: ✶
+- triggers:
+  - "\\st8\t"
+  replace: ✴
+- triggers:
+  - "\\star\t"
+  replace: ⋆
+- triggers:
+  - "\\Stigma\t"
+  replace: Ϛ
+- triggers:
+  - "\\stigma\t"
+  replace: ϛ
+- triggers:
+  - "\\straightphi\t"
+  replace: φ
+- triggers:
+  - "\\sub\t"
+  replace: ⊆
+- triggers:
+  - "\\subn\t"
+  replace: ⊈
+- triggers:
+  - "\\Subset\t"
+  replace: ⋐
+- triggers:
+  - "\\subset\t"
+  replace: ⊆
+- triggers:
+  - "\\subseteq\t"
+  replace: ⊆
+- triggers:
+  - "\\subseteqq\t"
+  replace: ⊆
+- triggers:
+  - "\\subsetneq\t"
+  replace: ⊊
+- triggers:
+  - "\\subsetneqq\t"
+  replace: ⊊
+- triggers:
+  - "\\succ\t"
+  replace: ≻
+- triggers:
+  - "\\succapprox\t"
+  replace: ≿
+- triggers:
+  - "\\succcurlyeq\t"
+  replace: ≽
+- triggers:
+  - "\\succeq\t"
+  replace: ≽
+- triggers:
+  - "\\succnapprox\t"
+  replace: ⋩
+- triggers:
+  - "\\succnsim\t"
+  replace: ⋩
+- triggers:
+  - "\\succsim\t"
+  replace: ≿
+- triggers:
+  - "\\sum\t"
+  replace: ∑
+- triggers:
+  - "\\sUnion\t"
+  replace: ⋃₀
+- triggers:
+  - "\\Sup\t"
+  replace: ⨆
+- triggers:
+  - "\\sup\t"
+  replace: ⊔
+- triggers:
+  - "\\supn\t"
+  replace: ⊉
+- triggers:
+  - "\\supr\t"
+  replace: ⨆
+- triggers:
+  - "\\Supset\t"
+  replace: ⋑
+- triggers:
+  - "\\supset\t"
+  replace: ⊇
+- triggers:
+  - "\\supseteq\t"
+  replace: ⊇
+- triggers:
+  - "\\supseteqq\t"
+  replace: ⊇
+- triggers:
+  - "\\supsetneq\t"
+  replace: ⊋
+- triggers:
+  - "\\supsetneqq\t"
+  replace: ⊋
+- triggers:
+  - "\\surd\t"
+  replace: √
+- triggers:
+  - "\\surd3\t"
+  replace: ∛
+- triggers:
+  - "\\surd4\t"
+  replace: ∜
+- triggers:
+  - "\\swarrow\t"
+  replace: ↙
+- triggers:
+  - "\\sy\t"
+  replace: ⁻¹
+- triggers:
+  - "\\symmdiff\t"
+  replace: ∆
+- triggers:
+  - "\\t\t"
+  replace: ▸
+- triggers:
+  - "\\t=\t"
+  replace: ≜
+- triggers:
+  - "\\ta\t"
+  replace: τ
+- triggers:
+  - "\\Tau\t"
+  replace: Τ
+- triggers:
+  - "\\tau\t"
+  replace: τ
+- triggers:
+  - "\\Tb\t"
+  replace: ◀
+- triggers:
+  - "\\tb\t"
+  replace: ◂
+- triggers:
+  - "\\telephone\t"
+  replace: ℡
+- triggers:
+  - "\\tenge\t"
+  replace: ₸
+- triggers:
+  - "\\tensorpower\t"
+  replace: ⨂
+- triggers:
+  - "\\tensorproduct\t"
+  replace: ⊗
+- triggers:
+  - "\\textbaht\t"
+  replace: ฿
+- triggers:
+  - "\\textcircledP\t"
+  replace: ℗
+- triggers:
+  - "\\textcolonmonetary\t"
+  replace: ₡
+- triggers:
+  - "\\textdied\t"
+  replace: ✝
+- triggers:
+  - "\\textdiscount\t"
+  replace: ⁒
+- triggers:
+  - "\\textestimated\t"
+  replace: ℮
+- triggers:
+  - "\\textfractionsolidus\t"
+  replace: ⁄
+- triggers:
+  - "\\textinterrobang\t"
+  replace: ‽
+- triggers:
+  - "\\textlira\t"
+  replace: ₤
+- triggers:
+  - "\\textlquill\t"
+  replace: ⁅
+- triggers:
+  - "\\textmu\t"
+  replace: µ
+- triggers:
+  - "\\textmusicalnote\t"
+  replace: ♪
+- triggers:
+  - "\\textnaira\t"
+  replace: ₦
+- triggers:
+  - "\\textnumero\t"
+  replace: №
+- triggers:
+  - "\\textopenbullet\t"
+  replace: ◦
+- triggers:
+  - "\\textpertenthousand\t"
+  replace: ‱
+- triggers:
+  - "\\textpeso\t"
+  replace: ₱
+- triggers:
+  - "\\textrecipe\t"
+  replace: ℞
+- triggers:
+  - "\\textreferencemark\t"
+  replace: ※
+- triggers:
+  - "\\textrquill\t"
+  replace: ⁆
+- triggers:
+  - "\\textwon\t"
+  replace: ₩
+- triggers:
+  - "\\TH\t"
+  replace: Þ
+- triggers:
+  - "\\th\t"
+  replace: θ
+- triggers:
+  - "\\therefore\t"
+  replace: ∴
+- triggers:
+  - "\\Theta\t"
+  replace: Θ
+- triggers:
+  - "\\theta\t"
+  replace: θ
+- triggers:
+  - "\\thickapprox\t"
+  replace: ≈
+- triggers:
+  - "\\thicksim\t"
+  replace: ∼
+- triggers:
+  - "\\tie\t"
+  replace: ⁀
+- triggers:
+  - "\\times\t"
+  replace: ×
+- triggers:
+  - "\\tint\t"
+  replace: ∯
+- triggers:
+  - "\\tiny\t"
+  replace: ⧾
+- triggers:
+  - "\\to\t"
+  replace: →
+- triggers:
+  - "\\to0\t"
+  replace: →₀
+- triggers:
+  - "\\to1\t"
+  replace: →₁
+- triggers:
+  - "\\to1s\t"
+  replace: →₁ₛ
+- triggers:
+  - "\\to^b\t"
+  replace: →ᵇ
+- triggers:
+  - "\\to_0\t"
+  replace: →₀
+- triggers:
+  - "\\to_1\t"
+  replace: →₁
+- triggers:
+  - "\\to_1s\t"
+  replace: →₁ₛ
+- triggers:
+  - "\\to_a\t"
+  replace: →ₐ
+- triggers:
+  - "\\to_l\t"
+  replace: →ₗ
+- triggers:
+  - "\\to_m\t"
+  replace: →ₘ
+- triggers:
+  - "\\to_p\t"
+  replace: →ₚ
+- triggers:
+  - "\\to_s\t"
+  replace: →ₛ
+- triggers:
+  - "\\to_sl\t"
+  replace: →ₛₗ
+- triggers:
+  - "\\toa\t"
+  replace: →ₐ
+- triggers:
+  - "\\tob\t"
+  replace: →ᵇ
+- triggers:
+  - "\\tol\t"
+  replace: →ₗ
+- triggers:
+  - "\\tom\t"
+  replace: →ₘ
+- triggers:
+  - "\\top\t"
+  replace: ⊤
+- triggers:
+  - "\\tos\t"
+  replace: →ₛ
+- triggers:
+  - "\\tosl\t"
+  replace: →ₛₗ
+- triggers:
+  - "\\Tr\t"
+  replace: ◀
+- triggers:
+  - "\\tr\t"
+  replace: ⬝
+- triggers:
+  - "\\trans\t"
+  replace: ▹
+- triggers:
+  - "\\transport\t"
+  replace: ▹
+- triggers:
+  - "\\triangle\t"
+  replace: ▵
+- triggers:
+  - "\\triangledown\t"
+  replace: ▿
+- triggers:
+  - "\\triangleleft\t"
+  replace: ◃
+- triggers:
+  - "\\trianglelefteq\t"
+  replace: ⊴
+- triggers:
+  - "\\triangleq\t"
+  replace: ≜
+- triggers:
+  - "\\triangleright\t"
+  replace: ▹
+- triggers:
+  - "\\trianglerighteq\t"
+  replace: ⊵
+- triggers:
+  - "\\tugrik\t"
+  replace: ₮
+- triggers:
+  - "\\Tw\t"
+  replace: ◁
+- triggers:
+  - "\\tw\t"
+  replace: ◃
+- triggers:
+  - "\\twoheadleftarrow\t"
+  replace: ↞
+- triggers:
+  - "\\twoheadrightarrow\t"
+  replace: ↠
+- triggers:
+  - "\\U\t"
+  replace: ⋃
+- triggers:
+  - "\\u\t"
+  replace: ↑
+- triggers:
+  - "\\U+\t"
+  replace: ⨄
+- triggers:
+  - "\\u+\t"
+  replace: ⊎
+- triggers:
+  - "\\u-\t"
+  replace: ↑
+- triggers:
+  - "\\u-2\t"
+  replace: ⇈
+- triggers:
+  - "\\u-d-\t"
+  replace: ⇅
+- triggers:
+  - "\\u-|\t"
+  replace: ↥
+- triggers:
+  - "\\U.\t"
+  replace: ⨃
+- triggers:
+  - "\\u.\t"
+  replace: ⊍
+- triggers:
+  - "\\U0\t"
+  replace: ⋃₀
+- triggers:
+  - "\\u=\t"
+  replace: ⇑
+- triggers:
+  - "\\u==\t"
+  replace: ⟰
+- triggers:
+  - "\\ud\t"
+  replace: ↕
+- triggers:
+  - "\\ud-\t"
+  replace: ↕
+- triggers:
+  - "\\ud-|\t"
+  replace: ↨
+- triggers:
+  - "\\ud=\t"
+  replace: ⇕
+- triggers:
+  - "\\ul\t"
+  replace: ↖
+- triggers:
+  - "\\ul-\t"
+  replace: ↖
+- triggers:
+  - "\\ul=\t"
+  replace: ⇖
+- triggers:
+  - "\\ulcorner\t"
+  replace: ⌜
+- triggers:
+  - "\\Un\t"
+  replace: ⋃
+- triggers:
+  - "\\un\t"
+  replace: ∪
+- triggers:
+  - "\\uncertainty\t"
+  replace: ⯑
+- triggers:
+  - "\\undertie\t"
+  replace: ‿
+- triggers:
+  - "\\Union\t"
+  replace: ⋃
+- triggers:
+  - "\\union\t"
+  replace: ∪
+- triggers:
+  - "\\Uparrow\t"
+  replace: ⇑
+- triggers:
+  - "\\uparrow\t"
+  replace: ↑
+- triggers:
+  - "\\Updownarrow\t"
+  replace: ⇕
+- triggers:
+  - "\\updownarrow\t"
+  replace: ↕
+- triggers:
+  - "\\upleftharpoon\t"
+  replace: ↿
+- triggers:
+  - "\\uplus\t"
+  replace: ⊎
+- triggers:
+  - "\\uprightharpoon\t"
+  replace: ↾
+- triggers:
+  - "\\Upsilon\t"
+  replace: Υ
+- triggers:
+  - "\\upsilon\t"
+  replace: υ
+- triggers:
+  - "\\upuparrows\t"
+  replace: ⇈
+- triggers:
+  - "\\ur\t"
+  replace: ↗
+- triggers:
+  - "\\ur-\t"
+  replace: ↗
+- triggers:
+  - "\\ur=\t"
+  replace: ⇗
+- triggers:
+  - "\\urcorner\t"
+  replace: ⌝
+- triggers:
+  - "\\uu-\t"
+  replace: ↟
+- triggers:
+  - "\\v\t"
+  replace: ∨
+- triggers:
+  - "\\varbeta\t"
+  replace: ϐ
+- triggers:
+  - "\\varkai\t"
+  replace: ϗ
+- triggers:
+  - "\\varkappa\t"
+  replace: ϰ
+- triggers:
+  - "\\varnothing\t"
+  replace: ∅
+- triggers:
+  - "\\varphi\t"
+  replace: ϕ
+- triggers:
+  - "\\varpi\t"
+  replace: ϖ
+- triggers:
+  - "\\varprime\t"
+  replace: ′
+- triggers:
+  - "\\varpropto\t"
+  replace: ∝
+- triggers:
+  - "\\varrho\t"
+  replace: ϱ
+- triggers:
+  - "\\varsigma\t"
+  replace: ς
+- triggers:
+  - "\\vartheta\t"
+  replace: ϑ
+- triggers:
+  - "\\vartriangleleft\t"
+  replace: ⊲
+- triggers:
+  - "\\vartriangleright\t"
+  replace: ⊳
+- triggers:
+  - "\\vC\t"
+  replace: Č
+- triggers:
+  - "\\vc\t"
+  replace: č
+- triggers:
+  - "\\vD\t"
+  replace: Ď
+- triggers:
+  - "\\vd\t"
+  replace: ď
+- triggers:
+  - "\\Vdash\t"
+  replace: ⊩
+- triggers:
+  - "\\vDash\t"
+  replace: ⊨
+- triggers:
+  - "\\vdash\t"
+  replace: ⊢
+- triggers:
+  - "\\vdots\t"
+  replace: ⋮
+- triggers:
+  - "\\vE\t"
+  replace: Ě
+- triggers:
+  - "\\ve\t"
+  replace: ě
+- triggers:
+  - "\\vectorproduct\t"
+  replace: ⨯
+- triggers:
+  - "\\vee\t"
+  replace: ∨
+- triggers:
+  - "\\veebar\t"
+  replace: ⊻
+- triggers:
+  - "\\Vert\t"
+  replace: ‖
+- triggers:
+  - "\\vsi\t"
+  replace: ς
+- triggers:
+  - "\\Vvdash\t"
+  replace: ⊪
+- triggers:
+  - "\\warning\t"
+  replace: ⚠
+- triggers:
+  - "\\wcovby\t"
+  replace: ⩿
+- triggers:
+  - "\\wcovers\t"
+  replace: ⩿
+- triggers:
+  - "\\wedge\t"
+  replace: ∧
+- triggers:
+  - "\\won\t"
+  replace: ₩
+- triggers:
+  - "\\wp\t"
+  replace: ℘
+- triggers:
+  - "\\wr\t"
+  replace: ≀
+- triggers:
+  - "\\X\t"
+  replace: ⨯
+- triggers:
+  - "\\x\t"
+  replace: ×
+- triggers:
+  - "\\xf\t"
+  replace: ×ᶠ
+- triggers:
+  - "\\Xi\t"
+  replace: Ξ
+- triggers:
+  - "\\xi\t"
+  replace: ξ
+- triggers:
+  - "\\xs\t"
+  replace: ×ˢ
+- triggers:
+  - "\\yen\t"
+  replace: ¥
+- triggers:
+  - "\\Yot\t"
+  replace: Ϳ
+- triggers:
+  - "\\Z\t"
+  replace: ℤ
+- triggers:
+  - "\\ze\t"
+  replace: ζ
+- triggers:
+  - "\\Zeta\t"
+  replace: Ζ
+- triggers:
+  - "\\zeta\t"
+  replace: ζ
+- triggers:
+  - "\\Zsqrt\t"
+  replace: ℤ√
+- triggers:
+  - "\\zsqrtd\t"
+  replace: ℤ√
+- triggers:
+  - "\\{{\t"
+  replace: ⦃
+- triggers:
+  - "\\{{}}\t"
+  replace: ⦃$CURSOR⦄
+- triggers:
+  - "\\{}\t"
+  replace: '{$CURSOR}'
+- triggers:
+  - "\\{}_\t"
+  replace: '{$CURSOR}_'
+- triggers:
+  - "\\|\t"
+  replace: ∣
+- triggers:
+  - "\\|-\t"
+  replace: ⊢
+- triggers:
+  - "\\|->\t"
+  replace: ↦
+- triggers:
+  - "\\|-n\t"
+  replace: ⊬
+- triggers:
+  - "\\|=\t"
+  replace: ⊨
+- triggers:
+  - "\\|=>\t"
+  replace: ⇰
+- triggers:
+  - "\\|=n\t"
+  replace: ⊭
+- triggers:
+  - "\\|n\t"
+  replace: ∤
+- triggers:
+  - "\\||\t"
+  replace: ‖
+- triggers:
+  - "\\||-\t"
+  replace: ⊩
+- triggers:
+  - "\\||-n\t"
+  replace: ⊮
+- triggers:
+  - "\\||=\t"
+  replace: ⊫
+- triggers:
+  - "\\||=n\t"
+  replace: ⊯
+- triggers:
+  - "\\|||-\t"
+  replace: ⊪
+- triggers:
+  - "\\||||\t"
+  replace: ‖$CURSOR‖
+- triggers:
+  - "\\}}\t"
+  replace: ⦄
+- triggers:
+  - "\\~\t"
+  replace: ∼
+- triggers:
+  - "\\~-\t"
+  replace: ≃
+- triggers:
+  - "\\~-n\t"
+  replace: ≄
+- triggers:
+  - "\\~=\t"
+  replace: ≅
+- triggers:
+  - "\\~=n\t"
+  replace: ≇
+- triggers:
+  - "\\~>\t"
+  replace: ⤳
+- triggers:
+  - "\\~A\t"
+  replace: Ã
+- triggers:
+  - "\\~a\t"
+  replace: ã
+- triggers:
+  - "\\~N\t"
+  replace: Ñ
+- triggers:
+  - "\\~n\t"
+  replace: ≁
+- triggers:
+  - "\\~O\t"
+  replace: Õ
+- triggers:
+  - "\\~o\t"
+  replace: õ
+- triggers:
+  - "\\~{n}\t"
+  replace: ñ
+- triggers:
+  - "\\~~\t"
+  replace: ≈
+- triggers:
+  - "\\~~-\t"
+  replace: ≊
+- triggers:
+  - "\\~~n\t"
+  replace: ≉
+- triggers:
+  - "\\~~~\t"
+  replace: ≋
