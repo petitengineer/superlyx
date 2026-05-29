@@ -69,9 +69,15 @@ KEY_BY_NAME: dict[str, int] = {
     "down": KEY_DOWN,
 }
 
-# a–z keycodes (KEY_A = 30 … KEY_Z = 44)
-for _i, _ch in enumerate("abcdefghijklmnopqrstuvwxyz"):
-    KEY_BY_NAME[_ch] = 30 + _i
+# a–z keycodes from linux/input-event-codes.h. These are NOT sequential
+# (KEY_A=30 but KEY_B=48, KEY_M=50, ...), so they must be listed explicitly.
+_LETTER_KEYCODES: dict[str, int] = {
+    "a": 30, "b": 48, "c": 46, "d": 32, "e": 18, "f": 33, "g": 34,
+    "h": 35, "i": 23, "j": 36, "k": 37, "l": 38, "m": 50, "n": 49,
+    "o": 24, "p": 25, "q": 16, "r": 19, "s": 31, "t": 20, "u": 22,
+    "v": 47, "w": 17, "x": 45, "y": 21, "z": 44,
+}
+KEY_BY_NAME.update(_LETTER_KEYCODES)
 
 
 def session_env() -> dict[str, str]:
@@ -164,6 +170,15 @@ def _wl_copy(text: str) -> bool:
     return proc.returncode == 0
 
 
+def _paste_text(text: str) -> None:
+    """Put text on the clipboard and paste it with Ctrl+V (LyX paste)."""
+    if not text:
+        return
+    if _wl_copy(text):
+        time.sleep(0.05)
+        _key_combo("ctrl", KEY_V)
+
+
 def _lyx_command_sequence(cmd: str) -> None:
     """Remap.ahk sendLyXCommandSequence: Alt+X, paste command, Enter."""
     time.sleep(LYX_CMD_DELAY_S)
@@ -212,7 +227,11 @@ def _queue_deferred(spec: dict, stack_file: Path) -> None:
 
 def _spawn_delayed_keys(hotstring: str) -> None:
     spec = HOTSTRINGS.get(hotstring)
-    if not spec or not spec.get("immediate"):
+    if not spec:
+        return
+    # Spawn when there are immediate keys, or a pre-action/replacement that we
+    # now run *after* espanso removes the trigger (see apply_hotstring).
+    if not (spec.get("immediate") or spec.get("pre")):
         return
     subprocess.Popen(
         [sys.executable, str(Path(__file__).resolve()), "keys", hotstring],
@@ -228,15 +247,25 @@ def apply_hotstring(hotstring: str, stack_file: Path) -> str:
     if spec is None:
         return ""
 
-    for pre in spec.get("pre") or []:
-        _run_pre_action(pre)
-
     lyx_cmd = spec.get("lyx_cmd")
     if lyx_cmd:
         _lyx_command_sequence(lyx_cmd)
 
     _queue_deferred(spec, stack_file)
     _spawn_delayed_keys(hotstring)
+
+    # When a hotstring has a pre-action (e.g. Ctrl+M to open a math inset), the
+    # ordering matters: the trigger must be removed BEFORE Ctrl+M, otherwise
+    # espanso's trigger-removal backspaces delete the freshly created inset.
+    # espanso runs this script (variable resolution) before it removes the
+    # trigger, so we return "" here (espanso only deletes the trigger) and let
+    # the spawned worker do pre-action -> paste -> cursor keys in order.
+    #
+    # The pre-action match is force_mode: inject (see the generator), so the
+    # empty replacement is a true no-op and espanso never touches the clipboard
+    # for it -- only the handler's own paste below uses the clipboard.
+    if spec.get("pre"):
+        return ""
     return spec.get("replace") or ""
 
 
@@ -245,6 +274,13 @@ def run_immediate_keys(hotstring: str) -> None:
     if not spec:
         return
     time.sleep(PASTE_DELAY_S)
+    # For pre-action hotstrings, espanso has only removed the trigger. Recreate
+    # the AHK order here: run the pre-action (e.g. Ctrl+M), paste the
+    # replacement into the resulting inset, then apply the immediate cursor keys.
+    if spec.get("pre"):
+        for pre in spec.get("pre") or []:
+            _run_pre_action(pre)
+        _paste_text(spec.get("replace") or "")
     _run_named_keys(spec.get("immediate") or [])
 
 

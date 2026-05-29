@@ -206,17 +206,50 @@ def parse_remap() -> dict[str, dict]:
     return hotstrings
 
 
+def _alt(keys: list[str]) -> str:
+    ordered = sorted(keys, key=lambda k: (-len(k), k))
+    return "|".join(escape_regex(k) for k in ordered)
+
+
+def _regex(keys: list[str]) -> str:
+    return f"([jf])(?P<hotstring>{_alt(keys)})([jf])"
+
+
+def _apply_match(regex: str, force_mode: str) -> str:
+    return f"""  - regex: {yaml_single_quoted(regex)}
+    word: false
+    replace: "{{{{output}}}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - apply
+            - "{{{{hotstring}}}}"
+            - "{{{{lyx_stack_file}}}}"
+    force_mode: {force_mode}
+"""
+
+
 def emit(hotstrings: dict[str, dict]) -> None:
-    keys = sorted(hotstrings.keys(), key=lambda k: (-len(k), k))
-    alt = "|".join(escape_regex(k) for k in keys)
-    regex = f"([jf])(?P<hotstring>{alt})([jf])"
+    all_keys = list(hotstrings.keys())
+    # Hotstrings with a pre-action (e.g. Ctrl+M to open a math inset) are driven
+    # entirely by the handler and must NOT use the clipboard backend: the script
+    # returns "" (so espanso only removes the trigger) and the global
+    # backend: clipboard would otherwise paste stale clipboard content. Forcing
+    # inject mode makes the empty replacement a true no-op.
+    pre_keys = [k for k in all_keys if hotstrings[k].get("pre")]
+    normal_keys = [k for k in all_keys if not hotstrings[k].get("pre")]
+    regex_all = _regex(all_keys)
 
     lines = [
         '"""Auto-generated from Remap.ahk — do not edit; run gen_espanso_lyx_hotstrings.py."""',
         "",
         "from __future__ import annotations",
         "",
-        f"HOTSTRING_REGEX = {regex!r}",
+        f"HOTSTRING_REGEX = {regex_all!r}",
         "",
         "HOTSTRINGS: dict[str, dict] = {",
     ]
@@ -226,6 +259,10 @@ def emit(hotstrings: dict[str, dict]) -> None:
     lines.append("}")
     lines.append("")
     OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    apply_matches = _apply_match(_regex(normal_keys), "clipboard")
+    if pre_keys:
+        apply_matches += "\n" + _apply_match(_regex(pre_keys), "inject")
 
     yaml = f"""# LyX hotstrings from Remap.ahk (auto-generated — run scripts/gen_espanso_lyx_hotstrings.py)
 # Wrapper: j/k + hotstring + j/k. Disable espanso outside LyX: espanso cmd disable
@@ -250,25 +287,11 @@ matches:
             - schedule-pop
             - "{{{{lyx_stack_file}}}}"
 
-  - regex: {yaml_single_quoted(regex)}
-    word: false
-    replace: "{{{{output}}}}"
-    vars:
-      - name: output
-        type: script
-        params:
-          args:
-            - python3
-            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
-            - apply
-            - "{{{{hotstring}}}}"
-            - "{{{{lyx_stack_file}}}}"
-    force_mode: clipboard
-"""
+{apply_matches}"""
     YAML_OUT.write_text(yaml, encoding="utf-8")
     print(f"Wrote {len(hotstrings)} hotstrings to {OUT}")
     print(f"Wrote {YAML_OUT}")
-    print(f"Regex length: {len(regex)}")
+    print(f"Regex (normal) length: {len(_regex(normal_keys))}; pre keys: {pre_keys}")
 
 
 def main() -> None:
