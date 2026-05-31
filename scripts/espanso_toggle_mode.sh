@@ -86,7 +86,8 @@ deploy_handler_scripts() {
   mkdir -p "$SCRIPT_DIR"
   cp "$ROOT/scripts/espanso_lyx_hotstring_handler.py" "$SCRIPT_DIR/"
   cp "$ROOT/scripts/espanso_lyx_hotstrings_data.py" "$SCRIPT_DIR/"
-  chmod +x "$SCRIPT_DIR/espanso_lyx_hotstring_handler.py"
+  cp "$ROOT/tested-script/ydotooltest.sh" "$SCRIPT_DIR/ydotooltest.sh"
+  chmod +x "$SCRIPT_DIR/espanso_lyx_hotstring_handler.py" "$SCRIPT_DIR/ydotooltest.sh"
 }
 
 remove_legacy_match_files() {

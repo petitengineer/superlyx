@@ -92,7 +92,7 @@ HOTSTRINGS: dict[str, dict] = {
     'dl': {'replace': '\\delta', 'immediate': [], 'deferred': [], 'pre': []},
     'dm': {'replace': '\\dim\\left(\\right)', 'immediate': ['left'], 'deferred': [], 'pre': []},
     'dt': {'replace': '\\det\\left|\\right|', 'immediate': ['left'], 'deferred': [], 'pre': []},
-    'e': {'pre': ['combo:ctrl:m'], 'replace': '\\ensuremath{}', 'immediate': ['left'], 'deferred': [['right', 'right']]},
+    'e': {'pre': [], 'replace': '', 'immediate': [], 'deferred': []},
     'eb': {'pre': ['combo:ctrl:m'], 'replace': '', 'immediate': ['right'], 'deferred': []},
     'ee': {'pre': ['combo:ctrl:m'], 'replace': '', 'immediate': [], 'deferred': [['right']]},
     'el': {'replace': '\\ell', 'immediate': [], 'deferred': [], 'pre': []},

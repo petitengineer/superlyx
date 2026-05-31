@@ -250,8 +250,15 @@ Add your own symbols (that don't override Lean defaults) in
   the `input` group.
 - **LyX hotstrings stop doing key actions (e.g. `jej` no longer sends Ctrl+M)
   after a logout.** `ydotoold` is a session process and dies on logout; restart
-  it with `bash scripts/start_espanso_lyx_test_session.sh`. The handler injects
-  all keys via ydotool, so nothing works while the daemon is down.
+  it with `bash scripts/start_espanso_lyx_test_session.sh`. Cursor keys and
+  fallbacks still use ydotool; paste and combos prefer **keyd** (`keyd do …`).
+- **`jej` paste inconsistent / nothing inserted.** Paste uses `wl-copy` then
+  `keyd do C-v` (same keyboard path as a real Ctrl+V). Reload keyd after editing
+  `keyd/default.conf` (`bash scripts/keyd_ctl.sh reload`). You must be in the
+  `keyd` group (`id | grep keyd`). Test: focus LyX, run
+  `wl-copy -n <<< '\\ensuremath{}' && keyd do C-v`. Fallback order: F24 (mapped
+  to `C-v` in keyd) via ydotool, then ydotool Ctrl+V, then ydotool type.
+  Debug: `ESPANSO_LYX_DEBUG=1` and `tail /tmp/espanso_lyx_debug.log`.
 - **Per-app remap: "Failed to connect to /var/run/keyd.socket".** Your user is
   not in the `keyd` group; run `sudo usermod -aG keyd "$USER"` and log out/in.
 - **Per-app remap: "extension doesn't appear to be running".** Install + enable

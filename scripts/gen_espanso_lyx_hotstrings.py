@@ -12,13 +12,16 @@ SCRIPTS = Path(__file__).resolve().parent
 OUT = SCRIPTS / "espanso_lyx_hotstrings_data.py"
 YAML_OUT = SCRIPTS.parent / "espanso-lyx-test.yml"
 
-# HotstringHandler() empty labels -> inner Hotstring_* behaviour (Remap.ahk).
+# jej (j+e+j): Python handler apply -> keys worker -> ydotooltest.sh
+SCRIPT_ONLY_KEYS = frozenset({"e"})
+
 SPECIALS: dict[str, dict] = {
+    # jej: ydotooltest.sh via espanso_lyx_hotstring_handler.py (not pre/replace here).
     "e": {
-        "pre": ["combo:ctrl:m"],
-        "replace": r"\ensuremath{}",
-        "immediate": ["left"],
-        "deferred": [["right", "right"]],
+        "pre": [],
+        "replace": "",
+        "immediate": [],
+        "deferred": [],
     },
     "ee": {
         "pre": ["combo:ctrl:m"],
@@ -241,7 +244,8 @@ def emit(hotstrings: dict[str, dict]) -> None:
     # backend: clipboard would otherwise paste stale clipboard content. Forcing
     # inject mode makes the empty replacement a true no-op.
     pre_keys = [k for k in all_keys if hotstrings[k].get("pre")]
-    normal_keys = [k for k in all_keys if not hotstrings[k].get("pre")]
+    inject_keys = sorted(set(pre_keys) | (SCRIPT_ONLY_KEYS & set(all_keys)))
+    normal_keys = [k for k in all_keys if k not in inject_keys]
     regex_all = _regex(all_keys)
 
     lines = [
@@ -260,9 +264,10 @@ def emit(hotstrings: dict[str, dict]) -> None:
     lines.append("")
     OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    apply_matches = _apply_match(_regex(normal_keys), "clipboard")
-    if pre_keys:
-        apply_matches += "\n" + _apply_match(_regex(pre_keys), "inject")
+    apply_matches = ""
+    if inject_keys:
+        apply_matches += _apply_match(_regex(inject_keys), "inject")
+    apply_matches += _apply_match(_regex(normal_keys), "clipboard")
 
     yaml = f"""# LyX hotstrings from Remap.ahk (auto-generated — run scripts/gen_espanso_lyx_hotstrings.py)
 # Wrapper: j/k + hotstring + j/k. Disable espanso outside LyX: espanso cmd disable
@@ -291,7 +296,7 @@ matches:
     YAML_OUT.write_text(yaml, encoding="utf-8")
     print(f"Wrote {len(hotstrings)} hotstrings to {OUT}")
     print(f"Wrote {YAML_OUT}")
-    print(f"Regex (normal) length: {len(_regex(normal_keys))}; pre keys: {pre_keys}")
+    print(f"Regex (normal) length: {len(_regex(normal_keys))}; inject keys: {inject_keys}")
 
 
 def main() -> None:

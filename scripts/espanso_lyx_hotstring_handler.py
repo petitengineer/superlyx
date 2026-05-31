@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""LyX espanso hotstring helper (paste + ydotool cursor keys / LyX commands).
+"""LyX espanso hotstring helper (paste + keyd/ydotool cursor keys / LyX commands).
 
 Modes:
   apply <hotstring> <stack_file>
   keys <hotstring>
   pop <stack_file>
   schedule-pop <stack_file>
-  paste-text <text>   # debug: set clipboard + Ctrl+V (focus LyX first)
+  paste-text <text>   # debug: set clipboard + paste (focus LyX first)
 """
 
 from __future__ import annotations
@@ -26,14 +26,16 @@ from espanso_lyx_hotstrings_data import HOTSTRINGS
 
 DEFAULT_YDOTOOL_SOCKET = "/tmp/.ydotool_socket"
 KEY_DELAY_MS = 3
-PASTE_DELAY_S = 0.25
-POP_DELAY_S = 0.2
-LYX_CMD_DELAY_S = 0.15
-CLIPBOARD_POLL_TIMEOUT_S = 0.35
-CLIPBOARD_POLL_INTERVAL_S = 0.02
-PASTE_AFTER_CLIPBOARD_S = 0.06
-CLIPBOARD_RESTORE_DELAY_S = 0.08
+# Espanso deletes the trigger after `apply` returns; the spawned worker needs a
+# short yield before pre-actions (e.g. Ctrl+M). Override: ESPANSO_LYX_TRIGGER_DELAY.
+TRIGGER_READY_DELAY_S = float(os.environ.get("ESPANSO_LYX_TRIGGER_DELAY", "0.08"))
+CLIPBOARD_READY_TIMEOUT_S = 2.0
+CLIPBOARD_POLL_INTERVAL_S = 0.005
 DEBUG_LOG = Path("/tmp/espanso_lyx_debug.log")
+JEJ_REPLACE = r"\ensuremath{}"
+# Hotstrings whose apply path returns "" (handler drives keys / external script).
+SCRIPT_ONLY_HOTSTRINGS = frozenset({"e", "eb", "ee"})
+JEJ_HOTSTRING = "e"
 
 # linux/input-event-codes.h
 KEY_ESC = 1
@@ -54,11 +56,19 @@ KEY_RIGHTALT = 100
 KEY_M = 50
 KEY_V = 47
 KEY_X = 45
+KEY_F24 = 194
 
 MOD_KEYCODES: dict[str, int] = {
     "ctrl": KEY_RIGHTCTRL,
     "shift": KEY_RIGHTSHIFT,
     "alt": KEY_RIGHTALT,
+}
+
+KEYD_MOD_PREFIX: dict[str, str] = {
+    "ctrl": "C",
+    "alt": "A",
+    "shift": "S",
+    "meta": "M",
 }
 
 KEY_BY_NAME: dict[str, int] = {
@@ -72,6 +82,7 @@ KEY_BY_NAME: dict[str, int] = {
     "right": KEY_RIGHT,
     "up": KEY_UP,
     "down": KEY_DOWN,
+    "f24": KEY_F24,
 }
 
 # a–z keycodes from linux/input-event-codes.h. These are NOT sequential
@@ -83,6 +94,20 @@ _LETTER_KEYCODES: dict[str, int] = {
     "v": 47, "w": 17, "x": 45, "y": 21, "z": 44,
 }
 KEY_BY_NAME.update(_LETTER_KEYCODES)
+
+KEYD_KEY_BY_NAME: dict[str, str] = {
+    "escape": "esc",
+    "esc": "esc",
+    "enter": "enter",
+    "backspace": "backspace",
+    "space": "space",
+    "left": "left",
+    "right": "right",
+    "up": "up",
+    "down": "down",
+    "tab": "tab",
+}
+KEYD_KEY_BY_NAME.update({name: name for name in _LETTER_KEYCODES})
 
 
 def session_env() -> dict[str, str]:
@@ -98,6 +123,22 @@ def session_env() -> dict[str, str]:
     return env
 
 
+def _keyd_do(macro: str) -> bool:
+    """Inject a key/macro through keyd's virtual keyboard (same path as real keys)."""
+    if not shutil.which("keyd"):
+        return False
+    proc = subprocess.run(
+        ["keyd", "do", macro],
+        env=session_env(),
+        capture_output=True,
+        text=True,
+    )
+    if proc.returncode != 0:
+        _debug(f"keyd do {macro!r} failed: {proc.stderr.strip()}")
+        return False
+    return True
+
+
 def _ydotool_key(*key_parts: str) -> bool:
     if not shutil.which("ydotool"):
         return False
@@ -110,21 +151,35 @@ def _ydotool_key(*key_parts: str) -> bool:
     return proc.returncode == 0
 
 
-def _key_events(*events: tuple[int, int]) -> None:
+def _jej_script_path() -> Path | None:
+    """Locate tested-script/ydotooltest.sh (repo or deployed next to this handler)."""
+    candidates = [
+        Path(__file__).resolve().parent / "ydotooltest.sh",
+        Path(__file__).resolve().parent.parent / "tested-script" / "ydotooltest.sh",
+    ]
+    root = os.environ.get("LINUXSHORTCUTS_ROOT")
+    if root:
+        candidates.insert(0, Path(root) / "tested-script" / "ydotooltest.sh")
+    for path in candidates:
+        if path.is_file():
+            return path
+    return None
+
+
+def _key_events(*events: tuple[int, int]) -> bool:
     parts = [f"{code}:{pressed}" for code, pressed in events]
-    _ydotool_key(*parts)
+    return _ydotool_key(*parts)
 
 
-def _key_tap(keycode: int) -> None:
-    _key_events((keycode, 1), (keycode, 0))
+def _key_tap(keycode: int) -> bool:
+    return _key_events((keycode, 1), (keycode, 0))
 
 
-def _key_combo(mod: str, keycode: int) -> None:
+def _key_combo(mod: str, keycode: int) -> bool:
     mod_code = MOD_KEYCODES.get(mod)
     if mod_code is None:
-        _key_tap(keycode)
-        return
-    _key_events(
+        return _key_tap(keycode)
+    ok = _key_events(
         (mod_code, 1),
         (keycode, 1),
         (keycode, 0),
@@ -140,32 +195,49 @@ def _key_combo(mod: str, keycode: int) -> None:
         (KEY_LEFTALT, 0),
         (KEY_RIGHTALT, 0),
     )
+    return ok
+
+
+def _inject_combo(mod: str, key_name: str) -> bool:
+    prefix = KEYD_MOD_PREFIX.get(mod)
+    keyd_key = KEYD_KEY_BY_NAME.get(key_name, key_name)
+    if prefix and _keyd_do(f"{prefix}-{keyd_key}"):
+        return True
+    code = KEY_BY_NAME.get(key_name)
+    if code is not None:
+        return _key_combo(mod, code)
+    return False
+
+
+def _inject_named_key(name: str) -> bool:
+    if name.startswith("combo:"):
+        parts = name.split(":")
+        if len(parts) == 3:
+            _, mod, key_name = parts
+            return _inject_combo(mod, key_name)
+        return False
+    keyd_key = KEYD_KEY_BY_NAME.get(name)
+    if keyd_key and _keyd_do(keyd_key):
+        return True
+    code = KEY_BY_NAME.get(name)
+    if code is not None:
+        return _key_tap(code)
+    return False
 
 
 def _run_pre_action(action: str) -> None:
-    if action.startswith("combo:"):
-        parts = action.split(":")
-        if len(parts) == 3:
-            _, mod, key_name = parts
-            code = KEY_BY_NAME.get(key_name)
-            if code is not None:
-                _key_combo(mod, code)
+    _inject_named_key(action)
 
 
 def _run_named_keys(names: list[str]) -> None:
     for name in names:
-        if name.startswith("combo:"):
-            _run_pre_action(name)
-            continue
-        code = KEY_BY_NAME.get(name)
-        if code is not None:
-            _key_tap(code)
+        _inject_named_key(name)
 
 
-def _clipboard_read() -> str | None:
-    """Read the Wayland clipboard (wl-paste). Returns None on failure."""
+def _clipboard_read() -> tuple[str | None, bool]:
+    """Run wl-paste and return (text, success). Does not paste into any app."""
     if not shutil.which("wl-paste"):
-        return None
+        return None, False
     proc = subprocess.run(
         ["wl-paste", "-n"],
         env=session_env(),
@@ -173,48 +245,26 @@ def _clipboard_read() -> str | None:
         text=True,
     )
     if proc.returncode != 0:
-        return None
-    return proc.stdout
+        return None, False
+    return proc.stdout, True
 
 
-def _clipboard_write(text: str, *, paste_once: bool = False) -> bool:
-    """Write text to the Wayland clipboard (wl-copy).
-
-    With paste_once=True, wl-copy keeps ownership until the next app pastes once,
-    which avoids LyX reading an empty/stale selection if the daemon exits early.
-    """
-    if not shutil.which("wl-copy"):
-        return False
-    cmd = ["wl-copy"]
-    if paste_once:
-        cmd.append("--paste-once")
-    proc = subprocess.run(
-        cmd,
-        input=text,
-        env=session_env(),
-        capture_output=True,
-        text=True,
-    )
-    return proc.returncode == 0
-
-
-def _clipboard_wait(text: str, timeout: float = CLIPBOARD_POLL_TIMEOUT_S) -> bool:
-    """Poll until wl-paste reports the expected text (or timeout)."""
-    deadline = time.monotonic() + timeout
+def _clipboard_ready(text: str) -> bool:
+    """Poll wl-paste until the clipboard holds `text` (no fixed pre-paste delay)."""
+    deadline = time.monotonic() + CLIPBOARD_READY_TIMEOUT_S
     while time.monotonic() < deadline:
-        current = _clipboard_read()
+        current, ok = _clipboard_read()
+        if not ok:
+            return False
         if current == text:
             return True
         time.sleep(CLIPBOARD_POLL_INTERVAL_S)
+    _debug(f"paste: wl-paste never saw expected text {text!r}")
     return False
 
 
 def _type_text(text: str) -> None:
-    """Type text via ydotool when clipboard paste is unavailable.
-
-    Slow for long strings (e.g. \\ensuremath{}). We feed stdin (`--file -`) so
-    ydotool does not treat a leading backslash as ESC.
-    """
+    """Type text via ydotool when clipboard paste is unavailable."""
     if not text:
         return
     if not shutil.which("ydotool"):
@@ -228,11 +278,38 @@ def _type_text(text: str) -> None:
     )
 
 
-def _paste_text(text: str) -> bool:
-    """Paste into the focused window: save clipboard → wl-copy → Ctrl+V → restore.
+def _paste_trigger() -> bool:
+    """Send paste via keyd (preferred), else F24->C-v (keyd remap), else ydotool Ctrl+V."""
+    if _keyd_do("C-v"):
+        return True
+    if _key_tap(KEY_F24):
+        return True
+    return _key_combo("ctrl", KEY_V)
 
-    Same idea as Remap.ahk's Clip(): set the selection, send Ctrl+V, put the user's
-    clipboard back. Uses --paste-once so the payload stays valid until LyX pastes.
+
+def _run_jej_sequence() -> bool:
+    """jej (hotstring `e`): run tested-script/ydotooltest.sh verbatim."""
+    script = _jej_script_path()
+    if script is None:
+        _debug("jej: ydotooltest.sh not found")
+        return False
+    proc = subprocess.run(
+        ["bash", str(script)],
+        env=session_env(),
+        capture_output=True,
+        text=True,
+    )
+    if proc.returncode != 0:
+        _debug(f"jej: {script} failed ({proc.returncode}): {proc.stderr.strip()}")
+        return False
+    return True
+
+
+def _paste_text(text: str) -> bool:
+    """Paste: wl-copy (foreground, paste-once) -> verify -> keyd/ydotool paste -> wait.
+
+    wl-copy --foreground --paste-once exits when LyX consumes the clipboard, so
+    we avoid fixed sleeps between copy and the following cursor keys.
     """
     if not text:
         return False
@@ -240,30 +317,50 @@ def _paste_text(text: str) -> bool:
         _debug("paste: wl-clipboard tools missing")
         return False
 
-    saved = _clipboard_read()
-    if not _clipboard_write(text, paste_once=True):
-        _debug("paste: wl-copy failed")
+    proc = subprocess.Popen(
+        ["wl-copy", "-n", "--paste-once", "-f"],
+        stdin=subprocess.PIPE,
+        env=session_env(),
+    )
+    try:
+        proc.stdin.write(text.encode())
+        proc.stdin.close()
+    except OSError:
+        proc.kill()
+        _debug("paste: wl-copy stdin failed")
         return False
-    if not _clipboard_wait(text):
-        _debug(f"paste: clipboard verify timeout for {text!r}")
 
-    time.sleep(PASTE_AFTER_CLIPBOARD_S)
-    _key_combo("ctrl", KEY_V)
-    time.sleep(CLIPBOARD_RESTORE_DELAY_S)
+    if not _clipboard_ready(text):
+        proc.kill()
+        proc.wait()
+        return False
+    if not _paste_trigger():
+        _debug("paste: keyd/ydotool paste trigger failed")
+        proc.kill()
+        proc.wait()
+        return False
 
-    if saved is not None:
-        _clipboard_write(saved, paste_once=False)
+    try:
+        proc.wait(timeout=CLIPBOARD_READY_TIMEOUT_S)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+        proc.wait()
+        _debug("paste: wl-copy --paste-once timed out (paste not consumed?)")
+        return False
+
+    if proc.returncode != 0:
+        _debug(f"paste: wl-copy exited {proc.returncode}")
+        return False
     return True
 
 
 def _lyx_command_sequence(cmd: str) -> None:
     """Remap.ahk sendLyXCommandSequence: Alt+X, paste command, Enter."""
-    time.sleep(LYX_CMD_DELAY_S)
-    _key_combo("alt", KEY_X)
-    time.sleep(LYX_CMD_DELAY_S)
+    if not _inject_combo("alt", "x"):
+        _debug("lyx_cmd: Alt+X failed")
+        return
     if _paste_text(cmd):
-        time.sleep(0.05)
-        _key_tap(KEY_ENTER)
+        _inject_named_key("enter")
     else:
         _debug("paste failed; cannot send lyx_cmd")
 
@@ -306,9 +403,7 @@ def _spawn_delayed_keys(hotstring: str) -> None:
     spec = HOTSTRINGS.get(hotstring)
     if not spec:
         return
-    # Spawn when there are immediate keys, or a pre-action/replacement that we
-    # now run *after* espanso removes the trigger (see apply_hotstring).
-    if not (spec.get("immediate") or spec.get("pre")):
+    if hotstring != JEJ_HOTSTRING and not (spec.get("immediate") or spec.get("pre")):
         return
     subprocess.Popen(
         [sys.executable, str(Path(__file__).resolve()), "keys", hotstring],
@@ -331,17 +426,10 @@ def apply_hotstring(hotstring: str, stack_file: Path) -> str:
     _queue_deferred(spec, stack_file)
     _spawn_delayed_keys(hotstring)
 
-    # When a hotstring has a pre-action (e.g. Ctrl+M to open a math inset), the
-    # ordering matters: the trigger must be removed BEFORE Ctrl+M, otherwise
-    # espanso's trigger-removal backspaces delete the freshly created inset.
-    # espanso runs this script (variable resolution) before it removes the
-    # trigger, so we return "" here (espanso only deletes the trigger) and let
-    # the spawned worker do pre-action -> paste -> cursor keys in order.
-    #
-    # The pre-action match is force_mode: inject (see the generator), so the
-    # empty replacement is a true no-op and espanso never touches the clipboard
-    # for it -- only the handler's own paste below uses the clipboard.
-    if spec.get("pre"):
+    # Pre/script-only hotstrings must return "" so espanso only deletes the trigger.
+    # With backend: clipboard, any non-empty stdout (even print's trailing newline)
+    # or an empty replace + clipboard mode can paste stale clipboard content.
+    if spec.get("pre") or hotstring in SCRIPT_ONLY_HOTSTRINGS:
         return ""
     return spec.get("replace") or ""
 
@@ -350,14 +438,17 @@ def run_immediate_keys(hotstring: str) -> None:
     spec = HOTSTRINGS.get(hotstring)
     if not spec:
         return
-    time.sleep(PASTE_DELAY_S)
-    # For pre-action hotstrings, espanso has only removed the trigger. Recreate
-    # the AHK order here: run the pre-action (e.g. Ctrl+M), paste the
-    # replacement into the resulting inset, then apply the immediate cursor keys.
+    if TRIGGER_READY_DELAY_S > 0:
+        time.sleep(TRIGGER_READY_DELAY_S)
+
+    if hotstring == JEJ_HOTSTRING:
+        if not _run_jej_sequence():
+            _debug("jej sequence failed")
+        return
+
     if spec.get("pre"):
         for pre in spec.get("pre") or []:
             _run_pre_action(pre)
-        time.sleep(LYX_CMD_DELAY_S)
         replacement = spec.get("replace") or ""
         if replacement and not _paste_text(replacement):
             _debug(f"paste failed for {hotstring!r}; falling back to ydotool type")
@@ -366,7 +457,6 @@ def run_immediate_keys(hotstring: str) -> None:
 
 
 def pop_action(stack_file: Path) -> None:
-    time.sleep(POP_DELAY_S)
     stack = _read_stack(stack_file)
     if not stack:
         _debug(f"pop {stack_file}: stack empty")
@@ -396,7 +486,9 @@ def main() -> int:
     if mode == "apply":
         if len(sys.argv) < 4:
             return 2
-        print(apply_hotstring(sys.argv[2], Path(sys.argv[3]).expanduser()))
+        # No trailing newline: espanso uses stdout verbatim as the replacement.
+        sys.stdout.write(apply_hotstring(sys.argv[2], Path(sys.argv[3]).expanduser()))
+        sys.stdout.flush()
         return 0
 
     if mode == "keys":
@@ -422,7 +514,10 @@ def main() -> int:
     if mode == "paste-text":
         if len(sys.argv) < 3:
             return 2
-        ok = _paste_text(sys.argv[2])
+        if sys.argv[2] == JEJ_REPLACE:
+            ok = _run_jej_sequence()
+        else:
+            ok = _paste_text(sys.argv[2])
         print("ok" if ok else "failed", flush=True)
         return 0 if ok else 1
 
