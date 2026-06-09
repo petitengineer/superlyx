@@ -929,7 +929,7 @@ IsQtClassActive() {
 			HotstringHandler("\ensuremath{\sum_{}^ {}}", "{Left 2}{Up}", ["{Down 2}", "{Right}"]) 
 			return
 		sr0:
-			HotstringHandler("\sqrt","{Left}")
+			HotstringHandler("\sqrt{}","{Left}")
 			return
 		s0:
 			HotstringHandler("-")

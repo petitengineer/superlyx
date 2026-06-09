@@ -24,14 +24,17 @@ cp "${ROOT}/espanso-lyx-test.yml" "${MATCH_DIR}/active.yml"
 rm -f "${MATCH_DIR}/lyx-test.yml" "${MATCH_DIR}/unicode-math-symbols.yml"
 cp "${ROOT}/scripts/espanso_lyx_hotstring_handler.py" "${SCRIPT_DIR}/espanso_lyx_hotstring_handler.py"
 cp "${ROOT}/scripts/espanso_lyx_hotstrings_data.py" "${SCRIPT_DIR}/espanso_lyx_hotstrings_data.py"
+cp "${ROOT}/tested-script/generalpaste.sh" "${SCRIPT_DIR}/generalpaste.sh"
 cp "${ROOT}/tested-script/ydotooltest.sh" "${SCRIPT_DIR}/ydotooltest.sh"
-chmod +x "${SCRIPT_DIR}/espanso_lyx_hotstring_handler.py" "${SCRIPT_DIR}/ydotooltest.sh"
+chmod +x "${SCRIPT_DIR}/espanso_lyx_hotstring_handler.py" \
+  "${SCRIPT_DIR}/generalpaste.sh" "${SCRIPT_DIR}/ydotooltest.sh"
 rm -f "${MATCH_DIR}/_lyx-test.yml" "${SCRIPT_DIR}/lyx_focus.py" "${CONFIG_DIR}/config/lyx.yml"
 
 echo "Deployed:"
 echo "  ${MATCH_DIR}/active.yml (copy of ${ROOT}/espanso-lyx-test.yml)"
 echo "  ${SCRIPT_DIR}/espanso_lyx_hotstring_handler.py"
 echo "  ${SCRIPT_DIR}/espanso_lyx_hotstrings_data.py"
+echo "  ${SCRIPT_DIR}/generalpaste.sh"
 echo "  ${SCRIPT_DIR}/ydotooltest.sh"
 echo
 

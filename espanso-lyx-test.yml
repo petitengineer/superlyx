@@ -21,7 +21,7 @@ matches:
             - schedule-pop
             - "{{lyx_stack_file}}"
 
-  - regex: '([jf])(?P<hotstring>eb|ee|e)([jf])'
+  - regex: '([jf])(?P<hotstring>cdin|limi|lims|csh|cth|deg|exp|hom|inf|lim|ndd|snh|sum|tnh|\.\||<>|CL|Cl|Cn|Pr|Uf|Un|ab|ac|ag|at|av|bp|br|ca|cb|cc|cl|cn|cs|ct|cu|dm|dt|eb|ee|eu|gc|gv|ha|ib|kr|lG|ld|lg|ln|l\||mb|mc|mo|ms|nd|ob|ol|os|ot|pd|pr|r\||sb|sc|sm|sn|sp|sr|tg|tn|tx|uf|ul|un|uo|us|ut|vc|\|\.|''|\(|;|F|b|c|e|f|o|p|u|v|\|)([jf])'
     word: false
     replace: "{{output}}"
     vars:
@@ -35,7 +35,7 @@ matches:
             - "{{hotstring}}"
             - "{{lyx_stack_file}}"
     force_mode: inject
-  - regex: '([jf])(?P<hotstring>%proof|%Sss|%att|%exe|%not|%pri|%sss|cdin|limi|lims|oiin|%So|%Ss|%ab|%au|%ct|%en|%it|%le|%nt|%pr|%rc|%re|%rm|%so|%ss|%st|%ti|arg|bsp|c\.\.|csh|cth|d\.\.|deg|exp|hom|iff|inf|lgn|lim|lra|mra|ndd|oin|snh|ssv|str|sum|tnh|v\.\.|%S|%a|%b|%c|%l|%n|%p|%q|%s|%t|\+\-|\-\+|\.\||<<|<>|>>|CL|Ch|Cl|Cm|Cn|Dl|Ep|Gm|In|Lm|Mg|Nt|Pd|Ph|Pi|Pr|Ps|Rl|Rt|Sg|Th|Uf|Un|Wh|Xi|ab|ac|ag|an|ar|as|at|av|bp|br|bt|ca|cb|cc|ch|ci|cl|cn|cr|cs|ct|cu|dA|da|dg|dl|dm|dt|el|eo|ep|eq|et|eu|ex|fa|fc|fe|fr|fs|gc|gm|gv|ha|hb|ib|im|it|jm|kp|kr|lG|la|ld|lg|li|lm|ln|lo|lp|lt|l\||mP|ma|mb|mc|mg|mn|mo|mp|ms|mu|mx|n=|nb|nd|ne|nf|nl|nm|nn|nt|nu|o\+|ob|ol|op|os|ot|pa|pd|ph|pi|pm|pp|pr|ps|pt|ra|re|rh|ri|rt|r\||sB|sb|sc|sf|sg|sl|sm|sn|sp|sr|st|ta|td|tf|tg|th|tl|tm|tn|tx|ua|uf|ul|un|uo|us|ut|v\.|vb|vc|vp|wr|xi|xo|xp|ze|zt|\|\.|\&|\(|F|a|b|c|f|g|i|l|o|p|s|u|v|\|)([jf])'
+  - regex: '([jf])(?P<hotstring>%proof|%Sss|%att|%exe|%not|%pri|%sss|oiin|%So|%Ss|%ab|%au|%ct|%en|%it|%le|%nt|%pr|%rc|%re|%rm|%so|%ss|%st|%ti|arg|bsp|c\.\.|d\.\.|iff|lgn|lra|mra|oin|ssv|str|v\.\.|%S|%a|%b|%c|%l|%n|%p|%q|%s|%t|\+\-|\-\+|<<|>>|Ch|Cm|Dl|Ep|Gm|In|Lm|Mg|Nt|Pd|Ph|Pi|Ps|Rl|Rt|Sg|Th|Wh|Xi|an|ar|as|bt|ch|ci|cr|dA|da|dg|dl|el|eo|ep|eq|et|ex|fa|fc|fe|fr|fs|gm|hb|im|it|jm|kp|la|li|lm|lo|lp|lt|mP|ma|mg|mn|mp|mu|mx|n=|nb|ne|nf|nl|nm|nn|nt|nu|o\+|op|pa|ph|pi|pm|pp|ps|pt|ra|re|rh|ri|rt|sB|sf|sg|sl|st|ta|td|tf|th|tl|tm|ua|v\.|vb|vp|wr|xi|xo|xp|ze|zt|\&|a|g|i|l|s)([jf])'
     word: false
     replace: "{{output}}"
     vars:

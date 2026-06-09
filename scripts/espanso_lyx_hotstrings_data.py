@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-HOTSTRING_REGEX = '([jf])(?P<hotstring>%proof|%Sss|%att|%exe|%not|%pri|%sss|cdin|limi|lims|oiin|%So|%Ss|%ab|%au|%ct|%en|%it|%le|%nt|%pr|%rc|%re|%rm|%so|%ss|%st|%ti|arg|bsp|c\\.\\.|csh|cth|d\\.\\.|deg|exp|hom|iff|inf|lgn|lim|lra|mra|ndd|oin|snh|ssv|str|sum|tnh|v\\.\\.|%S|%a|%b|%c|%l|%n|%p|%q|%s|%t|\\+\\-|\\-\\+|\\.\\||<<|<>|>>|CL|Ch|Cl|Cm|Cn|Dl|Ep|Gm|In|Lm|Mg|Nt|Pd|Ph|Pi|Pr|Ps|Rl|Rt|Sg|Th|Uf|Un|Wh|Xi|ab|ac|ag|an|ar|as|at|av|bp|br|bt|ca|cb|cc|ch|ci|cl|cn|cr|cs|ct|cu|dA|da|dg|dl|dm|dt|eb|ee|el|eo|ep|eq|et|eu|ex|fa|fc|fe|fr|fs|gc|gm|gv|ha|hb|ib|im|it|jm|kp|kr|lG|la|ld|lg|li|lm|ln|lo|lp|lt|l\\||mP|ma|mb|mc|mg|mn|mo|mp|ms|mu|mx|n=|nb|nd|ne|nf|nl|nm|nn|nt|nu|o\\+|ob|ol|op|os|ot|pa|pd|ph|pi|pm|pp|pr|ps|pt|ra|re|rh|ri|rt|r\\||sB|sb|sc|sf|sg|sl|sm|sn|sp|sr|st|ta|td|tf|tg|th|tl|tm|tn|tx|ua|uf|ul|un|uo|us|ut|v\\.|vb|vc|vp|wr|xi|xo|xp|ze|zt|\\|\\.|\\&|\\(|F|a|b|c|e|f|g|i|l|o|p|s|u|v|\\|)([jf])'
+HOTSTRING_REGEX = "([jf])(?P<hotstring>%proof|%Sss|%att|%exe|%not|%pri|%sss|cdin|limi|lims|oiin|%So|%Ss|%ab|%au|%ct|%en|%it|%le|%nt|%pr|%rc|%re|%rm|%so|%ss|%st|%ti|arg|bsp|c\\.\\.|csh|cth|d\\.\\.|deg|exp|hom|iff|inf|lgn|lim|lra|mra|ndd|oin|snh|ssv|str|sum|tnh|v\\.\\.|%S|%a|%b|%c|%l|%n|%p|%q|%s|%t|\\+\\-|\\-\\+|\\.\\||<<|<>|>>|CL|Ch|Cl|Cm|Cn|Dl|Ep|Gm|In|Lm|Mg|Nt|Pd|Ph|Pi|Pr|Ps|Rl|Rt|Sg|Th|Uf|Un|Wh|Xi|ab|ac|ag|an|ar|as|at|av|bp|br|bt|ca|cb|cc|ch|ci|cl|cn|cr|cs|ct|cu|dA|da|dg|dl|dm|dt|eb|ee|el|eo|ep|eq|et|eu|ex|fa|fc|fe|fr|fs|gc|gm|gv|ha|hb|ib|im|it|jm|kp|kr|lG|la|ld|lg|li|lm|ln|lo|lp|lt|l\\||mP|ma|mb|mc|mg|mn|mo|mp|ms|mu|mx|n=|nb|nd|ne|nf|nl|nm|nn|nt|nu|o\\+|ob|ol|op|os|ot|pa|pd|ph|pi|pm|pp|pr|ps|pt|ra|re|rh|ri|rt|r\\||sB|sb|sc|sf|sg|sl|sm|sn|sp|sr|st|ta|td|tf|tg|th|tl|tm|tn|tx|ua|uf|ul|un|uo|us|ut|v\\.|vb|vc|vp|wr|xi|xo|xp|ze|zt|\\|\\.|\\&|'|\\(|;|F|a|b|c|e|f|g|i|l|o|p|s|u|v|\\|)([jf])"
 
 HOTSTRINGS: dict[str, dict] = {
     '%a': {'replace': '', 'immediate': [], 'deferred': [], 'pre': [], 'lyx_cmd': 'layout Axiom'},
@@ -40,10 +40,12 @@ HOTSTRINGS: dict[str, dict] = {
     '%t': {'replace': '', 'immediate': [], 'deferred': [], 'pre': [], 'lyx_cmd': 'layout Theorem'},
     '%ti': {'replace': '', 'immediate': [], 'deferred': [], 'pre': [], 'lyx_cmd': 'layout Title'},
     '&': {'replace': '\\land', 'immediate': [], 'deferred': [], 'pre': []},
+    "'": {'pre': [], 'replace': '_{}', 'immediate': ['down'], 'deferred': []},
     '(': {'replace': '\\left\\( \\right\\)', 'immediate': ['left'], 'deferred': [], 'pre': []},
     '+-': {'replace': '\\pm', 'immediate': [], 'deferred': [], 'pre': []},
     '-+': {'replace': '\\mp', 'immediate': [], 'deferred': [], 'pre': []},
     '.|': {'replace': '\\left.\\right|', 'immediate': ['left'], 'deferred': [], 'pre': []},
+    ';': {'pre': [], 'replace': '^{}', 'immediate': ['up'], 'deferred': []},
     '<<': {'replace': '\\ll', 'immediate': [], 'deferred': [], 'pre': []},
     '<>': {'replace': '\\left\\langle \\right\\rangle', 'immediate': ['left'], 'deferred': [], 'pre': []},
     '>>': {'replace': '\\gg', 'immediate': [], 'deferred': [], 'pre': []},
@@ -92,7 +94,7 @@ HOTSTRINGS: dict[str, dict] = {
     'dl': {'replace': '\\delta', 'immediate': [], 'deferred': [], 'pre': []},
     'dm': {'replace': '\\dim\\left(\\right)', 'immediate': ['left'], 'deferred': [], 'pre': []},
     'dt': {'replace': '\\det\\left|\\right|', 'immediate': ['left'], 'deferred': [], 'pre': []},
-    'e': {'pre': [], 'replace': '', 'immediate': [], 'deferred': []},
+    'e': {'pre': ['combo:ctrl:m'], 'replace': '\\ensuremath{}', 'immediate': ['left'], 'deferred': []},
     'eb': {'pre': ['combo:ctrl:m'], 'replace': '', 'immediate': ['right'], 'deferred': []},
     'ee': {'pre': ['combo:ctrl:m'], 'replace': '', 'immediate': [], 'deferred': [['right']]},
     'el': {'replace': '\\ell', 'immediate': [], 'deferred': [], 'pre': []},
@@ -216,7 +218,7 @@ HOTSTRINGS: dict[str, dict] = {
     'sn': {'replace': '\\sin\\left(\\right)', 'immediate': ['left'], 'deferred': [], 'pre': []},
     'snh': {'replace': '\\sinh\\left(\\right)', 'immediate': ['left'], 'deferred': [], 'pre': []},
     'sp': {'replace': '\\sup\\left\\{ \\right\\}', 'immediate': ['left'], 'deferred': [], 'pre': []},
-    'sr': {'replace': '\\sqrt', 'immediate': ['left'], 'deferred': [], 'pre': []},
+    'sr': {'replace': '\\sqrt{}', 'immediate': ['left'], 'deferred': [], 'pre': []},
     'ssv': {'replace': '\\mathsf{v}', 'immediate': [], 'deferred': [], 'pre': []},
     'st': {'replace': '/', 'immediate': [], 'deferred': [], 'pre': []},
     'str': {'replace': '\\star', 'immediate': [], 'deferred': [], 'pre': []},

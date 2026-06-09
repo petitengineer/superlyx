@@ -12,15 +12,15 @@ SCRIPTS = Path(__file__).resolve().parent
 OUT = SCRIPTS / "espanso_lyx_hotstrings_data.py"
 YAML_OUT = SCRIPTS.parent / "espanso-lyx-test.yml"
 
-# jej (j+e+j): Python handler apply -> keys worker -> ydotooltest.sh
+# jej (j+e+j): inject mode; keys worker -> ydotooltest.sh (other keys -> generalpaste.sh)
 SCRIPT_ONLY_KEYS = frozenset({"e"})
 
 SPECIALS: dict[str, dict] = {
-    # jej: ydotooltest.sh via espanso_lyx_hotstring_handler.py (not pre/replace here).
+    # jej: ydotooltest.sh via keys worker (spec documents intended paste/C-m/left).
     "e": {
-        "pre": [],
-        "replace": "",
-        "immediate": [],
+        "pre": ["combo:ctrl:m"],
+        "replace": r"\ensuremath{}",
+        "immediate": ["left"],
         "deferred": [],
     },
     "ee": {
@@ -33,6 +33,18 @@ SPECIALS: dict[str, dict] = {
         "pre": ["combo:ctrl:m"],
         "replace": "",
         "immediate": ["right"],
+        "deferred": [],
+    },
+    ";": {
+        "pre": [],
+        "replace": "^{}",
+        "immediate": ["up"],
+        "deferred": [],
+    },
+    "'": {
+        "pre": [],
+        "replace": "_{}",
+        "immediate": ["down"],
         "deferred": [],
     },
 }
@@ -238,13 +250,16 @@ def _apply_match(regex: str, force_mode: str) -> str:
 
 def emit(hotstrings: dict[str, dict]) -> None:
     all_keys = list(hotstrings.keys())
-    # Hotstrings with a pre-action (e.g. Ctrl+M to open a math inset) are driven
-    # entirely by the handler and must NOT use the clipboard backend: the script
-    # returns "" (so espanso only removes the trigger) and the global
-    # backend: clipboard would otherwise paste stale clipboard content. Forcing
-    # inject mode makes the empty replacement a true no-op.
+    # Pre-action and immediate-cursor hotstrings are driven entirely by the
+    # handler (paste replace, then cursor keys) and must NOT use the clipboard
+    # backend: apply returns "" and global backend: clipboard would otherwise
+    # paste stale clipboard content. Inject mode makes the empty replacement a
+    # true no-op.
     pre_keys = [k for k in all_keys if hotstrings[k].get("pre")]
-    inject_keys = sorted(set(pre_keys) | (SCRIPT_ONLY_KEYS & set(all_keys)))
+    immediate_keys = [k for k in all_keys if hotstrings[k].get("immediate")]
+    inject_keys = sorted(
+        set(pre_keys) | set(immediate_keys) | (SCRIPT_ONLY_KEYS & set(all_keys))
+    )
     normal_keys = [k for k in all_keys if k not in inject_keys]
     regex_all = _regex(all_keys)
 

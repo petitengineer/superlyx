@@ -3,3 +3,6 @@ __pycache__/
 *.log
 /tmp/
 .DS_Store
+
+# Local LyX reference docs (not part of the shortcut system)
+LyX Functions/

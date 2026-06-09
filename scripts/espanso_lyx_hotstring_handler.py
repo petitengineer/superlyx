@@ -33,7 +33,7 @@ CLIPBOARD_READY_TIMEOUT_S = 2.0
 CLIPBOARD_POLL_INTERVAL_S = 0.005
 DEBUG_LOG = Path("/tmp/espanso_lyx_debug.log")
 JEJ_REPLACE = r"\ensuremath{}"
-# Hotstrings whose apply path returns "" (handler drives keys / external script).
+# Hotstrings whose apply path returns "" (inject mode; keys worker).
 SCRIPT_ONLY_HOTSTRINGS = frozenset({"e", "eb", "ee"})
 JEJ_HOTSTRING = "e"
 
@@ -166,6 +166,87 @@ def _jej_script_path() -> Path | None:
     return None
 
 
+def _generalpaste_script_path() -> Path | None:
+    """Locate tested-script/generalpaste.sh (repo or deployed next to this handler)."""
+    candidates = [
+        Path(__file__).resolve().parent / "generalpaste.sh",
+        Path(__file__).resolve().parent.parent / "tested-script" / "generalpaste.sh",
+    ]
+    root = os.environ.get("LINUXSHORTCUTS_ROOT")
+    if root:
+        candidates.insert(0, Path(root) / "tested-script" / "generalpaste.sh")
+    for path in candidates:
+        if path.is_file():
+            return path
+    return None
+
+
+def _action_to_generalpaste_token(action: str) -> str:
+    """Map handler action names to generalpaste.sh tokens (e.g. combo:ctrl:m -> C-m)."""
+    if action.startswith("combo:"):
+        parts = action.split(":")
+        if len(parts) == 3:
+            _, mod, key_name = parts
+            prefix = KEYD_MOD_PREFIX.get(mod, mod[:1].upper() if mod else "")
+            return f"{prefix}-{key_name}" if prefix else key_name
+    return action
+
+
+def _generalpaste_args(hotstring: str, spec: dict) -> tuple[str, str, list[str]] | None:
+    """Build (paste_text, precmd, actions) for generalpaste.sh, or None if not applicable."""
+    pre = spec.get("pre") or []
+    immediate = spec.get("immediate") or []
+    if not pre and not immediate:
+        return None
+
+    precmd = _action_to_generalpaste_token(pre[0]) if pre else ""
+    actions = [_action_to_generalpaste_token(p) for p in pre[1:]] + list(immediate)
+    return (spec.get("replace") or "", precmd, actions)
+
+
+def _run_bash_script(script: Path, label: str, *args: str) -> bool:
+    cmd = ["bash", str(script), *args]
+    _debug(f"{label} argv: {cmd!r}")
+    run_kwargs: dict = {"env": session_env()}
+    if _debug_enabled():
+        run_kwargs["stderr"] = None
+        run_kwargs["stdout"] = None
+    else:
+        run_kwargs["capture_output"] = True
+        run_kwargs["text"] = True
+    proc = subprocess.run(cmd, **run_kwargs)
+    if proc.returncode != 0:
+        err = proc.stderr.strip() if proc.stderr else ""
+        _debug(f"{label}: {script} failed ({proc.returncode}): {err}")
+        return False
+    return True
+
+
+def _run_jej_sequence() -> bool:
+    """jej (hotstring `e`): run tested-script/ydotooltest.sh verbatim."""
+    script = _jej_script_path()
+    if script is None:
+        _debug("jej: ydotooltest.sh not found")
+        return False
+    return _run_bash_script(script, "jej")
+
+
+def _run_generalpaste(paste_text: str, precmd: str, *actions: str) -> bool:
+    script = _generalpaste_script_path()
+    if script is None:
+        _debug("generalpaste.sh not found")
+        return False
+    return _run_bash_script(script, "generalpaste", paste_text, precmd, *actions)
+
+
+def _run_hotstring_generalpaste(hotstring: str, spec: dict) -> bool:
+    args = _generalpaste_args(hotstring, spec)
+    if args is None:
+        return False
+    paste_text, precmd, actions = args
+    return _run_generalpaste(paste_text, precmd, *actions)
+
+
 def _key_events(*events: tuple[int, int]) -> bool:
     parts = [f"{code}:{pressed}" for code, pressed in events]
     return _ydotool_key(*parts)
@@ -287,24 +368,6 @@ def _paste_trigger() -> bool:
     return _key_combo("ctrl", KEY_V)
 
 
-def _run_jej_sequence() -> bool:
-    """jej (hotstring `e`): run tested-script/ydotooltest.sh verbatim."""
-    script = _jej_script_path()
-    if script is None:
-        _debug("jej: ydotooltest.sh not found")
-        return False
-    proc = subprocess.run(
-        ["bash", str(script)],
-        env=session_env(),
-        capture_output=True,
-        text=True,
-    )
-    if proc.returncode != 0:
-        _debug(f"jej: {script} failed ({proc.returncode}): {proc.stderr.strip()}")
-        return False
-    return True
-
-
 def _paste_text(text: str) -> bool:
     """Paste: wl-copy (foreground, paste-once) -> verify -> keyd/ydotool paste -> wait.
 
@@ -365,9 +428,18 @@ def _lyx_command_sequence(cmd: str) -> None:
         _debug("paste failed; cannot send lyx_cmd")
 
 
+def _debug_enabled() -> bool:
+    return os.environ.get("ESPANSO_LYX_DEBUG", "").strip().lower() in (
+        "1",
+        "true",
+        "yes",
+    )
+
+
 def _debug(msg: str) -> None:
-    if os.environ.get("ESPANSO_LYX_DEBUG", "").strip() not in ("1", "true", "yes"):
+    if not _debug_enabled():
         return
+    print(msg, file=sys.stderr, flush=True)
     try:
         with DEBUG_LOG.open("a", encoding="utf-8") as fh:
             fh.write(msg.rstrip() + "\n")
@@ -405,12 +477,19 @@ def _spawn_delayed_keys(hotstring: str) -> None:
         return
     if hotstring != JEJ_HOTSTRING and not (spec.get("immediate") or spec.get("pre")):
         return
+    popen_kwargs: dict = {
+        "env": session_env(),
+        "start_new_session": True,
+    }
+    if _debug_enabled():
+        popen_kwargs["stderr"] = None
+        popen_kwargs["stdout"] = None
+    else:
+        popen_kwargs["stdout"] = subprocess.DEVNULL
+        popen_kwargs["stderr"] = subprocess.DEVNULL
     subprocess.Popen(
         [sys.executable, str(Path(__file__).resolve()), "keys", hotstring],
-        env=session_env(),
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-        start_new_session=True,
+        **popen_kwargs,
     )
 
 
@@ -426,10 +505,11 @@ def apply_hotstring(hotstring: str, stack_file: Path) -> str:
     _queue_deferred(spec, stack_file)
     _spawn_delayed_keys(hotstring)
 
-    # Pre/script-only hotstrings must return "" so espanso only deletes the trigger.
-    # With backend: clipboard, any non-empty stdout (even print's trailing newline)
-    # or an empty replace + clipboard mode can paste stale clipboard content.
-    if spec.get("pre") or hotstring in SCRIPT_ONLY_HOTSTRINGS:
+    # Pre/script-only/immediate hotstrings must return "" so espanso only deletes
+    # the trigger. The keys worker pastes replace then runs cursor keys; with
+    # backend: clipboard, a non-empty stdout or empty replace can paste stale
+    # clipboard content instead.
+    if spec.get("pre") or hotstring in SCRIPT_ONLY_HOTSTRINGS or spec.get("immediate"):
         return ""
     return spec.get("replace") or ""
 
@@ -443,16 +523,22 @@ def run_immediate_keys(hotstring: str) -> None:
 
     if hotstring == JEJ_HOTSTRING:
         if not _run_jej_sequence():
-            _debug("jej sequence failed")
+            _debug("jej: ydotooltest.sh failed")
+        return
+
+    if _run_hotstring_generalpaste(hotstring, spec):
         return
 
     if spec.get("pre"):
         for pre in spec.get("pre") or []:
             _run_pre_action(pre)
-        replacement = spec.get("replace") or ""
-        if replacement and not _paste_text(replacement):
+
+    replacement = spec.get("replace") or ""
+    if replacement and (spec.get("pre") or spec.get("immediate")):
+        if not _paste_text(replacement):
             _debug(f"paste failed for {hotstring!r}; falling back to ydotool type")
             _type_text(replacement)
+
     _run_named_keys(spec.get("immediate") or [])
 
 
