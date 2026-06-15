@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deploy LyX espanso matches + hotstring handler (ydotool cursor keys).
+# Deploy LyX espanso matches + hotstring handler (lyxpipe command-sequence).
 #
 #   bash scripts/espanso_lyx_deploy_test.sh
 #
@@ -13,6 +13,7 @@ MATCH_DIR="${CONFIG_DIR}/match"
 SCRIPT_DIR="${MATCH_DIR}/scripts"
 
 echo "=== Deploying Espanso LyX config ==="
+echo "  (hotstrings: edit scripts/espanso_lyx_hotstrings_data.py)"
 python3 "${ROOT}/scripts/gen_espanso_lyx_hotstrings.py"
 mkdir -p "${CONFIG_DIR}/config" "${SCRIPT_DIR}"
 
@@ -24,18 +25,17 @@ cp "${ROOT}/espanso-lyx-test.yml" "${MATCH_DIR}/active.yml"
 rm -f "${MATCH_DIR}/lyx-test.yml" "${MATCH_DIR}/unicode-math-symbols.yml"
 cp "${ROOT}/scripts/espanso_lyx_hotstring_handler.py" "${SCRIPT_DIR}/espanso_lyx_hotstring_handler.py"
 cp "${ROOT}/scripts/espanso_lyx_hotstrings_data.py" "${SCRIPT_DIR}/espanso_lyx_hotstrings_data.py"
-cp "${ROOT}/tested-script/generalpaste.sh" "${SCRIPT_DIR}/generalpaste.sh"
-cp "${ROOT}/tested-script/ydotooltest.sh" "${SCRIPT_DIR}/ydotooltest.sh"
-chmod +x "${SCRIPT_DIR}/espanso_lyx_hotstring_handler.py" \
-  "${SCRIPT_DIR}/generalpaste.sh" "${SCRIPT_DIR}/ydotooltest.sh"
+cp "${ROOT}/scripts/espanso_lyx_lyxpipe.sh" "${SCRIPT_DIR}/espanso_lyx_lyxpipe.sh"
+chmod +x "${SCRIPT_DIR}/espanso_lyx_hotstring_handler.py"
+chmod +x "${SCRIPT_DIR}/espanso_lyx_lyxpipe.sh"
+rm -f "${SCRIPT_DIR}/generalpaste.sh" "${SCRIPT_DIR}/ydotooltest.sh"
 rm -f "${MATCH_DIR}/_lyx-test.yml" "${SCRIPT_DIR}/lyx_focus.py" "${CONFIG_DIR}/config/lyx.yml"
 
 echo "Deployed:"
 echo "  ${MATCH_DIR}/active.yml (copy of ${ROOT}/espanso-lyx-test.yml)"
 echo "  ${SCRIPT_DIR}/espanso_lyx_hotstring_handler.py"
 echo "  ${SCRIPT_DIR}/espanso_lyx_hotstrings_data.py"
-echo "  ${SCRIPT_DIR}/generalpaste.sh"
-echo "  ${SCRIPT_DIR}/ydotooltest.sh"
+echo "  ${SCRIPT_DIR}/espanso_lyx_lyxpipe.sh"
 echo
 
 if command -v espanso >/dev/null 2>&1; then
@@ -56,8 +56,8 @@ fi
 echo
 echo "=== Manual test checklist ==="
 cat <<'EOF'
-  1) ./scripts/start_ydotoold.sh && export YDOTOOL_SOCKET=/tmp/.ydotool_socket
-  2) In LyX (espanso on): jsmj then jjj; je j for \\ensuremath{}
+  1) LyX server pipes enabled (~/.lyx/lyxpipe.in)
+  2) In LyX (espanso on): jsmj then jjj/fjf/fjj; jej for \\ensuremath{}; jsrj for \\sqrt{}
   3) Outside LyX: espanso cmd disable (or bind toggle_key / a GNOME shortcut)
 
   Toggle espanso:

@@ -223,7 +223,7 @@ IsQtClassActive() {
 				if ((moveCommands.Length()>0) and !(boolHotstringActive) and (recordedInput = "")) {
 					removedValue := moveCommands.Pop()
 					;if (!InStr(removedValue, "{space}")) ;(Uncomment if getting weird glitches.)
-						Send, %removedValue%
+						sendMoveString(removedValue)
 				}
 		return
 ;ORDER SENSITIVE HOTSTRINGS
@@ -621,7 +621,7 @@ IsQtClassActive() {
 			return	
 		;in, inn, innn, innnn, In are taken
 ;j, J
-		j0:	;special j
+		jm0:	;special j
 			HotstringHandler("\jmath")
 			return
 ;k, K
@@ -784,7 +784,7 @@ IsQtClassActive() {
 			return
 ;o, O
 		o0: ;Open parenthesis
-			HotstringHandler("\left(\right)", "{Left}")
+			HotstringHandler("\left(\right)")
 			return
 		ob0:
 			HotstringHandler("\bar{}", "{Left}")
@@ -1073,7 +1073,7 @@ IsQtClassActive() {
 			HotstringHandler("\ast")
 			return
 		(0:
-			HotstringHandler("\left\( \right\)", "{Left}")
+			HotstringHandler("\left\( \right\)")
 			return
 		(]0:
 			HotstringHandler("\left\( \right\]", "{Left}")
@@ -1309,11 +1309,28 @@ DeleteHotstring() { ;Deletes the last typed Hotstring
 	Sleep, 1 ;helps handle speed problems due to Send speed on some PCs.
 }
 
+sendMoveString(str) {
+	if (str = "")
+		return
+	NewStr := RegExReplace(str, "}:", "}")
+	if !InStr(NewStr, "{Tab}") {
+		Send, %NewStr%
+		return
+	}
+	parts := StrSplit(NewStr, "{Tab}")
+	Loop % parts.MaxIndex() {
+		if (A_Index > 1)
+			sendLyXCommandSequence("cell-forward")
+		part := parts[A_Index]
+		if (part != "")
+			Send, %part%
+	}
+}
+
 MoveCurser(moveCurser, appendToMoveCommands) {	;Moves the curser in the given sequence, and adds its inverse to move commands
 
 	if (moveCurser != "") {
-		NewStr := RegExReplace(moveCurser, "}:", "}")
-		Send, %NewStr%
+		sendMoveString(moveCurser)
 	}
 	if (appendToMoveCommands != ""){
 
@@ -1422,7 +1439,7 @@ HotstringHandler(hotStr:="", moveCurser := "", appendToMoveCommands := "") {
 			Hotstring_E1:
 				{
 					Send, !iha 	;Helps avoid certain glitches with equations in LyX
-					Send, {Tab}{Home 2}}{Right} 
+					sendMoveString("{Tab}{Home 2}{Right}")
 					MoveCurser(moveCurser, ["{Tab}", "{Space}"])
 					Goto, Hotstring_CLOSE
 				}
@@ -1435,7 +1452,7 @@ HotstringHandler(hotStr:="", moveCurser := "", appendToMoveCommands := "") {
 			Hotstring_EQ2:
 				{
 					Send, !ihg
-					Send, {Tab}
+					sendMoveString("{Tab}")
 					MoveCurser(moveCurser, ["{Escape}"])
 					Goto, Hotstring_CLOSE
 				}

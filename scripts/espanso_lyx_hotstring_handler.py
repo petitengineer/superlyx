@@ -1,22 +1,23 @@
 #!/usr/bin/env python3
-"""LyX espanso hotstring helper (paste + keyd/ydotool cursor keys / LyX commands).
+"""LyX espanso hotstring helper — all actions via ~/.lyx/lyxpipe.in command-sequence.
 
 Modes:
   apply <hotstring> <stack_file>
-  keys <hotstring>
+  inject <hotstring>   # delayed lyxpipe worker (after espanso backspace)
   pop <stack_file>
   schedule-pop <stack_file>
-  paste-text <text>   # debug: set clipboard + paste (focus LyX first)
+  clear <stack_file>   # empty deferred stack (same as j;clrJ)
+  lyxpipe <sequence-body>   # debug: send one command-sequence immediately
 """
 
 from __future__ import annotations
 
 import json
 import os
-import shutil
 import subprocess
 import sys
 import time
+from datetime import datetime
 from pathlib import Path
 
 _SCRIPT_DIR = Path(__file__).resolve().parent
@@ -24,408 +25,17 @@ if str(_SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(_SCRIPT_DIR))
 from espanso_lyx_hotstrings_data import HOTSTRINGS
 
-DEFAULT_YDOTOOL_SOCKET = "/tmp/.ydotool_socket"
-KEY_DELAY_MS = 3
-# Espanso deletes the trigger after `apply` returns; the spawned worker needs a
-# short yield before pre-actions (e.g. Ctrl+M). Override: ESPANSO_LYX_TRIGGER_DELAY.
+DEFAULT_LYXPIPE_IN = Path.home() / ".lyx" / "lyxpipe.in"
+# Espanso deletes the trigger after `apply` returns; the spawned inject worker
+# needs a short yield before lyxpipe. Override: ESPANSO_LYX_TRIGGER_DELAY.
 TRIGGER_READY_DELAY_S = float(os.environ.get("ESPANSO_LYX_TRIGGER_DELAY", "0.08"))
-CLIPBOARD_READY_TIMEOUT_S = 2.0
-CLIPBOARD_POLL_INTERVAL_S = 0.005
 DEBUG_LOG = Path("/tmp/espanso_lyx_debug.log")
-JEJ_REPLACE = r"\ensuremath{}"
-# Hotstrings whose apply path returns "" (inject mode; keys worker).
-SCRIPT_ONLY_HOTSTRINGS = frozenset({"e", "eb", "ee"})
-JEJ_HOTSTRING = "e"
-
-# linux/input-event-codes.h
-KEY_ESC = 1
-KEY_TAB = 15
-KEY_ENTER = 28
-KEY_BACKSPACE = 14
-KEY_SPACE = 57
-KEY_LEFT = 105
-KEY_RIGHT = 106
-KEY_UP = 103
-KEY_DOWN = 108
-KEY_LEFTCTRL = 29
-KEY_RIGHTCTRL = 97
-KEY_LEFTSHIFT = 42
-KEY_RIGHTSHIFT = 54
-KEY_LEFTALT = 56
-KEY_RIGHTALT = 100
-KEY_M = 50
-KEY_V = 47
-KEY_X = 45
-KEY_F24 = 194
-
-MOD_KEYCODES: dict[str, int] = {
-    "ctrl": KEY_RIGHTCTRL,
-    "shift": KEY_RIGHTSHIFT,
-    "alt": KEY_RIGHTALT,
-}
-
-KEYD_MOD_PREFIX: dict[str, str] = {
-    "ctrl": "C",
-    "alt": "A",
-    "shift": "S",
-    "meta": "M",
-}
-
-KEY_BY_NAME: dict[str, int] = {
-    "escape": KEY_ESC,
-    "esc": KEY_ESC,
-    "tab": KEY_TAB,
-    "enter": KEY_ENTER,
-    "backspace": KEY_BACKSPACE,
-    "space": KEY_SPACE,
-    "left": KEY_LEFT,
-    "right": KEY_RIGHT,
-    "up": KEY_UP,
-    "down": KEY_DOWN,
-    "f24": KEY_F24,
-}
-
-# a–z keycodes from linux/input-event-codes.h. These are NOT sequential
-# (KEY_A=30 but KEY_B=48, KEY_M=50, ...), so they must be listed explicitly.
-_LETTER_KEYCODES: dict[str, int] = {
-    "a": 30, "b": 48, "c": 46, "d": 32, "e": 18, "f": 33, "g": 34,
-    "h": 35, "i": 23, "j": 36, "k": 37, "l": 38, "m": 50, "n": 49,
-    "o": 24, "p": 25, "q": 16, "r": 19, "s": 31, "t": 20, "u": 22,
-    "v": 47, "w": 17, "x": 45, "y": 21, "z": 44,
-}
-KEY_BY_NAME.update(_LETTER_KEYCODES)
-
-KEYD_KEY_BY_NAME: dict[str, str] = {
-    "escape": "esc",
-    "esc": "esc",
-    "enter": "enter",
-    "backspace": "backspace",
-    "space": "space",
-    "left": "left",
-    "right": "right",
-    "up": "up",
-    "down": "down",
-    "tab": "tab",
-}
-KEYD_KEY_BY_NAME.update({name: name for name in _LETTER_KEYCODES})
+DEFAULT_COMMAND_LOG = Path("/tmp/espanso_lyx_commands.log")
+_HANDLER = Path(__file__).resolve()
 
 
-def session_env() -> dict[str, str]:
-    env = os.environ.copy()
-    uid = os.getuid()
-    runtime = env.get("XDG_RUNTIME_DIR") or f"/run/user/{uid}"
-    env.setdefault("XDG_RUNTIME_DIR", runtime)
-    env.setdefault("WAYLAND_DISPLAY", "wayland-0")
-    bus = Path(runtime) / "bus"
-    if bus.exists():
-        env.setdefault("DBUS_SESSION_BUS_ADDRESS", f"unix:path={bus}")
-    env.setdefault("YDOTOOL_SOCKET", DEFAULT_YDOTOOL_SOCKET)
-    return env
-
-
-def _keyd_do(macro: str) -> bool:
-    """Inject a key/macro through keyd's virtual keyboard (same path as real keys)."""
-    if not shutil.which("keyd"):
-        return False
-    proc = subprocess.run(
-        ["keyd", "do", macro],
-        env=session_env(),
-        capture_output=True,
-        text=True,
-    )
-    if proc.returncode != 0:
-        _debug(f"keyd do {macro!r} failed: {proc.stderr.strip()}")
-        return False
-    return True
-
-
-def _ydotool_key(*key_parts: str) -> bool:
-    if not shutil.which("ydotool"):
-        return False
-    proc = subprocess.run(
-        ["ydotool", "key", "-d", str(KEY_DELAY_MS), *key_parts],
-        env=session_env(),
-        capture_output=True,
-        text=True,
-    )
-    return proc.returncode == 0
-
-
-def _jej_script_path() -> Path | None:
-    """Locate tested-script/ydotooltest.sh (repo or deployed next to this handler)."""
-    candidates = [
-        Path(__file__).resolve().parent / "ydotooltest.sh",
-        Path(__file__).resolve().parent.parent / "tested-script" / "ydotooltest.sh",
-    ]
-    root = os.environ.get("LINUXSHORTCUTS_ROOT")
-    if root:
-        candidates.insert(0, Path(root) / "tested-script" / "ydotooltest.sh")
-    for path in candidates:
-        if path.is_file():
-            return path
-    return None
-
-
-def _generalpaste_script_path() -> Path | None:
-    """Locate tested-script/generalpaste.sh (repo or deployed next to this handler)."""
-    candidates = [
-        Path(__file__).resolve().parent / "generalpaste.sh",
-        Path(__file__).resolve().parent.parent / "tested-script" / "generalpaste.sh",
-    ]
-    root = os.environ.get("LINUXSHORTCUTS_ROOT")
-    if root:
-        candidates.insert(0, Path(root) / "tested-script" / "generalpaste.sh")
-    for path in candidates:
-        if path.is_file():
-            return path
-    return None
-
-
-def _action_to_generalpaste_token(action: str) -> str:
-    """Map handler action names to generalpaste.sh tokens (e.g. combo:ctrl:m -> C-m)."""
-    if action.startswith("combo:"):
-        parts = action.split(":")
-        if len(parts) == 3:
-            _, mod, key_name = parts
-            prefix = KEYD_MOD_PREFIX.get(mod, mod[:1].upper() if mod else "")
-            return f"{prefix}-{key_name}" if prefix else key_name
-    return action
-
-
-def _generalpaste_args(hotstring: str, spec: dict) -> tuple[str, str, list[str]] | None:
-    """Build (paste_text, precmd, actions) for generalpaste.sh, or None if not applicable."""
-    pre = spec.get("pre") or []
-    immediate = spec.get("immediate") or []
-    if not pre and not immediate:
-        return None
-
-    precmd = _action_to_generalpaste_token(pre[0]) if pre else ""
-    actions = [_action_to_generalpaste_token(p) for p in pre[1:]] + list(immediate)
-    return (spec.get("replace") or "", precmd, actions)
-
-
-def _run_bash_script(script: Path, label: str, *args: str) -> bool:
-    cmd = ["bash", str(script), *args]
-    _debug(f"{label} argv: {cmd!r}")
-    run_kwargs: dict = {"env": session_env()}
-    if _debug_enabled():
-        run_kwargs["stderr"] = None
-        run_kwargs["stdout"] = None
-    else:
-        run_kwargs["capture_output"] = True
-        run_kwargs["text"] = True
-    proc = subprocess.run(cmd, **run_kwargs)
-    if proc.returncode != 0:
-        err = proc.stderr.strip() if proc.stderr else ""
-        _debug(f"{label}: {script} failed ({proc.returncode}): {err}")
-        return False
-    return True
-
-
-def _run_jej_sequence() -> bool:
-    """jej (hotstring `e`): run tested-script/ydotooltest.sh verbatim."""
-    script = _jej_script_path()
-    if script is None:
-        _debug("jej: ydotooltest.sh not found")
-        return False
-    return _run_bash_script(script, "jej")
-
-
-def _run_generalpaste(paste_text: str, precmd: str, *actions: str) -> bool:
-    script = _generalpaste_script_path()
-    if script is None:
-        _debug("generalpaste.sh not found")
-        return False
-    return _run_bash_script(script, "generalpaste", paste_text, precmd, *actions)
-
-
-def _run_hotstring_generalpaste(hotstring: str, spec: dict) -> bool:
-    args = _generalpaste_args(hotstring, spec)
-    if args is None:
-        return False
-    paste_text, precmd, actions = args
-    return _run_generalpaste(paste_text, precmd, *actions)
-
-
-def _key_events(*events: tuple[int, int]) -> bool:
-    parts = [f"{code}:{pressed}" for code, pressed in events]
-    return _ydotool_key(*parts)
-
-
-def _key_tap(keycode: int) -> bool:
-    return _key_events((keycode, 1), (keycode, 0))
-
-
-def _key_combo(mod: str, keycode: int) -> bool:
-    mod_code = MOD_KEYCODES.get(mod)
-    if mod_code is None:
-        return _key_tap(keycode)
-    ok = _key_events(
-        (mod_code, 1),
-        (keycode, 1),
-        (keycode, 0),
-        (mod_code, 0),
-    )
-    # Best-effort safety release in case an event gets dropped and a modifier
-    # remains logically pressed, which can break later espanso trigger capture.
-    _key_events(
-        (KEY_LEFTCTRL, 0),
-        (KEY_RIGHTCTRL, 0),
-        (KEY_LEFTSHIFT, 0),
-        (KEY_RIGHTSHIFT, 0),
-        (KEY_LEFTALT, 0),
-        (KEY_RIGHTALT, 0),
-    )
-    return ok
-
-
-def _inject_combo(mod: str, key_name: str) -> bool:
-    prefix = KEYD_MOD_PREFIX.get(mod)
-    keyd_key = KEYD_KEY_BY_NAME.get(key_name, key_name)
-    if prefix and _keyd_do(f"{prefix}-{keyd_key}"):
-        return True
-    code = KEY_BY_NAME.get(key_name)
-    if code is not None:
-        return _key_combo(mod, code)
-    return False
-
-
-def _inject_named_key(name: str) -> bool:
-    if name.startswith("combo:"):
-        parts = name.split(":")
-        if len(parts) == 3:
-            _, mod, key_name = parts
-            return _inject_combo(mod, key_name)
-        return False
-    keyd_key = KEYD_KEY_BY_NAME.get(name)
-    if keyd_key and _keyd_do(keyd_key):
-        return True
-    code = KEY_BY_NAME.get(name)
-    if code is not None:
-        return _key_tap(code)
-    return False
-
-
-def _run_pre_action(action: str) -> None:
-    _inject_named_key(action)
-
-
-def _run_named_keys(names: list[str]) -> None:
-    for name in names:
-        _inject_named_key(name)
-
-
-def _clipboard_read() -> tuple[str | None, bool]:
-    """Run wl-paste and return (text, success). Does not paste into any app."""
-    if not shutil.which("wl-paste"):
-        return None, False
-    proc = subprocess.run(
-        ["wl-paste", "-n"],
-        env=session_env(),
-        capture_output=True,
-        text=True,
-    )
-    if proc.returncode != 0:
-        return None, False
-    return proc.stdout, True
-
-
-def _clipboard_ready(text: str) -> bool:
-    """Poll wl-paste until the clipboard holds `text` (no fixed pre-paste delay)."""
-    deadline = time.monotonic() + CLIPBOARD_READY_TIMEOUT_S
-    while time.monotonic() < deadline:
-        current, ok = _clipboard_read()
-        if not ok:
-            return False
-        if current == text:
-            return True
-        time.sleep(CLIPBOARD_POLL_INTERVAL_S)
-    _debug(f"paste: wl-paste never saw expected text {text!r}")
-    return False
-
-
-def _type_text(text: str) -> None:
-    """Type text via ydotool when clipboard paste is unavailable."""
-    if not text:
-        return
-    if not shutil.which("ydotool"):
-        return
-    subprocess.run(
-        ["ydotool", "type", "--key-delay", str(KEY_DELAY_MS), "--file", "-"],
-        input=text,
-        env=session_env(),
-        capture_output=True,
-        text=True,
-    )
-
-
-def _paste_trigger() -> bool:
-    """Send paste via keyd (preferred), else F24->C-v (keyd remap), else ydotool Ctrl+V."""
-    if _keyd_do("C-v"):
-        return True
-    if _key_tap(KEY_F24):
-        return True
-    return _key_combo("ctrl", KEY_V)
-
-
-def _paste_text(text: str) -> bool:
-    """Paste: wl-copy (foreground, paste-once) -> verify -> keyd/ydotool paste -> wait.
-
-    wl-copy --foreground --paste-once exits when LyX consumes the clipboard, so
-    we avoid fixed sleeps between copy and the following cursor keys.
-    """
-    if not text:
-        return False
-    if not shutil.which("wl-copy") or not shutil.which("wl-paste"):
-        _debug("paste: wl-clipboard tools missing")
-        return False
-
-    proc = subprocess.Popen(
-        ["wl-copy", "-n", "--paste-once", "-f"],
-        stdin=subprocess.PIPE,
-        env=session_env(),
-    )
-    try:
-        proc.stdin.write(text.encode())
-        proc.stdin.close()
-    except OSError:
-        proc.kill()
-        _debug("paste: wl-copy stdin failed")
-        return False
-
-    if not _clipboard_ready(text):
-        proc.kill()
-        proc.wait()
-        return False
-    if not _paste_trigger():
-        _debug("paste: keyd/ydotool paste trigger failed")
-        proc.kill()
-        proc.wait()
-        return False
-
-    try:
-        proc.wait(timeout=CLIPBOARD_READY_TIMEOUT_S)
-    except subprocess.TimeoutExpired:
-        proc.kill()
-        proc.wait()
-        _debug("paste: wl-copy --paste-once timed out (paste not consumed?)")
-        return False
-
-    if proc.returncode != 0:
-        _debug(f"paste: wl-copy exited {proc.returncode}")
-        return False
-    return True
-
-
-def _lyx_command_sequence(cmd: str) -> None:
-    """Remap.ahk sendLyXCommandSequence: Alt+X, paste command, Enter."""
-    if not _inject_combo("alt", "x"):
-        _debug("lyx_cmd: Alt+X failed")
-        return
-    if _paste_text(cmd):
-        _inject_named_key("enter")
-    else:
-        _debug("paste failed; cannot send lyx_cmd")
+def _lyxpipe_path() -> Path:
+    return Path(os.environ.get("LYXPIPE_IN", str(DEFAULT_LYXPIPE_IN))).expanduser()
 
 
 def _debug_enabled() -> bool:
@@ -447,40 +57,46 @@ def _debug(msg: str) -> None:
         pass
 
 
-def _read_stack(path: Path) -> list[list[str]]:
-    if not path.exists():
-        return []
-    try:
-        return json.loads(path.read_text(encoding="utf-8"))
-    except Exception:
-        return []
+def _command_log_path() -> Path | None:
+    raw = os.environ.get("ESPANSO_LYX_COMMAND_LOG", str(DEFAULT_COMMAND_LOG)).strip()
+    if raw.lower() in ("", "0", "false", "no", "off"):
+        return None
+    return Path(raw).expanduser()
 
 
-def _write_stack(path: Path, stack: list[list[str]]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(stack), encoding="utf-8")
-
-
-def _queue_deferred(spec: dict, stack_file: Path) -> None:
-    deferred = spec.get("deferred") or []
-    if not deferred:
+def _log_command(line: str, *, pipe: Path, context: str = "") -> None:
+    log_path = _command_log_path()
+    if log_path is None:
         return
-    stack = _read_stack(stack_file)
-    stack.extend(deferred)
-    _write_stack(stack_file, stack)
-    _debug(f"queue {deferred!r} -> {stack_file} now {stack!r}")
+    stamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    prefix = f"[{context}] " if context else ""
+    try:
+        with log_path.open("a", encoding="utf-8") as fh:
+            fh.write(f"{stamp}  {prefix}{line}  -> {pipe}\n")
+    except OSError as exc:
+        _debug(f"command log write failed ({log_path}): {exc}")
 
 
-def _spawn_delayed_keys(hotstring: str) -> None:
+def _lyxpipe_script() -> Path:
+    override = os.environ.get("ESPANSO_LYX_LYXPIPE_SCRIPT", "").strip()
+    if override:
+        return Path(override).expanduser()
+    return _SCRIPT_DIR / "espanso_lyx_lyxpipe.sh"
+
+
+def _wait_for_espanso_backspace() -> None:
+    if TRIGGER_READY_DELAY_S > 0:
+        time.sleep(TRIGGER_READY_DELAY_S)
+
+
+def _spawn_delayed_inject(hotstring: str) -> None:
+    """Mirror old _spawn_delayed_keys: return from apply, then inject in a worker."""
     spec = HOTSTRINGS.get(hotstring)
     if not spec:
         return
-    if hotstring != JEJ_HOTSTRING and not (spec.get("immediate") or spec.get("pre")):
+    if not (spec.get("lyx_sequence") or "").strip():
         return
-    popen_kwargs: dict = {
-        "env": session_env(),
-        "start_new_session": True,
-    }
+    popen_kwargs: dict = {"start_new_session": True}
     if _debug_enabled():
         popen_kwargs["stderr"] = None
         popen_kwargs["stdout"] = None
@@ -488,9 +104,98 @@ def _spawn_delayed_keys(hotstring: str) -> None:
         popen_kwargs["stdout"] = subprocess.DEVNULL
         popen_kwargs["stderr"] = subprocess.DEVNULL
     subprocess.Popen(
-        [sys.executable, str(Path(__file__).resolve()), "keys", hotstring],
+        [sys.executable, str(_HANDLER), "inject", hotstring],
         **popen_kwargs,
     )
+
+
+def run_delayed_inject(hotstring: str) -> bool:
+    """Mirror old run_immediate_keys: sleep first, then send lyxpipe."""
+    spec = HOTSTRINGS.get(hotstring)
+    if not spec:
+        return False
+    _wait_for_espanso_backspace()
+    sequence = spec.get("lyx_sequence") or ""
+    if not sequence:
+        return False
+    return _send_lyxpipe(sequence, context=f"apply {hotstring}")
+
+
+def _send_lyxpipe(sequence_body: str, *, context: str = "") -> bool:
+    """Send LYXCMD:bash:command-sequence:<body> via espanso_lyx_lyxpipe.sh."""
+    body = sequence_body.strip()
+    if not body:
+        return False
+    if not body.endswith(";"):
+        body = f"{body};"
+    line = f"LYXCMD:bash:command-sequence:{body}"
+    pipe = _lyxpipe_path()
+    script = _lyxpipe_script()
+    _log_command(line, pipe=pipe, context=context)
+    _debug(f"lyxpipe -> {pipe} via {script}: {line!r}")
+    if not script.is_file():
+        _debug(f"lyxpipe script missing: {script}")
+        return False
+    env = os.environ.copy()
+    env["LYXPIPE_IN"] = str(pipe)
+    try:
+        result = subprocess.run(
+            [str(script), line],
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        _debug(f"lyxpipe script failed: {exc}")
+        return False
+    if result.returncode != 0:
+        err = (result.stderr or result.stdout or "").strip()
+        _debug(f"lyxpipe script exit {result.returncode}: {err}")
+        return False
+    return True
+
+
+def _read_stack(path: Path) -> list[str]:
+    if not path.exists():
+        return []
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return []
+    if not isinstance(raw, list):
+        return []
+    out: list[str] = []
+    for item in raw:
+        if isinstance(item, str):
+            out.append(item)
+        elif isinstance(item, list):
+            # Legacy stack entries (action name lists) — skip silently.
+            _debug(f"legacy stack entry ignored: {item!r}")
+    return out
+
+
+def _write_stack(path: Path, stack: list[str]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(stack), encoding="utf-8")
+
+
+def _queue_deferred(spec: dict, stack_file: Path) -> None:
+    deferred = spec.get("lyx_deferred") or []
+    if not deferred:
+        return
+    stack = _read_stack(stack_file)
+    # Match Remap.ahk moveCommands: last deferred group is pushed first, first
+    # group last, so e.g. [['tab'], ['right']] -> [..., char-forward, cell-forward].
+    for item in reversed(deferred):
+        stack.append(item)
+    _write_stack(stack_file, stack)
+    _debug(f"queue lyx_deferred {deferred!r} -> {stack_file} now {stack!r}")
+
+
+def _clear_stack(stack_file: Path) -> None:
+    _write_stack(stack_file, [])
+    _debug(f"clear stack -> {stack_file}")
 
 
 def apply_hotstring(hotstring: str, stack_file: Path) -> str:
@@ -498,65 +203,33 @@ def apply_hotstring(hotstring: str, stack_file: Path) -> str:
     if spec is None:
         return ""
 
-    lyx_cmd = spec.get("lyx_cmd")
-    if lyx_cmd:
-        _lyx_command_sequence(lyx_cmd)
+    if spec.get("action") == "clear_stack":
+        _clear_stack(stack_file)
+        return ""
 
     _queue_deferred(spec, stack_file)
-    _spawn_delayed_keys(hotstring)
+    _spawn_delayed_inject(hotstring)
 
-    # Pre/script-only/immediate hotstrings must return "" so espanso only deletes
-    # the trigger. The keys worker pastes replace then runs cursor keys; with
-    # backend: clipboard, a non-empty stdout or empty replace can paste stale
-    # clipboard content instead.
-    if spec.get("pre") or hotstring in SCRIPT_ONLY_HOTSTRINGS or spec.get("immediate"):
-        return ""
-    return spec.get("replace") or ""
-
-
-def run_immediate_keys(hotstring: str) -> None:
-    spec = HOTSTRINGS.get(hotstring)
-    if not spec:
-        return
-    if TRIGGER_READY_DELAY_S > 0:
-        time.sleep(TRIGGER_READY_DELAY_S)
-
-    if hotstring == JEJ_HOTSTRING:
-        if not _run_jej_sequence():
-            _debug("jej: ydotooltest.sh failed")
-        return
-
-    if _run_hotstring_generalpaste(hotstring, spec):
-        return
-
-    if spec.get("pre"):
-        for pre in spec.get("pre") or []:
-            _run_pre_action(pre)
-
-    replacement = spec.get("replace") or ""
-    if replacement and (spec.get("pre") or spec.get("immediate")):
-        if not _paste_text(replacement):
-            _debug(f"paste failed for {hotstring!r}; falling back to ydotool type")
-            _type_text(replacement)
-
-    _run_named_keys(spec.get("immediate") or [])
+    # Return "" so espanso only deletes the trigger; the inject worker sends
+    # lyxpipe after TRIGGER_READY_DELAY_S (same pattern as old keys worker).
+    return ""
 
 
 def pop_action(stack_file: Path) -> None:
+    _wait_for_espanso_backspace()
     stack = _read_stack(stack_file)
     if not stack:
         _debug(f"pop {stack_file}: stack empty")
         return
-    action = stack.pop(0)
+    sequence = stack.pop()
     _write_stack(stack_file, stack)
-    _debug(f"pop {stack_file}: run {action!r}, left {stack!r}")
-    _run_named_keys(action)
+    _debug(f"pop {stack_file}: run {sequence!r}, left {stack!r}")
+    _send_lyxpipe(sequence, context="pop deferred")
 
 
 def schedule_pop(stack_file: Path) -> None:
     subprocess.Popen(
         [sys.executable, str(Path(__file__).resolve()), "pop", str(stack_file)],
-        env=session_env(),
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
         start_new_session=True,
@@ -572,15 +245,8 @@ def main() -> int:
     if mode == "apply":
         if len(sys.argv) < 4:
             return 2
-        # No trailing newline: espanso uses stdout verbatim as the replacement.
         sys.stdout.write(apply_hotstring(sys.argv[2], Path(sys.argv[3]).expanduser()))
         sys.stdout.flush()
-        return 0
-
-    if mode == "keys":
-        if len(sys.argv) < 3:
-            return 2
-        run_immediate_keys(sys.argv[2])
         return 0
 
     if mode == "pop":
@@ -597,13 +263,22 @@ def main() -> int:
         print("")
         return 0
 
-    if mode == "paste-text":
+    if mode == "clear":
         if len(sys.argv) < 3:
             return 2
-        if sys.argv[2] == JEJ_REPLACE:
-            ok = _run_jej_sequence()
-        else:
-            ok = _paste_text(sys.argv[2])
+        _clear_stack(Path(sys.argv[2]).expanduser())
+        print("")
+        return 0
+
+    if mode == "inject":
+        if len(sys.argv) < 3:
+            return 2
+        return 0 if run_delayed_inject(sys.argv[2]) else 1
+
+    if mode == "lyxpipe":
+        if len(sys.argv) < 3:
+            return 2
+        ok = _send_lyxpipe(sys.argv[2], context="lyxpipe")
         print("ok" if ok else "failed", flush=True)
         return 0 if ok else 1
 

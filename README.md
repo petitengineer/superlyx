@@ -285,7 +285,7 @@ from `keyd/default.conf` and reload keyd so the two don't collide.
 ## Repository layout
 
 ```
-espanso-lyx-test.yml              # LyX hotstring matches (generated)
+espanso-lyx-test.yml              # LyX hotstring matches (generated from espanso_lyx_hotstrings_data.py)
 keyd/default.conf                 # keyd remap config (installed to /etc/keyd/)
 keyd/app.conf                     # per-app remaps (installed to ~/.config/keyd/)
 lean-symbols/
@@ -296,8 +296,8 @@ scripts/
   start_espanso_lyx_test_session.sh  # one-command start/stop/status
   espanso_lyx_deploy_test.sh         # deploys LyX matches + handler, (re)starts espanso
   espanso_lyx_hotstring_handler.py   # espanso script: applies hotstrings via ydotool
-  espanso_lyx_hotstrings_data.py     # hotstring -> action data
-  gen_espanso_lyx_hotstrings.py      # generates espanso-lyx-test.yml
+  espanso_lyx_hotstrings_data.py     # LyX hotstring definitions (edit this)
+  gen_espanso_lyx_hotstrings.py      # regenerates espanso-lyx-test.yml from the data file
   espanso_toggle_mode.sh             # lyx <-> unicode mode switch (+ notify)
   keyd_ctl.sh                        # install/start/stop/reload/status keyd
   start_ydotoold.sh                  # user-owned ydotoold socket

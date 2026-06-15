@@ -1,5 +1,6 @@
-# LyX hotstrings from Remap.ahk (auto-generated — run scripts/gen_espanso_lyx_hotstrings.py)
-# Wrapper: j/k + hotstring + j/k. Disable espanso outside LyX: espanso cmd disable
+# LyX espanso matches — generated from scripts/espanso_lyx_hotstrings_data.py
+# Wrapper: j/f + hotstring + j/f. Pop deferred stack: jjj, fjf, or fjj.
+# Regenerate: python3 scripts/gen_espanso_lyx_hotstrings.py
 
 global_vars:
   - name: lyx_stack_file
@@ -8,7 +9,7 @@ global_vars:
       echo: "/tmp/espanso_lyx_action_stack.json"
 
 matches:
-  - trigger: "jjj"
+  - trigger: 'jjj'
     word: false
     replace: "{{output}}"
     vars:
@@ -21,7 +22,34 @@ matches:
             - schedule-pop
             - "{{lyx_stack_file}}"
 
-  - regex: '([jf])(?P<hotstring>cdin|limi|lims|csh|cth|deg|exp|hom|inf|lim|ndd|snh|sum|tnh|\.\||<>|CL|Cl|Cn|Pr|Uf|Un|ab|ac|ag|at|av|bp|br|ca|cb|cc|cl|cn|cs|ct|cu|dm|dt|eb|ee|eu|gc|gv|ha|ib|kr|lG|ld|lg|ln|l\||mb|mc|mo|ms|nd|ob|ol|os|ot|pd|pr|r\||sb|sc|sm|sn|sp|sr|tg|tn|tx|uf|ul|un|uo|us|ut|vc|\|\.|''|\(|;|F|b|c|e|f|o|p|u|v|\|)([jf])'
+  - trigger: 'fjf'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - schedule-pop
+            - "{{lyx_stack_file}}"
+
+  - trigger: 'fjj'
+    word: false
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
+            - schedule-pop
+            - "{{lyx_stack_file}}"
+
+
+  - regex: '([jf])(?P<hotstring>%proof|%att|%exe|%not|%pri|%Sss|%sss|;clr|cdin|limi|lims|oiin|%ab|%au|%ct|%en|%it|%le|%nt|%pr|%rc|%re|%rm|%So|%so|%Ss|%ss|%st|%ti|arg|bsp|c\.\.|csh|cth|d\.\.|deg|exp|hom|iff|inf|lgn|lim|lra|mra|ndd|oin|snh|ssv|str|sum|tnh|v\.\.|%a|%b|%c|%l|%n|%p|%q|%S|%s|%t|\+\-|\-\+|\.\||<<|<>|>>|ab|ac|ag|an|ar|as|at|av|bp|br|bt|c\.|ca|cb|cc|Ch|ch|ci|CL|Cl|cl|Cm|Cn|cn|cr|cs|ct|cu|dA|da|dg|Dl|dl|dm|dt|eb|ee|el|eo|Ep|ep|eq|et|eu|ex|fa|fc|fe|fr|fs|gc|Gm|gm|gv|ha|hb|ib|im|In|it|jm|kp|kr|la|ld|lG|lg|li|Lm|lm|ln|lo|lp|lt|l\||ma|mb|mc|Mg|mg|mn|mo|mP|mp|ms|mu|mx|n=|nb|nd|ne|nf|nl|nm|nn|Nt|nt|nu|o\+|ob|ol|op|os|ot|pa|Pd|pd|Ph|ph|Pi|pi|pm|pp|Pr|pr|Ps|ps|pt|ra|re|rh|ri|Rl|Rt|rt|r\||sB|sb|sc|sf|Sg|sg|sl|sm|sn|sp|sr|st|ta|td|tf|tg|Th|th|tl|tm|tn|tx|ua|Uf|uf|ul|Un|un|uo|us|ut|v\.|vb|vc|vp|Wh|wr|Xi|xi|xo|xp|ze|zt|\|\.|\&|''|\(|;|a|b|c|E|e|F|f|g|i|l|o|p|s|u|v|\|)([jf])'
     word: false
     replace: "{{output}}"
     vars:
@@ -35,17 +63,3 @@ matches:
             - "{{hotstring}}"
             - "{{lyx_stack_file}}"
     force_mode: inject
-  - regex: '([jf])(?P<hotstring>%proof|%Sss|%att|%exe|%not|%pri|%sss|oiin|%So|%Ss|%ab|%au|%ct|%en|%it|%le|%nt|%pr|%rc|%re|%rm|%so|%ss|%st|%ti|arg|bsp|c\.\.|d\.\.|iff|lgn|lra|mra|oin|ssv|str|v\.\.|%S|%a|%b|%c|%l|%n|%p|%q|%s|%t|\+\-|\-\+|<<|>>|Ch|Cm|Dl|Ep|Gm|In|Lm|Mg|Nt|Pd|Ph|Pi|Ps|Rl|Rt|Sg|Th|Wh|Xi|an|ar|as|bt|ch|ci|cr|dA|da|dg|dl|el|eo|ep|eq|et|ex|fa|fc|fe|fr|fs|gm|hb|im|it|jm|kp|la|li|lm|lo|lp|lt|mP|ma|mg|mn|mp|mu|mx|n=|nb|ne|nf|nl|nm|nn|nt|nu|o\+|op|pa|ph|pi|pm|pp|ps|pt|ra|re|rh|ri|rt|sB|sf|sg|sl|st|ta|td|tf|th|tl|tm|ua|v\.|vb|vp|wr|xi|xo|xp|ze|zt|\&|a|g|i|l|s)([jf])'
-    word: false
-    replace: "{{output}}"
-    vars:
-      - name: output
-        type: script
-        params:
-          args:
-            - python3
-            - "%CONFIG%/match/scripts/espanso_lyx_hotstring_handler.py"
-            - apply
-            - "{{hotstring}}"
-            - "{{lyx_stack_file}}"
-    force_mode: clipboard
